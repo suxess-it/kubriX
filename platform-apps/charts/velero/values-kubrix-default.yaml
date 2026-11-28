@@ -31,13 +31,12 @@ velero:
     prometheusRule:
       enabled: true
   upgradeJobResources:
-    resources:
-      requests:
-        cpu: 128m
-        memory: 128Mi
-      limits:
-        cpu: 128m
-        memory: 128Mi
+    requests:
+      cpu: 128m
+      memory: 128Mi
+    limits:
+      cpu: 128m
+      memory: 128Mi
   configuration:
     backupStorageLocation: []
     volumeSnapshotLocation: []
