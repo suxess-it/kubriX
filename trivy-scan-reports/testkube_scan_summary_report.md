@@ -3513,7 +3513,7 @@
         <td>CVE-2026-124851</td>
         <td>HIGH</td>
         <td>1.5.4+dfsg2-5</td>
-        <td></td>
+        <td>1.5.4+dfsg2-5+deb12u1</td>
     </tr>
     <tr>
         <td><code>mount</code></td>
