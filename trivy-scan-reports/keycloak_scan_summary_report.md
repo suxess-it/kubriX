@@ -295,7 +295,7 @@
 <h2>Image <code>quay.io/keycloak/keycloak-operator:26.8.2</code></h2>
 
 <h3>Target <code>quay.io/keycloak/keycloak-operator:26.8.2 (redhat 9.9)</code></h3>
-<h4>Vulnerabilities (6)</h4>
+<h4>Vulnerabilities (5)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -321,13 +321,6 @@
     <tr>
         <td><code>sqlite-libs</code></td>
         <td>CVE-2026-119373</td>
-        <td>HIGH</td>
-        <td>3.34.1-11.el9_8</td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><code>sqlite-libs</code></td>
-        <td>CVE-2026-119374</td>
         <td>HIGH</td>
         <td>3.34.1-11.el9_8</td>
         <td></td>

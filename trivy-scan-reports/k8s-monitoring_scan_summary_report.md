@@ -46,18 +46,18 @@
         <td>7.76.1-44.el9_9.1</td>
     </tr>
     <tr>
-        <td><code>cyrus-sasl-lib</code></td>
-        <td>CVE-2026-129483</td>
-        <td>HIGH</td>
-        <td>2.1.27-22.el9</td>
-        <td></td>
-    </tr>
-    <tr>
         <td><code>glib2</code></td>
         <td>CVE-2026-58016</td>
         <td>HIGH</td>
         <td>2.68.4-19.el9_8.1</td>
         <td>2.68.4-19.el9_8.2</td>
+    </tr>
+    <tr>
+        <td><code>gpgme</code></td>
+        <td>CVE-2026-129975</td>
+        <td>HIGH</td>
+        <td>1.15.1-6.el9</td>
+        <td></td>
     </tr>
     <tr>
         <td><code>json-glib</code></td>
@@ -312,6 +312,13 @@
         <td>2.9.13-18.el9_9.1</td>
     </tr>
     <tr>
+        <td><code>libzstd</code></td>
+        <td>CVE-2026-124851</td>
+        <td>HIGH</td>
+        <td>1.5.5-1.el9</td>
+        <td></td>
+    </tr>
+    <tr>
         <td><code>openssl-libs</code></td>
         <td>CVE-2026-14456</td>
         <td>HIGH</td>
@@ -384,13 +391,6 @@
     <tr>
         <td><code>sqlite-libs</code></td>
         <td>CVE-2026-119373</td>
-        <td>HIGH</td>
-        <td>3.34.1-10.el9_8</td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><code>sqlite-libs</code></td>
-        <td>CVE-2026-119374</td>
         <td>HIGH</td>
         <td>3.34.1-10.el9_8</td>
         <td></td>
