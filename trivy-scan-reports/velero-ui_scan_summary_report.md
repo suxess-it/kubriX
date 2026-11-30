@@ -1863,7 +1863,7 @@
         <td>CVE-2026-85091</td>
         <td>HIGH</td>
         <td>1:1.2.13.dfsg-1</td>
-        <td></td>
+        <td>1:1.2.13.dfsg-1+deb12u1</td>
     </tr>
 </table>
 <h4>No Misconfigurations found</h4>
@@ -4725,7 +4725,7 @@
         <td>CVE-2026-85091</td>
         <td>HIGH</td>
         <td>1:1.2.13.dfsg-1</td>
-        <td></td>
+        <td>1:1.2.13.dfsg-1+deb12u1</td>
     </tr>
 </table>
 <h4>No Misconfigurations found</h4>

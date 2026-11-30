@@ -82,58 +82,7 @@
 <h2>Image <code>docker.io/nginx/nginx-unprivileged:1.31.10-alpine3.24</code></h2>
 
 <h3>Target <code>docker.io/nginx/nginx-unprivileged:1.31.10-alpine3.24 (alpine 3.24.4)</code></h3>
-<h4>Vulnerabilities (6)</h4>
-<table>
-    <tr>
-        <th>Package</th>
-        <th>ID</th>
-        <th>Severity</th>
-        <th>Installed Version</th>
-        <th>Fixed Version</th>
-    </tr>
-    <tr>
-        <td><code>libxml2</code></td>
-        <td>CVE-2026-11979</td>
-        <td>HIGH</td>
-        <td>2.13.9-r3</td>
-        <td>2.13.9-r5</td>
-    </tr>
-    <tr>
-        <td><code>libxml2</code></td>
-        <td>CVE-2026-86138</td>
-        <td>HIGH</td>
-        <td>2.13.9-r3</td>
-        <td>2.13.9-r4</td>
-    </tr>
-    <tr>
-        <td><code>libxml2</code></td>
-        <td>CVE-2026-86139</td>
-        <td>HIGH</td>
-        <td>2.13.9-r3</td>
-        <td>2.13.9-r4</td>
-    </tr>
-    <tr>
-        <td><code>libxml2</code></td>
-        <td>CVE-2026-86140</td>
-        <td>HIGH</td>
-        <td>2.13.9-r3</td>
-        <td>2.13.9-r4</td>
-    </tr>
-    <tr>
-        <td><code>libxml2</code></td>
-        <td>CVE-2026-86142</td>
-        <td>HIGH</td>
-        <td>2.13.9-r3</td>
-        <td>2.13.9-r4</td>
-    </tr>
-    <tr>
-        <td><code>libxml2</code></td>
-        <td>CVE-2026-86143</td>
-        <td>HIGH</td>
-        <td>2.13.9-r3</td>
-        <td>2.13.9-r4</td>
-    </tr>
-</table>
+<h4>No Vulnerabilities found</h4>
 <h4>No Misconfigurations found</h4>
 <h2>Image <code>docker.io/prom/memcached-exporter:v0.18.0</code></h2>
 
