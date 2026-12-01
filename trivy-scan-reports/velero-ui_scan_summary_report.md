@@ -2508,7 +2508,7 @@
 </table>
 <h4>No Misconfigurations found</h4>
 <h3>Target <code>Node.js</code></h3>
-<h4>Vulnerabilities (59)</h4>
+<h4>Vulnerabilities (60)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -2565,6 +2565,13 @@
         <td>HIGH</td>
         <td>4.24.4</td>
         <td>4.28.7</td>
+    </tr>
+    <tr>
+        <td><code>cross-spawn</code></td>
+        <td>CVE-2026-137199</td>
+        <td>CRITICAL</td>
+        <td>7.0.3</td>
+        <td>7.1.0, 6.0.7</td>
     </tr>
     <tr>
         <td><code>cross-spawn</code></td>

@@ -1,7 +1,7 @@
 <h2>Image <code>badouralix/curl-jq:alpine</code></h2>
 
 <h3>Target <code>badouralix/curl-jq:alpine (alpine 3.24.3)</code></h3>
-<h4>Vulnerabilities (2)</h4>
+<h4>Vulnerabilities (4)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -18,11 +18,25 @@
         <td>8.23.0-r0</td>
     </tr>
     <tr>
+        <td><code>libcrypto3</code></td>
+        <td>CVE-2026-124709</td>
+        <td>HIGH</td>
+        <td>3.5.9-r0</td>
+        <td>3.5.9-r2</td>
+    </tr>
+    <tr>
         <td><code>libcurl</code></td>
         <td>CVE-2026-92392</td>
         <td>HIGH</td>
         <td>8.22.0-r0</td>
         <td>8.23.0-r0</td>
+    </tr>
+    <tr>
+        <td><code>libssl3</code></td>
+        <td>CVE-2026-124709</td>
+        <td>HIGH</td>
+        <td>3.5.9-r0</td>
+        <td>3.5.9-r2</td>
     </tr>
 </table>
 <h4>No Misconfigurations found</h4>
@@ -279,7 +293,7 @@
 <h2>Image <code>icr.io/kubecost/cost-model:2.9.7</code></h2>
 
 <h3>Target <code>icr.io/kubecost/cost-model:2.9.7 (redhat 9.8)</code></h3>
-<h4>Vulnerabilities (71)</h4>
+<h4>Vulnerabilities (70)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -373,18 +387,11 @@
         <td>2.68.4-19.el9_8.2</td>
     </tr>
     <tr>
-        <td><code>gpgme</code></td>
-        <td>CVE-2026-129975</td>
-        <td>HIGH</td>
-        <td>1.15.1-6.el9</td>
-        <td></td>
-    </tr>
-    <tr>
         <td><code>json-glib</code></td>
         <td>CVE-2026-120194</td>
         <td>HIGH</td>
         <td>1.6.6-1.el9</td>
-        <td></td>
+        <td>1.6.6-1.el9_9.1</td>
     </tr>
     <tr>
         <td><code>krb5-libs</code></td>
@@ -741,21 +748,21 @@
         <td>CVE-2026-119373</td>
         <td>HIGH</td>
         <td>3.34.1-10.el9_8</td>
-        <td></td>
+        <td>3.34.1-12.el9_9</td>
     </tr>
     <tr>
         <td><code>sqlite-libs</code></td>
         <td>CVE-2026-119379</td>
         <td>HIGH</td>
         <td>3.34.1-10.el9_8</td>
-        <td></td>
+        <td>3.34.1-12.el9_9</td>
     </tr>
     <tr>
         <td><code>sqlite-libs</code></td>
         <td>CVE-2026-119586</td>
         <td>HIGH</td>
         <td>3.34.1-10.el9_8</td>
-        <td></td>
+        <td>3.34.1-12.el9_9</td>
     </tr>
     <tr>
         <td><code>util-linux</code></td>
@@ -1208,7 +1215,7 @@
 <h2>Image <code>icr.io/kubecost/frontend:2.9.7</code></h2>
 
 <h3>Target <code>icr.io/kubecost/frontend:2.9.7 (redhat 9.8)</code></h3>
-<h4>Vulnerabilities (116)</h4>
+<h4>Vulnerabilities (115)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -1302,18 +1309,11 @@
         <td>2.68.4-19.el9_8.2</td>
     </tr>
     <tr>
-        <td><code>gpgme</code></td>
-        <td>CVE-2026-129975</td>
-        <td>HIGH</td>
-        <td>1.15.1-6.el9</td>
-        <td></td>
-    </tr>
-    <tr>
         <td><code>json-glib</code></td>
         <td>CVE-2026-120194</td>
         <td>HIGH</td>
         <td>1.6.6-1.el9</td>
-        <td></td>
+        <td>1.6.6-1.el9_9.1</td>
     </tr>
     <tr>
         <td><code>krb5-libs</code></td>
@@ -1985,21 +1985,21 @@
         <td>CVE-2026-119373</td>
         <td>HIGH</td>
         <td>3.34.1-10.el9_8</td>
-        <td></td>
+        <td>3.34.1-12.el9_9</td>
     </tr>
     <tr>
         <td><code>sqlite-libs</code></td>
         <td>CVE-2026-119379</td>
         <td>HIGH</td>
         <td>3.34.1-10.el9_8</td>
-        <td></td>
+        <td>3.34.1-12.el9_9</td>
     </tr>
     <tr>
         <td><code>sqlite-libs</code></td>
         <td>CVE-2026-119586</td>
         <td>HIGH</td>
         <td>3.34.1-10.el9_8</td>
-        <td></td>
+        <td>3.34.1-12.el9_9</td>
     </tr>
     <tr>
         <td><code>util-linux</code></td>
@@ -2034,7 +2034,7 @@
 <h2>Image <code>icr.io/kubecost/modeling:v0.1.34</code></h2>
 
 <h3>Target <code>icr.io/kubecost/modeling:v0.1.34 (redhat 9.7)</code></h3>
-<h4>Vulnerabilities (93)</h4>
+<h4>Vulnerabilities (92)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -2163,18 +2163,11 @@
         <td>3.8.10-4.el9_8</td>
     </tr>
     <tr>
-        <td><code>gpgme</code></td>
-        <td>CVE-2026-129975</td>
-        <td>HIGH</td>
-        <td>1.15.1-6.el9</td>
-        <td></td>
-    </tr>
-    <tr>
         <td><code>json-glib</code></td>
         <td>CVE-2026-120194</td>
         <td>HIGH</td>
         <td>1.6.6-1.el9</td>
-        <td></td>
+        <td>1.6.6-1.el9_9.1</td>
     </tr>
     <tr>
         <td><code>krb5-libs</code></td>
@@ -2587,7 +2580,7 @@
         <td>CVE-2026-82049</td>
         <td>HIGH</td>
         <td>3.12.12-1.el9_7</td>
-        <td></td>
+        <td>3.12.15-1.el9_8</td>
     </tr>
     <tr>
         <td><code>python3.12-libs</code></td>
@@ -2650,7 +2643,7 @@
         <td>CVE-2026-82049</td>
         <td>HIGH</td>
         <td>3.12.12-1.el9_7</td>
-        <td></td>
+        <td>3.12.15-1.el9_8</td>
     </tr>
     <tr>
         <td><code>python3.12-pip-wheel</code></td>
@@ -2678,21 +2671,21 @@
         <td>CVE-2026-119373</td>
         <td>HIGH</td>
         <td>3.34.1-9.el9_7</td>
-        <td></td>
+        <td>3.34.1-12.el9_9</td>
     </tr>
     <tr>
         <td><code>sqlite-libs</code></td>
         <td>CVE-2026-119379</td>
         <td>HIGH</td>
         <td>3.34.1-9.el9_7</td>
-        <td></td>
+        <td>3.34.1-12.el9_9</td>
     </tr>
     <tr>
         <td><code>sqlite-libs</code></td>
         <td>CVE-2026-119586</td>
         <td>HIGH</td>
         <td>3.34.1-9.el9_7</td>
-        <td></td>
+        <td>3.34.1-12.el9_9</td>
     </tr>
 </table>
 <h4>No Misconfigurations found</h4>

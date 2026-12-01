@@ -57,7 +57,7 @@
 <h2>Image <code>curlimages/curl:latest</code></h2>
 
 <h3>Target <code>curlimages/curl:latest (alpine 3.24.3)</code></h3>
-<h4>Vulnerabilities (32)</h4>
+<h4>Vulnerabilities (34)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -289,6 +289,20 @@
         <td>HIGH</td>
         <td>1.22.2-r1</td>
         <td>1.22.3-r0</td>
+    </tr>
+    <tr>
+        <td><code>libcrypto3</code></td>
+        <td>CVE-2026-124709</td>
+        <td>HIGH</td>
+        <td>3.5.9-r0</td>
+        <td>3.5.9-r2</td>
+    </tr>
+    <tr>
+        <td><code>libssl3</code></td>
+        <td>CVE-2026-124709</td>
+        <td>HIGH</td>
+        <td>3.5.9-r0</td>
+        <td>3.5.9-r2</td>
     </tr>
 </table>
 <h4>No Misconfigurations found</h4>
@@ -323,21 +337,21 @@
         <td>CVE-2026-119373</td>
         <td>HIGH</td>
         <td>3.34.1-11.el9_8</td>
-        <td></td>
+        <td>3.34.1-12.el9_9</td>
     </tr>
     <tr>
         <td><code>sqlite-libs</code></td>
         <td>CVE-2026-119379</td>
         <td>HIGH</td>
         <td>3.34.1-11.el9_8</td>
-        <td></td>
+        <td>3.34.1-12.el9_9</td>
     </tr>
     <tr>
         <td><code>sqlite-libs</code></td>
         <td>CVE-2026-119586</td>
         <td>HIGH</td>
         <td>3.34.1-11.el9_8</td>
-        <td></td>
+        <td>3.34.1-12.el9_9</td>
     </tr>
 </table>
 <h4>No Misconfigurations found</h4>

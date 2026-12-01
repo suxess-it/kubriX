@@ -368,7 +368,7 @@
 <h2>Image <code>quay.io/metallb/frr-k8s:v0.0.27</code></h2>
 
 <h3>Target <code>quay.io/metallb/frr-k8s:v0.0.27 (alpine 3.24.2)</code></h3>
-<h4>Vulnerabilities (3)</h4>
+<h4>Vulnerabilities (5)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -376,6 +376,20 @@
         <th>Severity</th>
         <th>Installed Version</th>
         <th>Fixed Version</th>
+    </tr>
+    <tr>
+        <td><code>libcrypto3</code></td>
+        <td>CVE-2026-124709</td>
+        <td>HIGH</td>
+        <td>3.5.8-r0</td>
+        <td>3.5.9-r2</td>
+    </tr>
+    <tr>
+        <td><code>libssl3</code></td>
+        <td>CVE-2026-124709</td>
+        <td>HIGH</td>
+        <td>3.5.8-r0</td>
+        <td>3.5.9-r2</td>
     </tr>
     <tr>
         <td><code>musl</code></td>

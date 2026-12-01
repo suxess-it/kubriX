@@ -1,7 +1,7 @@
 <h2>Image <code>docker.io/bats/bats:1.14.0</code></h2>
 
 <h3>Target <code>docker.io/bats/bats:1.14.0 (alpine 3.24.1)</code></h3>
-<h4>Vulnerabilities (13)</h4>
+<h4>Vulnerabilities (15)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -12,10 +12,24 @@
     </tr>
     <tr>
         <td><code>libcrypto3</code></td>
+        <td>CVE-2026-124709</td>
+        <td>HIGH</td>
+        <td>3.5.7-r0</td>
+        <td>3.5.9-r2</td>
+    </tr>
+    <tr>
+        <td><code>libcrypto3</code></td>
         <td>CVE-2026-14456</td>
         <td>HIGH</td>
         <td>3.5.7-r0</td>
         <td>3.5.8-r0</td>
+    </tr>
+    <tr>
+        <td><code>libssl3</code></td>
+        <td>CVE-2026-124709</td>
+        <td>HIGH</td>
+        <td>3.5.7-r0</td>
+        <td>3.5.9-r2</td>
     </tr>
     <tr>
         <td><code>libssl3</code></td>
@@ -115,7 +129,23 @@
 <h4>No Vulnerabilities found</h4>
 <h4>No Misconfigurations found</h4>
 <h3>Target <code>usr/share/grafana/bin/grafana</code></h3>
-<h4>No Vulnerabilities found</h4>
+<h4>Vulnerabilities (1)</h4>
+<table>
+    <tr>
+        <th>Package</th>
+        <th>ID</th>
+        <th>Severity</th>
+        <th>Installed Version</th>
+        <th>Fixed Version</th>
+    </tr>
+    <tr>
+        <td><code>github.com/openfga/openfga</code></td>
+        <td>CVE-2026-137181</td>
+        <td>HIGH</td>
+        <td>v1.18.3</td>
+        <td>1.23.0</td>
+    </tr>
+</table>
 <h4>No Misconfigurations found</h4>
 <h3>Target <code>usr/share/grafana/data/plugins-bundled/cloudwatch/gpx_grafana_cloudwatch_datasource_linux_amd64</code></h3>
 <h4>No Vulnerabilities found</h4>
@@ -339,7 +369,30 @@
 <h2>Image <code>quay.io/kiwigrid/k8s-sidecar:2.14.3</code></h2>
 
 <h3>Target <code>quay.io/kiwigrid/k8s-sidecar:2.14.3 (alpine 3.24.3)</code></h3>
-<h4>No Vulnerabilities found</h4>
+<h4>Vulnerabilities (2)</h4>
+<table>
+    <tr>
+        <th>Package</th>
+        <th>ID</th>
+        <th>Severity</th>
+        <th>Installed Version</th>
+        <th>Fixed Version</th>
+    </tr>
+    <tr>
+        <td><code>libcrypto3</code></td>
+        <td>CVE-2026-124709</td>
+        <td>HIGH</td>
+        <td>3.5.9-r0</td>
+        <td>3.5.9-r2</td>
+    </tr>
+    <tr>
+        <td><code>libssl3</code></td>
+        <td>CVE-2026-124709</td>
+        <td>HIGH</td>
+        <td>3.5.9-r0</td>
+        <td>3.5.9-r2</td>
+    </tr>
+</table>
 <h4>No Misconfigurations found</h4>
 <h3>Target <code>Python</code></h3>
 <h4>Vulnerabilities (5)</h4>

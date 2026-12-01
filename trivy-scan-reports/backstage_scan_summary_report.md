@@ -335,7 +335,7 @@
 </table>
 <h4>No Misconfigurations found</h4>
 <h3>Target <code>Node.js</code></h3>
-<h4>Vulnerabilities (361)</h4>
+<h4>Vulnerabilities (364)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -996,6 +996,13 @@
         <td>1.8.2</td>
     </tr>
     <tr>
+        <td><code>cross-spawn</code></td>
+        <td>CVE-2026-137199</td>
+        <td>CRITICAL</td>
+        <td>7.0.6</td>
+        <td>7.1.0, 6.0.7</td>
+    </tr>
+    <tr>
         <td><code>fast-uri</code></td>
         <td>CVE-2026-13676</td>
         <td>HIGH</td>
@@ -1099,6 +1106,20 @@
         <td>HIGH</td>
         <td>1.37.5</td>
         <td>1.38.6</td>
+    </tr>
+    <tr>
+        <td><code>isomorphic-git</code></td>
+        <td>CVE-2026-77355</td>
+        <td>HIGH</td>
+        <td>1.37.5</td>
+        <td>1.38.7</td>
+    </tr>
+    <tr>
+        <td><code>isomorphic-git</code></td>
+        <td>CVE-2026-86017</td>
+        <td>HIGH</td>
+        <td>1.37.5</td>
+        <td>1.38.8</td>
     </tr>
     <tr>
         <td><code>js-cookie</code></td>
