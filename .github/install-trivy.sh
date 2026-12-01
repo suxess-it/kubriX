@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-version=v0.76.2
+version=v0.77.0
 archive="trivy_${version#v}_Linux-64bit.tar.gz"
 checksums="trivy_${version#v}_checksums.txt"
 release_url="https://github.com/aquasecurity/trivy/releases/download/${version}"
