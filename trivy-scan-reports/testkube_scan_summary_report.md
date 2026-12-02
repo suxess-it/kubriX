@@ -60,7 +60,7 @@
 <h2>Image <code>docker.io/kubeshop/testkube-api-server:2.16.0</code></h2>
 
 <h3>Target <code>docker.io/kubeshop/testkube-api-server:2.16.0 (alpine 3.24.4)</code></h3>
-<h4>Vulnerabilities (2)</h4>
+<h4>Vulnerabilities (7)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -68,6 +68,27 @@
         <th>Severity</th>
         <th>Installed Version</th>
         <th>Fixed Version</th>
+    </tr>
+    <tr>
+        <td><code>busybox</code></td>
+        <td>CVE-2026-140044</td>
+        <td>HIGH</td>
+        <td>1.37.0-r31</td>
+        <td>1.37.0-r32</td>
+    </tr>
+    <tr>
+        <td><code>busybox-binsh</code></td>
+        <td>CVE-2026-140044</td>
+        <td>HIGH</td>
+        <td>1.37.0-r31</td>
+        <td>1.37.0-r32</td>
+    </tr>
+    <tr>
+        <td><code>libcrypto3</code></td>
+        <td>CVE-2026-107494</td>
+        <td>HIGH</td>
+        <td>3.5.9-r1</td>
+        <td>3.5.10-r0</td>
     </tr>
     <tr>
         <td><code>libcrypto3</code></td>
@@ -78,10 +99,24 @@
     </tr>
     <tr>
         <td><code>libssl3</code></td>
+        <td>CVE-2026-107494</td>
+        <td>HIGH</td>
+        <td>3.5.9-r1</td>
+        <td>3.5.10-r0</td>
+    </tr>
+    <tr>
+        <td><code>libssl3</code></td>
         <td>CVE-2026-124709</td>
         <td>HIGH</td>
         <td>3.5.9-r1</td>
         <td>3.5.9-r2</td>
+    </tr>
+    <tr>
+        <td><code>ssl_client</code></td>
+        <td>CVE-2026-140044</td>
+        <td>HIGH</td>
+        <td>1.37.0-r31</td>
+        <td>1.37.0-r32</td>
     </tr>
 </table>
 <h4>No Misconfigurations found</h4>
@@ -91,7 +126,7 @@
 <h2>Image <code>docker.io/kubeshop/testkube-kubectl:1.37.1</code></h2>
 
 <h3>Target <code>docker.io/kubeshop/testkube-kubectl:1.37.1 (alpine 3.24.2)</code></h3>
-<h4>Vulnerabilities (8)</h4>
+<h4>Vulnerabilities (13)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -108,11 +143,32 @@
         <td>1.2.1-r0</td>
     </tr>
     <tr>
+        <td><code>busybox</code></td>
+        <td>CVE-2026-140044</td>
+        <td>HIGH</td>
+        <td>1.37.0-r31</td>
+        <td>1.37.0-r32</td>
+    </tr>
+    <tr>
+        <td><code>busybox-binsh</code></td>
+        <td>CVE-2026-140044</td>
+        <td>HIGH</td>
+        <td>1.37.0-r31</td>
+        <td>1.37.0-r32</td>
+    </tr>
+    <tr>
         <td><code>curl</code></td>
         <td>CVE-2026-92392</td>
         <td>HIGH</td>
         <td>8.22.0-r0</td>
         <td>8.23.0-r0</td>
+    </tr>
+    <tr>
+        <td><code>libcrypto3</code></td>
+        <td>CVE-2026-107494</td>
+        <td>HIGH</td>
+        <td>3.5.8-r0</td>
+        <td>3.5.10-r0</td>
     </tr>
     <tr>
         <td><code>libcrypto3</code></td>
@@ -127,6 +183,13 @@
         <td>HIGH</td>
         <td>8.22.0-r0</td>
         <td>8.23.0-r0</td>
+    </tr>
+    <tr>
+        <td><code>libssl3</code></td>
+        <td>CVE-2026-107494</td>
+        <td>HIGH</td>
+        <td>3.5.8-r0</td>
+        <td>3.5.10-r0</td>
     </tr>
     <tr>
         <td><code>libssl3</code></td>
@@ -148,6 +211,13 @@
         <td>HIGH</td>
         <td>1.2.6-r2</td>
         <td>1.2.6-r3</td>
+    </tr>
+    <tr>
+        <td><code>ssl_client</code></td>
+        <td>CVE-2026-140044</td>
+        <td>HIGH</td>
+        <td>1.37.0-r31</td>
+        <td>1.37.0-r32</td>
     </tr>
     <tr>
         <td><code>zlib</code></td>
@@ -702,7 +772,7 @@
 <h2>Image <code>nats:2.15.2-alpine</code></h2>
 
 <h3>Target <code>nats:2.15.2-alpine (alpine 3.22.8)</code></h3>
-<h4>Vulnerabilities (2)</h4>
+<h4>Vulnerabilities (7)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -710,6 +780,27 @@
         <th>Severity</th>
         <th>Installed Version</th>
         <th>Fixed Version</th>
+    </tr>
+    <tr>
+        <td><code>busybox</code></td>
+        <td>CVE-2026-140044</td>
+        <td>HIGH</td>
+        <td>1.37.0-r20</td>
+        <td>1.37.0-r21</td>
+    </tr>
+    <tr>
+        <td><code>busybox-binsh</code></td>
+        <td>CVE-2026-140044</td>
+        <td>HIGH</td>
+        <td>1.37.0-r20</td>
+        <td>1.37.0-r21</td>
+    </tr>
+    <tr>
+        <td><code>libcrypto3</code></td>
+        <td>CVE-2026-107494</td>
+        <td>HIGH</td>
+        <td>3.5.9-r0</td>
+        <td>3.5.10-r0</td>
     </tr>
     <tr>
         <td><code>libcrypto3</code></td>
@@ -720,10 +811,24 @@
     </tr>
     <tr>
         <td><code>libssl3</code></td>
+        <td>CVE-2026-107494</td>
+        <td>HIGH</td>
+        <td>3.5.9-r0</td>
+        <td>3.5.10-r0</td>
+    </tr>
+    <tr>
+        <td><code>libssl3</code></td>
         <td>CVE-2026-124709</td>
         <td>HIGH</td>
         <td>3.5.9-r0</td>
         <td>3.5.9-r2</td>
+    </tr>
+    <tr>
+        <td><code>ssl_client</code></td>
+        <td>CVE-2026-140044</td>
+        <td>HIGH</td>
+        <td>1.37.0-r20</td>
+        <td>1.37.0-r21</td>
     </tr>
 </table>
 <h4>No Misconfigurations found</h4>
@@ -733,7 +838,7 @@
 <h2>Image <code>natsio/nats-server-config-reloader:0.25.0</code></h2>
 
 <h3>Target <code>natsio/nats-server-config-reloader:0.25.0 (alpine 3.24.2)</code></h3>
-<h4>Vulnerabilities (5)</h4>
+<h4>Vulnerabilities (10)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -743,11 +848,39 @@
         <th>Fixed Version</th>
     </tr>
     <tr>
+        <td><code>busybox</code></td>
+        <td>CVE-2026-140044</td>
+        <td>HIGH</td>
+        <td>1.37.0-r31</td>
+        <td>1.37.0-r32</td>
+    </tr>
+    <tr>
+        <td><code>busybox-binsh</code></td>
+        <td>CVE-2026-140044</td>
+        <td>HIGH</td>
+        <td>1.37.0-r31</td>
+        <td>1.37.0-r32</td>
+    </tr>
+    <tr>
+        <td><code>libcrypto3</code></td>
+        <td>CVE-2026-107494</td>
+        <td>HIGH</td>
+        <td>3.5.8-r0</td>
+        <td>3.5.10-r0</td>
+    </tr>
+    <tr>
         <td><code>libcrypto3</code></td>
         <td>CVE-2026-124709</td>
         <td>HIGH</td>
         <td>3.5.8-r0</td>
         <td>3.5.9-r2</td>
+    </tr>
+    <tr>
+        <td><code>libssl3</code></td>
+        <td>CVE-2026-107494</td>
+        <td>HIGH</td>
+        <td>3.5.8-r0</td>
+        <td>3.5.10-r0</td>
     </tr>
     <tr>
         <td><code>libssl3</code></td>
@@ -769,6 +902,13 @@
         <td>HIGH</td>
         <td>1.2.6-r2</td>
         <td>1.2.6-r3</td>
+    </tr>
+    <tr>
+        <td><code>ssl_client</code></td>
+        <td>CVE-2026-140044</td>
+        <td>HIGH</td>
+        <td>1.37.0-r31</td>
+        <td>1.37.0-r32</td>
     </tr>
     <tr>
         <td><code>zlib</code></td>

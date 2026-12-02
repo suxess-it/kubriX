@@ -1,7 +1,7 @@
 <h2>Image <code>docker.io/bats/bats:1.14.0</code></h2>
 
 <h3>Target <code>docker.io/bats/bats:1.14.0 (alpine 3.24.1)</code></h3>
-<h4>Vulnerabilities (15)</h4>
+<h4>Vulnerabilities (20)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -9,6 +9,27 @@
         <th>Severity</th>
         <th>Installed Version</th>
         <th>Fixed Version</th>
+    </tr>
+    <tr>
+        <td><code>busybox</code></td>
+        <td>CVE-2026-140044</td>
+        <td>HIGH</td>
+        <td>1.37.0-r31</td>
+        <td>1.37.0-r32</td>
+    </tr>
+    <tr>
+        <td><code>busybox-binsh</code></td>
+        <td>CVE-2026-140044</td>
+        <td>HIGH</td>
+        <td>1.37.0-r31</td>
+        <td>1.37.0-r32</td>
+    </tr>
+    <tr>
+        <td><code>libcrypto3</code></td>
+        <td>CVE-2026-107494</td>
+        <td>HIGH</td>
+        <td>3.5.7-r0</td>
+        <td>3.5.10-r0</td>
     </tr>
     <tr>
         <td><code>libcrypto3</code></td>
@@ -23,6 +44,13 @@
         <td>HIGH</td>
         <td>3.5.7-r0</td>
         <td>3.5.8-r0</td>
+    </tr>
+    <tr>
+        <td><code>libssl3</code></td>
+        <td>CVE-2026-107494</td>
+        <td>HIGH</td>
+        <td>3.5.7-r0</td>
+        <td>3.5.10-r0</td>
     </tr>
     <tr>
         <td><code>libssl3</code></td>
@@ -107,6 +135,13 @@
         <td>HIGH</td>
         <td>5.42.2-r0</td>
         <td>5.42.3-r0</td>
+    </tr>
+    <tr>
+        <td><code>ssl_client</code></td>
+        <td>CVE-2026-140044</td>
+        <td>HIGH</td>
+        <td>1.37.0-r31</td>
+        <td>1.37.0-r32</td>
     </tr>
     <tr>
         <td><code>zlib</code></td>
@@ -369,7 +404,7 @@
 <h2>Image <code>quay.io/kiwigrid/k8s-sidecar:2.14.3</code></h2>
 
 <h3>Target <code>quay.io/kiwigrid/k8s-sidecar:2.14.3 (alpine 3.24.3)</code></h3>
-<h4>Vulnerabilities (2)</h4>
+<h4>Vulnerabilities (7)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -377,6 +412,27 @@
         <th>Severity</th>
         <th>Installed Version</th>
         <th>Fixed Version</th>
+    </tr>
+    <tr>
+        <td><code>busybox</code></td>
+        <td>CVE-2026-140044</td>
+        <td>HIGH</td>
+        <td>1.37.0-r31</td>
+        <td>1.37.0-r32</td>
+    </tr>
+    <tr>
+        <td><code>busybox-binsh</code></td>
+        <td>CVE-2026-140044</td>
+        <td>HIGH</td>
+        <td>1.37.0-r31</td>
+        <td>1.37.0-r32</td>
+    </tr>
+    <tr>
+        <td><code>libcrypto3</code></td>
+        <td>CVE-2026-107494</td>
+        <td>HIGH</td>
+        <td>3.5.9-r0</td>
+        <td>3.5.10-r0</td>
     </tr>
     <tr>
         <td><code>libcrypto3</code></td>
@@ -387,10 +443,24 @@
     </tr>
     <tr>
         <td><code>libssl3</code></td>
+        <td>CVE-2026-107494</td>
+        <td>HIGH</td>
+        <td>3.5.9-r0</td>
+        <td>3.5.10-r0</td>
+    </tr>
+    <tr>
+        <td><code>libssl3</code></td>
         <td>CVE-2026-124709</td>
         <td>HIGH</td>
         <td>3.5.9-r0</td>
         <td>3.5.9-r2</td>
+    </tr>
+    <tr>
+        <td><code>ssl_client</code></td>
+        <td>CVE-2026-140044</td>
+        <td>HIGH</td>
+        <td>1.37.0-r31</td>
+        <td>1.37.0-r32</td>
     </tr>
 </table>
 <h4>No Misconfigurations found</h4>

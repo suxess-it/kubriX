@@ -1,7 +1,7 @@
 <h2>Image <code>docker.io/library/redis:8.6.4-alpine</code></h2>
 
 <h3>Target <code>docker.io/library/redis:8.6.4-alpine (alpine 3.23.5)</code></h3>
-<h4>Vulnerabilities (11)</h4>
+<h4>Vulnerabilities (18)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -11,11 +11,53 @@
         <th>Fixed Version</th>
     </tr>
     <tr>
+        <td><code>busybox</code></td>
+        <td>CVE-2026-140044</td>
+        <td>HIGH</td>
+        <td>1.37.0-r30</td>
+        <td>1.37.0-r31</td>
+    </tr>
+    <tr>
+        <td><code>busybox-binsh</code></td>
+        <td>CVE-2026-140044</td>
+        <td>HIGH</td>
+        <td>1.37.0-r30</td>
+        <td>1.37.0-r31</td>
+    </tr>
+    <tr>
+        <td><code>libcrypto3</code></td>
+        <td>CVE-2026-107494</td>
+        <td>HIGH</td>
+        <td>3.5.7-r0</td>
+        <td>3.5.10-r0</td>
+    </tr>
+    <tr>
+        <td><code>libcrypto3</code></td>
+        <td>CVE-2026-124709</td>
+        <td>HIGH</td>
+        <td>3.5.7-r0</td>
+        <td>3.5.10-r0</td>
+    </tr>
+    <tr>
         <td><code>libcrypto3</code></td>
         <td>CVE-2026-14456</td>
         <td>HIGH</td>
         <td>3.5.7-r0</td>
         <td>3.5.8-r0</td>
+    </tr>
+    <tr>
+        <td><code>libssl3</code></td>
+        <td>CVE-2026-107494</td>
+        <td>HIGH</td>
+        <td>3.5.7-r0</td>
+        <td>3.5.10-r0</td>
+    </tr>
+    <tr>
+        <td><code>libssl3</code></td>
+        <td>CVE-2026-124709</td>
+        <td>HIGH</td>
+        <td>3.5.7-r0</td>
+        <td>3.5.10-r0</td>
     </tr>
     <tr>
         <td><code>libssl3</code></td>
@@ -81,6 +123,13 @@
         <td>2.41.6-r0</td>
     </tr>
     <tr>
+        <td><code>ssl_client</code></td>
+        <td>CVE-2026-140044</td>
+        <td>HIGH</td>
+        <td>1.37.0-r30</td>
+        <td>1.37.0-r31</td>
+    </tr>
+    <tr>
         <td><code>zlib</code></td>
         <td>CVE-2026-85091</td>
         <td>HIGH</td>
@@ -92,7 +141,7 @@
 <h2>Image <code>ghcr.io/dexidp/dex:v2.46.1</code></h2>
 
 <h3>Target <code>ghcr.io/dexidp/dex:v2.46.1 (alpine 3.24.2)</code></h3>
-<h4>Vulnerabilities (5)</h4>
+<h4>Vulnerabilities (10)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -102,11 +151,39 @@
         <th>Fixed Version</th>
     </tr>
     <tr>
+        <td><code>busybox</code></td>
+        <td>CVE-2026-140044</td>
+        <td>HIGH</td>
+        <td>1.37.0-r31</td>
+        <td>1.37.0-r32</td>
+    </tr>
+    <tr>
+        <td><code>busybox-binsh</code></td>
+        <td>CVE-2026-140044</td>
+        <td>HIGH</td>
+        <td>1.37.0-r31</td>
+        <td>1.37.0-r32</td>
+    </tr>
+    <tr>
+        <td><code>libcrypto3</code></td>
+        <td>CVE-2026-107494</td>
+        <td>HIGH</td>
+        <td>3.5.8-r0</td>
+        <td>3.5.10-r0</td>
+    </tr>
+    <tr>
         <td><code>libcrypto3</code></td>
         <td>CVE-2026-124709</td>
         <td>HIGH</td>
         <td>3.5.8-r0</td>
         <td>3.5.9-r2</td>
+    </tr>
+    <tr>
+        <td><code>libssl3</code></td>
+        <td>CVE-2026-107494</td>
+        <td>HIGH</td>
+        <td>3.5.8-r0</td>
+        <td>3.5.10-r0</td>
     </tr>
     <tr>
         <td><code>libssl3</code></td>
@@ -128,6 +205,13 @@
         <td>HIGH</td>
         <td>1.2.6-r2</td>
         <td>1.2.6-r3</td>
+    </tr>
+    <tr>
+        <td><code>ssl_client</code></td>
+        <td>CVE-2026-140044</td>
+        <td>HIGH</td>
+        <td>1.37.0-r31</td>
+        <td>1.37.0-r32</td>
     </tr>
     <tr>
         <td><code>zlib</code></td>

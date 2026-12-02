@@ -335,7 +335,7 @@
 </table>
 <h4>No Misconfigurations found</h4>
 <h3>Target <code>Node.js</code></h3>
-<h4>Vulnerabilities (364)</h4>
+<h4>Vulnerabilities (409)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -1088,6 +1088,20 @@
     </tr>
     <tr>
         <td><code>http-proxy-middleware</code></td>
+        <td>CVE-2026-140102</td>
+        <td>HIGH</td>
+        <td>2.0.9</td>
+        <td>2.0.12, 3.0.11, 4.2.2</td>
+    </tr>
+    <tr>
+        <td><code>http-proxy-middleware</code></td>
+        <td>CVE-2026-140102</td>
+        <td>HIGH</td>
+        <td>3.0.5</td>
+        <td>2.0.12, 3.0.11, 4.2.2</td>
+    </tr>
+    <tr>
+        <td><code>http-proxy-middleware</code></td>
         <td>CVE-2026-55603</td>
         <td>HIGH</td>
         <td>3.0.5</td>
@@ -1357,7 +1371,7 @@
         <td>CVE-2026-85393</td>
         <td>HIGH</td>
         <td>1.4.0</td>
-        <td></td>
+        <td>1.4.1</td>
     </tr>
     <tr>
         <td><code>protobufjs</code></td>
@@ -1410,6 +1424,118 @@
     </tr>
     <tr>
         <td><code>tar</code></td>
+        <td>CVE-2026-140234</td>
+        <td>HIGH</td>
+        <td>6.2.1</td>
+        <td>8.0.0</td>
+    </tr>
+    <tr>
+        <td><code>tar</code></td>
+        <td>CVE-2026-140234</td>
+        <td>HIGH</td>
+        <td>6.2.1</td>
+        <td>8.0.0</td>
+    </tr>
+    <tr>
+        <td><code>tar</code></td>
+        <td>CVE-2026-140236</td>
+        <td>HIGH</td>
+        <td>6.2.1</td>
+        <td>8.0.0</td>
+    </tr>
+    <tr>
+        <td><code>tar</code></td>
+        <td>CVE-2026-140236</td>
+        <td>HIGH</td>
+        <td>6.2.1</td>
+        <td>8.0.0</td>
+    </tr>
+    <tr>
+        <td><code>tar</code></td>
+        <td>CVE-2026-140238</td>
+        <td>HIGH</td>
+        <td>6.2.1</td>
+        <td>8.0.0</td>
+    </tr>
+    <tr>
+        <td><code>tar</code></td>
+        <td>CVE-2026-140238</td>
+        <td>HIGH</td>
+        <td>6.2.1</td>
+        <td>8.0.0</td>
+    </tr>
+    <tr>
+        <td><code>tar</code></td>
+        <td>CVE-2026-140239</td>
+        <td>HIGH</td>
+        <td>6.2.1</td>
+        <td>8.0.0</td>
+    </tr>
+    <tr>
+        <td><code>tar</code></td>
+        <td>CVE-2026-140239</td>
+        <td>HIGH</td>
+        <td>6.2.1</td>
+        <td>8.0.0</td>
+    </tr>
+    <tr>
+        <td><code>tar</code></td>
+        <td>CVE-2026-140240</td>
+        <td>HIGH</td>
+        <td>6.2.1</td>
+        <td>8.0.2</td>
+    </tr>
+    <tr>
+        <td><code>tar</code></td>
+        <td>CVE-2026-140240</td>
+        <td>HIGH</td>
+        <td>6.2.1</td>
+        <td>8.0.2</td>
+    </tr>
+    <tr>
+        <td><code>tar</code></td>
+        <td>CVE-2026-140244</td>
+        <td>HIGH</td>
+        <td>6.2.1</td>
+        <td>8.0.0</td>
+    </tr>
+    <tr>
+        <td><code>tar</code></td>
+        <td>CVE-2026-140244</td>
+        <td>HIGH</td>
+        <td>6.2.1</td>
+        <td>8.0.0</td>
+    </tr>
+    <tr>
+        <td><code>tar</code></td>
+        <td>CVE-2026-140246</td>
+        <td>HIGH</td>
+        <td>6.2.1</td>
+        <td>8.0.0</td>
+    </tr>
+    <tr>
+        <td><code>tar</code></td>
+        <td>CVE-2026-140246</td>
+        <td>HIGH</td>
+        <td>6.2.1</td>
+        <td>8.0.0</td>
+    </tr>
+    <tr>
+        <td><code>tar</code></td>
+        <td>CVE-2026-140247</td>
+        <td>HIGH</td>
+        <td>6.2.1</td>
+        <td>8.0.0</td>
+    </tr>
+    <tr>
+        <td><code>tar</code></td>
+        <td>CVE-2026-140247</td>
+        <td>HIGH</td>
+        <td>6.2.1</td>
+        <td>8.0.0</td>
+    </tr>
+    <tr>
+        <td><code>tar</code></td>
         <td>CVE-2026-23745</td>
         <td>HIGH</td>
         <td>6.2.1</td>
@@ -1526,6 +1652,97 @@
         <td>CRITICAL</td>
         <td>7.5.13</td>
         <td>7.5.19</td>
+    </tr>
+    <tr>
+        <td><code>tar</code></td>
+        <td>CVE-2026-140234</td>
+        <td>HIGH</td>
+        <td>7.5.13</td>
+        <td>8.0.0</td>
+    </tr>
+    <tr>
+        <td><code>tar</code></td>
+        <td>CVE-2026-140235</td>
+        <td>HIGH</td>
+        <td>7.5.13</td>
+        <td>8.0.0</td>
+    </tr>
+    <tr>
+        <td><code>tar</code></td>
+        <td>CVE-2026-140236</td>
+        <td>HIGH</td>
+        <td>7.5.13</td>
+        <td>8.0.0</td>
+    </tr>
+    <tr>
+        <td><code>tar</code></td>
+        <td>CVE-2026-140238</td>
+        <td>HIGH</td>
+        <td>7.5.13</td>
+        <td>8.0.0</td>
+    </tr>
+    <tr>
+        <td><code>tar</code></td>
+        <td>CVE-2026-140239</td>
+        <td>HIGH</td>
+        <td>7.5.13</td>
+        <td>8.0.0</td>
+    </tr>
+    <tr>
+        <td><code>tar</code></td>
+        <td>CVE-2026-140240</td>
+        <td>HIGH</td>
+        <td>7.5.13</td>
+        <td>8.0.2</td>
+    </tr>
+    <tr>
+        <td><code>tar</code></td>
+        <td>CVE-2026-140242</td>
+        <td>HIGH</td>
+        <td>7.5.13</td>
+        <td>7.5.24</td>
+    </tr>
+    <tr>
+        <td><code>tar</code></td>
+        <td>CVE-2026-140244</td>
+        <td>HIGH</td>
+        <td>7.5.13</td>
+        <td>8.0.0</td>
+    </tr>
+    <tr>
+        <td><code>tar</code></td>
+        <td>CVE-2026-140245</td>
+        <td>HIGH</td>
+        <td>7.5.13</td>
+        <td>8.0.0</td>
+    </tr>
+    <tr>
+        <td><code>tar</code></td>
+        <td>CVE-2026-140246</td>
+        <td>HIGH</td>
+        <td>7.5.13</td>
+        <td>8.0.0</td>
+    </tr>
+    <tr>
+        <td><code>tar</code></td>
+        <td>CVE-2026-140247</td>
+        <td>HIGH</td>
+        <td>7.5.13</td>
+        <td>8.0.0</td>
+    </tr>
+    <tr>
+        <td><code>tar</code></td>
+        <td>CVE-2026-140249</td>
+        <td>HIGH</td>
+        <td>7.5.13</td>
+        <td>8.0.0</td>
+    </tr>
+    <tr>
+        <td><code>tar</code></td>
+        <td>CVE-2026-140250</td>
+        <td>HIGH</td>
+        <td>7.5.13</td>
+        <td>8.0.0</td>
     </tr>
     <tr>
         <td><code>tar</code></td>
@@ -1547,6 +1764,97 @@
         <td>CRITICAL</td>
         <td>7.5.15</td>
         <td>7.5.19</td>
+    </tr>
+    <tr>
+        <td><code>tar</code></td>
+        <td>CVE-2026-140234</td>
+        <td>HIGH</td>
+        <td>7.5.15</td>
+        <td>8.0.0</td>
+    </tr>
+    <tr>
+        <td><code>tar</code></td>
+        <td>CVE-2026-140235</td>
+        <td>HIGH</td>
+        <td>7.5.15</td>
+        <td>8.0.0</td>
+    </tr>
+    <tr>
+        <td><code>tar</code></td>
+        <td>CVE-2026-140236</td>
+        <td>HIGH</td>
+        <td>7.5.15</td>
+        <td>8.0.0</td>
+    </tr>
+    <tr>
+        <td><code>tar</code></td>
+        <td>CVE-2026-140238</td>
+        <td>HIGH</td>
+        <td>7.5.15</td>
+        <td>8.0.0</td>
+    </tr>
+    <tr>
+        <td><code>tar</code></td>
+        <td>CVE-2026-140239</td>
+        <td>HIGH</td>
+        <td>7.5.15</td>
+        <td>8.0.0</td>
+    </tr>
+    <tr>
+        <td><code>tar</code></td>
+        <td>CVE-2026-140240</td>
+        <td>HIGH</td>
+        <td>7.5.15</td>
+        <td>8.0.2</td>
+    </tr>
+    <tr>
+        <td><code>tar</code></td>
+        <td>CVE-2026-140242</td>
+        <td>HIGH</td>
+        <td>7.5.15</td>
+        <td>7.5.24</td>
+    </tr>
+    <tr>
+        <td><code>tar</code></td>
+        <td>CVE-2026-140244</td>
+        <td>HIGH</td>
+        <td>7.5.15</td>
+        <td>8.0.0</td>
+    </tr>
+    <tr>
+        <td><code>tar</code></td>
+        <td>CVE-2026-140245</td>
+        <td>HIGH</td>
+        <td>7.5.15</td>
+        <td>8.0.0</td>
+    </tr>
+    <tr>
+        <td><code>tar</code></td>
+        <td>CVE-2026-140246</td>
+        <td>HIGH</td>
+        <td>7.5.15</td>
+        <td>8.0.0</td>
+    </tr>
+    <tr>
+        <td><code>tar</code></td>
+        <td>CVE-2026-140247</td>
+        <td>HIGH</td>
+        <td>7.5.15</td>
+        <td>8.0.0</td>
+    </tr>
+    <tr>
+        <td><code>tar</code></td>
+        <td>CVE-2026-140249</td>
+        <td>HIGH</td>
+        <td>7.5.15</td>
+        <td>8.0.0</td>
+    </tr>
+    <tr>
+        <td><code>tar</code></td>
+        <td>CVE-2026-140250</td>
+        <td>HIGH</td>
+        <td>7.5.15</td>
+        <td>8.0.0</td>
     </tr>
     <tr>
         <td><code>tar</code></td>
@@ -2884,6 +3192,13 @@
         <td>HIGH</td>
         <td>3.11.6</td>
         <td>3.11.8</td>
+    </tr>
+    <tr>
+        <td><code>ws</code></td>
+        <td>CVE-2026-140009</td>
+        <td>HIGH</td>
+        <td>8.20.0</td>
+        <td>5.2.8, 6.2.7, 7.5.14, 8.23.0</td>
     </tr>
     <tr>
         <td><code>ws</code></td>

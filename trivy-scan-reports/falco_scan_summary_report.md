@@ -1900,7 +1900,7 @@
 <h2>Image <code>docker.io/falcosecurity/falcosidekick:2.32.0</code></h2>
 
 <h3>Target <code>docker.io/falcosecurity/falcosidekick:2.32.0 (alpine 3.22.1)</code></h3>
-<h4>Vulnerabilities (26)</h4>
+<h4>Vulnerabilities (31)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -1910,6 +1910,20 @@
         <th>Fixed Version</th>
     </tr>
     <tr>
+        <td><code>busybox</code></td>
+        <td>CVE-2026-140044</td>
+        <td>HIGH</td>
+        <td>1.37.0-r18</td>
+        <td>1.37.0-r21</td>
+    </tr>
+    <tr>
+        <td><code>busybox-binsh</code></td>
+        <td>CVE-2026-140044</td>
+        <td>HIGH</td>
+        <td>1.37.0-r18</td>
+        <td>1.37.0-r21</td>
+    </tr>
+    <tr>
         <td><code>libcrypto3</code></td>
         <td>CVE-2026-31789</td>
         <td>CRITICAL</td>
@@ -1929,6 +1943,13 @@
         <td>HIGH</td>
         <td>3.5.1-r0</td>
         <td>3.5.5-r0</td>
+    </tr>
+    <tr>
+        <td><code>libcrypto3</code></td>
+        <td>CVE-2026-107494</td>
+        <td>HIGH</td>
+        <td>3.5.1-r0</td>
+        <td>3.5.10-r0</td>
     </tr>
     <tr>
         <td><code>libcrypto3</code></td>
@@ -1999,6 +2020,13 @@
         <td>HIGH</td>
         <td>3.5.1-r0</td>
         <td>3.5.5-r0</td>
+    </tr>
+    <tr>
+        <td><code>libssl3</code></td>
+        <td>CVE-2026-107494</td>
+        <td>HIGH</td>
+        <td>3.5.1-r0</td>
+        <td>3.5.10-r0</td>
     </tr>
     <tr>
         <td><code>libssl3</code></td>
@@ -2076,6 +2104,13 @@
         <td>HIGH</td>
         <td>1.2.5-r10</td>
         <td>1.2.5-r12</td>
+    </tr>
+    <tr>
+        <td><code>ssl_client</code></td>
+        <td>CVE-2026-140044</td>
+        <td>HIGH</td>
+        <td>1.37.0-r18</td>
+        <td>1.37.0-r21</td>
     </tr>
     <tr>
         <td><code>zlib</code></td>

@@ -4,7 +4,7 @@
 <h2>Image <code>komodorio/komoplane:0.2.1</code></h2>
 
 <h3>Target <code>komodorio/komoplane:0.2.1 (alpine 3.23.3)</code></h3>
-<h4>Vulnerabilities (20)</h4>
+<h4>Vulnerabilities (27)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -14,11 +14,39 @@
         <th>Fixed Version</th>
     </tr>
     <tr>
+        <td><code>busybox</code></td>
+        <td>CVE-2026-140044</td>
+        <td>HIGH</td>
+        <td>1.37.0-r30</td>
+        <td>1.37.0-r31</td>
+    </tr>
+    <tr>
+        <td><code>busybox-binsh</code></td>
+        <td>CVE-2026-140044</td>
+        <td>HIGH</td>
+        <td>1.37.0-r30</td>
+        <td>1.37.0-r31</td>
+    </tr>
+    <tr>
         <td><code>libcrypto3</code></td>
         <td>CVE-2026-31789</td>
         <td>CRITICAL</td>
         <td>3.5.5-r0</td>
         <td>3.5.6-r0</td>
+    </tr>
+    <tr>
+        <td><code>libcrypto3</code></td>
+        <td>CVE-2026-107494</td>
+        <td>HIGH</td>
+        <td>3.5.5-r0</td>
+        <td>3.5.10-r0</td>
+    </tr>
+    <tr>
+        <td><code>libcrypto3</code></td>
+        <td>CVE-2026-124709</td>
+        <td>HIGH</td>
+        <td>3.5.5-r0</td>
+        <td>3.5.10-r0</td>
     </tr>
     <tr>
         <td><code>libcrypto3</code></td>
@@ -68,6 +96,20 @@
         <td>CRITICAL</td>
         <td>3.5.5-r0</td>
         <td>3.5.6-r0</td>
+    </tr>
+    <tr>
+        <td><code>libssl3</code></td>
+        <td>CVE-2026-107494</td>
+        <td>HIGH</td>
+        <td>3.5.5-r0</td>
+        <td>3.5.10-r0</td>
+    </tr>
+    <tr>
+        <td><code>libssl3</code></td>
+        <td>CVE-2026-124709</td>
+        <td>HIGH</td>
+        <td>3.5.5-r0</td>
+        <td>3.5.10-r0</td>
     </tr>
     <tr>
         <td><code>libssl3</code></td>
@@ -138,6 +180,13 @@
         <td>HIGH</td>
         <td>1.2.5-r21</td>
         <td>1.2.5-r23</td>
+    </tr>
+    <tr>
+        <td><code>ssl_client</code></td>
+        <td>CVE-2026-140044</td>
+        <td>HIGH</td>
+        <td>1.37.0-r30</td>
+        <td>1.37.0-r31</td>
     </tr>
     <tr>
         <td><code>zlib</code></td>
