@@ -1,4 +1,9 @@
 seaweedfs-operator:
+  # Watch the SeaweedFS cluster and the namespaces that declare S3 resources.
+  watchNamespaces:
+    - seaweedfs
+    - loki
+    - mimir
   webhook:
     certManager:
       # no issuerRef: the operator chart creates a self-signed Issuer for the in-cluster webhook certificate
