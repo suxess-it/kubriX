@@ -1,0 +1,14 @@
+{{- $operator := index .Values "seaweedfs-operator" }}
+{{- range $namespace := $operator.watchNamespaces | default (list) | uniq }}
+{{- if ne $namespace $.Release.Namespace }}
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: {{ $namespace | quote }}
+  annotations:
+    # The operator's RBAC depends on these namespaces, which also host other apps.
+    argocd.argoproj.io/sync-wave: "-1"
+    argocd.argoproj.io/sync-options: Prune=false,Delete=false
+{{- end }}
+{{- end }}
