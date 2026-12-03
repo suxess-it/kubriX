@@ -30,14 +30,13 @@ velero:
       enabled: true
     prometheusRule:
       enabled: true
-  crdjob:
-    resources:
-      requests:
-        cpu: 128m
-        memory: 128Mi
-      limits:
-        cpu: 128m
-        memory: 128Mi
+  upgradeJobResources:
+    requests:
+      cpu: 128m
+      memory: 128Mi
+    limits:
+      cpu: 128m
+      memory: 128Mi
   configuration:
     backupStorageLocation: []
     volumeSnapshotLocation: []
