@@ -1,6 +1,6 @@
-<h2>Image <code>docker.io/traefik:v3.7.20</code></h2>
+<h2>Image <code>docker.io/traefik:v3.8.0</code></h2>
 
-<h3>Target <code>docker.io/traefik:v3.7.20 (alpine 3.24.4)</code></h3>
+<h3>Target <code>docker.io/traefik:v3.8.0 (alpine 3.24.4)</code></h3>
 <h4>Vulnerabilities (7)</h4>
 <table>
     <tr>

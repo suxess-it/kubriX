@@ -4,7 +4,7 @@
 <h4>No Vulnerabilities found</h4>
 <h4>No Misconfigurations found</h4>
 <h3>Target <code>tempo</code></h3>
-<h4>Vulnerabilities (2)</h4>
+<h4>Vulnerabilities (4)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -19,6 +19,20 @@
         <td>HIGH</td>
         <td>v4.1.4</td>
         <td>4.1.6</td>
+    </tr>
+    <tr>
+        <td><code>go.opentelemetry.io/collector/config/configgrpc</code></td>
+        <td>GHSA-vf52-ppm4-c35w</td>
+        <td>HIGH</td>
+        <td>v0.153.0</td>
+        <td>1.71.0</td>
+    </tr>
+    <tr>
+        <td><code>go.opentelemetry.io/collector/config/confighttp</code></td>
+        <td>GHSA-vf52-ppm4-c35w</td>
+        <td>HIGH</td>
+        <td>v0.153.0</td>
+        <td>1.71.0</td>
     </tr>
     <tr>
         <td><code>golang.org/x/net</code></td>

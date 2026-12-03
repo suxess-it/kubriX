@@ -328,7 +328,7 @@
 <h2>Image <code>icr.io/kubecost/cost-model:2.9.7</code></h2>
 
 <h3>Target <code>icr.io/kubecost/cost-model:2.9.7 (redhat 9.8)</code></h3>
-<h4>Vulnerabilities (70)</h4>
+<h4>Vulnerabilities (71)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -385,6 +385,13 @@
         <td>HIGH</td>
         <td>2.5.0-6.el9_8.1</td>
         <td>2.5.0-9.el9_9.8</td>
+    </tr>
+    <tr>
+        <td><code>expat</code></td>
+        <td>CVE-2026-137992</td>
+        <td>HIGH</td>
+        <td>2.5.0-6.el9_8.1</td>
+        <td></td>
     </tr>
     <tr>
         <td><code>expat</code></td>
@@ -1250,7 +1257,7 @@
 <h2>Image <code>icr.io/kubecost/frontend:2.9.7</code></h2>
 
 <h3>Target <code>icr.io/kubecost/frontend:2.9.7 (redhat 9.8)</code></h3>
-<h4>Vulnerabilities (115)</h4>
+<h4>Vulnerabilities (113)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -1307,6 +1314,13 @@
         <td>HIGH</td>
         <td>2.5.0-6.el9_8.1</td>
         <td>2.5.0-9.el9_9.8</td>
+    </tr>
+    <tr>
+        <td><code>expat</code></td>
+        <td>CVE-2026-137992</td>
+        <td>HIGH</td>
+        <td>2.5.0-6.el9_8.1</td>
+        <td></td>
     </tr>
     <tr>
         <td><code>expat</code></td>
@@ -1695,13 +1709,6 @@
     </tr>
     <tr>
         <td><code>nginx</code></td>
-        <td>CVE-2026-8711</td>
-        <td>HIGH</td>
-        <td>2:1.20.1-28.el9_8.2</td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><code>nginx</code></td>
         <td>CVE-2026-9256</td>
         <td>HIGH</td>
         <td>2:1.20.1-28.el9_8.2</td>
@@ -1800,13 +1807,6 @@
     </tr>
     <tr>
         <td><code>nginx-core</code></td>
-        <td>CVE-2026-8711</td>
-        <td>HIGH</td>
-        <td>2:1.20.1-28.el9_8.2</td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><code>nginx-core</code></td>
         <td>CVE-2026-9256</td>
         <td>HIGH</td>
         <td>2:1.20.1-28.el9_8.2</td>
@@ -1902,13 +1902,6 @@
         <td>HIGH</td>
         <td>2:1.20.1-28.el9_8.2</td>
         <td>2:1.20.1-28.el9_8.5</td>
-    </tr>
-    <tr>
-        <td><code>nginx-filesystem</code></td>
-        <td>CVE-2026-8711</td>
-        <td>HIGH</td>
-        <td>2:1.20.1-28.el9_8.2</td>
-        <td></td>
     </tr>
     <tr>
         <td><code>nginx-filesystem</code></td>
@@ -2069,7 +2062,7 @@
 <h2>Image <code>icr.io/kubecost/modeling:v0.1.34</code></h2>
 
 <h3>Target <code>icr.io/kubecost/modeling:v0.1.34 (redhat 9.7)</code></h3>
-<h4>Vulnerabilities (92)</h4>
+<h4>Vulnerabilities (93)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -2119,6 +2112,13 @@
         <td>HIGH</td>
         <td>2.5.0-5.el9_7.1</td>
         <td>2.5.0-9.el9_9.8</td>
+    </tr>
+    <tr>
+        <td><code>expat</code></td>
+        <td>CVE-2026-137992</td>
+        <td>HIGH</td>
+        <td>2.5.0-5.el9_7.1</td>
+        <td></td>
     </tr>
     <tr>
         <td><code>expat</code></td>

@@ -1,7 +1,7 @@
 <h2>Image <code>docker.io/dserio83/velero-api:0.3.1</code></h2>
 
 <h3>Target <code>docker.io/dserio83/velero-api:0.3.1 (debian 12.11)</code></h3>
-<h4>Vulnerabilities (265)</h4>
+<h4>Vulnerabilities (258)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -27,13 +27,6 @@
     <tr>
         <td><code>bsdutils</code></td>
         <td>CVE-2026-53615</td>
-        <td>HIGH</td>
-        <td>1:2.38.1-5+deb12u3</td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><code>bsdutils</code></td>
-        <td>CVE-2026-78410</td>
         <td>HIGH</td>
         <td>1:2.38.1-5+deb12u3</td>
         <td></td>
@@ -193,13 +186,6 @@
         <td></td>
     </tr>
     <tr>
-        <td><code>libblkid1</code></td>
-        <td>CVE-2026-78410</td>
-        <td>HIGH</td>
-        <td>2.38.1-5+deb12u3</td>
-        <td></td>
-    </tr>
-    <tr>
         <td><code>libbrotli1</code></td>
         <td>CVE-2026-111497</td>
         <td>CRITICAL</td>
@@ -342,6 +328,13 @@
     <tr>
         <td><code>libexpat1</code></td>
         <td>CVE-2026-118370</td>
+        <td>HIGH</td>
+        <td>2.5.0-1+deb12u1</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libexpat1</code></td>
+        <td>CVE-2026-137992</td>
         <td>HIGH</td>
         <td>2.5.0-1+deb12u1</td>
         <td></td>
@@ -893,13 +886,6 @@
         <td></td>
     </tr>
     <tr>
-        <td><code>libmount1</code></td>
-        <td>CVE-2026-78410</td>
-        <td>HIGH</td>
-        <td>2.38.1-5+deb12u3</td>
-        <td></td>
-    </tr>
-    <tr>
         <td><code>libncursesw6</code></td>
         <td>CVE-2025-69720</td>
         <td>HIGH</td>
@@ -1187,13 +1173,6 @@
         <td></td>
     </tr>
     <tr>
-        <td><code>libsmartcols1</code></td>
-        <td>CVE-2026-78410</td>
-        <td>HIGH</td>
-        <td>2.38.1-5+deb12u3</td>
-        <td></td>
-    </tr>
-    <tr>
         <td><code>libsqlite3-0</code></td>
         <td>CVE-2025-7458</td>
         <td>CRITICAL</td>
@@ -1355,13 +1334,6 @@
         <td></td>
     </tr>
     <tr>
-        <td><code>libuuid1</code></td>
-        <td>CVE-2026-78410</td>
-        <td>HIGH</td>
-        <td>2.38.1-5+deb12u3</td>
-        <td></td>
-    </tr>
-    <tr>
         <td><code>libzstd1</code></td>
         <td>CVE-2026-124851</td>
         <td>HIGH</td>
@@ -1378,13 +1350,6 @@
     <tr>
         <td><code>mount</code></td>
         <td>CVE-2026-53615</td>
-        <td>HIGH</td>
-        <td>2.38.1-5+deb12u3</td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><code>mount</code></td>
-        <td>CVE-2026-78410</td>
         <td>HIGH</td>
         <td>2.38.1-5+deb12u3</td>
         <td></td>
@@ -1824,13 +1789,6 @@
         <td></td>
     </tr>
     <tr>
-        <td><code>util-linux</code></td>
-        <td>CVE-2026-78410</td>
-        <td>HIGH</td>
-        <td>2.38.1-5+deb12u3</td>
-        <td></td>
-    </tr>
-    <tr>
         <td><code>util-linux-extra</code></td>
         <td>CVE-2026-53613</td>
         <td>HIGH</td>
@@ -1840,13 +1798,6 @@
     <tr>
         <td><code>util-linux-extra</code></td>
         <td>CVE-2026-53615</td>
-        <td>HIGH</td>
-        <td>2.38.1-5+deb12u3</td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><code>util-linux-extra</code></td>
-        <td>CVE-2026-78410</td>
         <td>HIGH</td>
         <td>2.38.1-5+deb12u3</td>
         <td></td>
@@ -2508,7 +2459,7 @@
 </table>
 <h4>No Misconfigurations found</h4>
 <h3>Target <code>Node.js</code></h3>
-<h4>Vulnerabilities (68)</h4>
+<h4>Vulnerabilities (70)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -2883,6 +2834,20 @@
     </tr>
     <tr>
         <td><code>tar</code></td>
+        <td>CVE-2026-140230</td>
+        <td>HIGH</td>
+        <td>6.2.0</td>
+        <td>8.0.0</td>
+    </tr>
+    <tr>
+        <td><code>tar</code></td>
+        <td>CVE-2026-140231</td>
+        <td>HIGH</td>
+        <td>6.2.0</td>
+        <td>8.0.0</td>
+    </tr>
+    <tr>
+        <td><code>tar</code></td>
         <td>CVE-2026-140234</td>
         <td>HIGH</td>
         <td>6.2.0</td>
@@ -3192,7 +3157,7 @@
 <h2>Image <code>docker.io/dserio83/velero-watchdog:0.1.8</code></h2>
 
 <h3>Target <code>docker.io/dserio83/velero-watchdog:0.1.8 (debian 12.10)</code></h3>
-<h4>Vulnerabilities (227)</h4>
+<h4>Vulnerabilities (220)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -3218,13 +3183,6 @@
     <tr>
         <td><code>bsdutils</code></td>
         <td>CVE-2026-53615</td>
-        <td>HIGH</td>
-        <td>1:2.38.1-5+deb12u3</td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><code>bsdutils</code></td>
-        <td>CVE-2026-78410</td>
         <td>HIGH</td>
         <td>1:2.38.1-5+deb12u3</td>
         <td></td>
@@ -3384,13 +3342,6 @@
         <td></td>
     </tr>
     <tr>
-        <td><code>libblkid1</code></td>
-        <td>CVE-2026-78410</td>
-        <td>HIGH</td>
-        <td>2.38.1-5+deb12u3</td>
-        <td></td>
-    </tr>
-    <tr>
         <td><code>libbrotli1</code></td>
         <td>CVE-2026-111497</td>
         <td>CRITICAL</td>
@@ -3533,6 +3484,13 @@
     <tr>
         <td><code>libexpat1</code></td>
         <td>CVE-2026-118370</td>
+        <td>HIGH</td>
+        <td>2.5.0-1+deb12u1</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libexpat1</code></td>
+        <td>CVE-2026-137992</td>
         <td>HIGH</td>
         <td>2.5.0-1+deb12u1</td>
         <td></td>
@@ -4098,13 +4056,6 @@
         <td></td>
     </tr>
     <tr>
-        <td><code>libmount1</code></td>
-        <td>CVE-2026-78410</td>
-        <td>HIGH</td>
-        <td>2.38.1-5+deb12u3</td>
-        <td></td>
-    </tr>
-    <tr>
         <td><code>libncursesw6</code></td>
         <td>CVE-2025-69720</td>
         <td>HIGH</td>
@@ -4247,13 +4198,6 @@
     <tr>
         <td><code>libsmartcols1</code></td>
         <td>CVE-2026-53615</td>
-        <td>HIGH</td>
-        <td>2.38.1-5+deb12u3</td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><code>libsmartcols1</code></td>
-        <td>CVE-2026-78410</td>
         <td>HIGH</td>
         <td>2.38.1-5+deb12u3</td>
         <td></td>
@@ -4420,13 +4364,6 @@
         <td></td>
     </tr>
     <tr>
-        <td><code>libuuid1</code></td>
-        <td>CVE-2026-78410</td>
-        <td>HIGH</td>
-        <td>2.38.1-5+deb12u3</td>
-        <td></td>
-    </tr>
-    <tr>
         <td><code>libzstd1</code></td>
         <td>CVE-2026-124851</td>
         <td>HIGH</td>
@@ -4443,13 +4380,6 @@
     <tr>
         <td><code>mount</code></td>
         <td>CVE-2026-53615</td>
-        <td>HIGH</td>
-        <td>2.38.1-5+deb12u3</td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><code>mount</code></td>
-        <td>CVE-2026-78410</td>
         <td>HIGH</td>
         <td>2.38.1-5+deb12u3</td>
         <td></td>
@@ -4735,13 +4665,6 @@
         <td></td>
     </tr>
     <tr>
-        <td><code>util-linux</code></td>
-        <td>CVE-2026-78410</td>
-        <td>HIGH</td>
-        <td>2.38.1-5+deb12u3</td>
-        <td></td>
-    </tr>
-    <tr>
         <td><code>util-linux-extra</code></td>
         <td>CVE-2026-53613</td>
         <td>HIGH</td>
@@ -4751,13 +4674,6 @@
     <tr>
         <td><code>util-linux-extra</code></td>
         <td>CVE-2026-53615</td>
-        <td>HIGH</td>
-        <td>2.38.1-5+deb12u3</td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><code>util-linux-extra</code></td>
-        <td>CVE-2026-78410</td>
         <td>HIGH</td>
         <td>2.38.1-5+deb12u3</td>
         <td></td>
