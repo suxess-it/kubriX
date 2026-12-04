@@ -57,7 +57,7 @@
 <h2>Image <code>ghcr.io/suxess-it/sx-backstage:v1.51.2</code></h2>
 
 <h3>Target <code>ghcr.io/suxess-it/sx-backstage:v1.51.2 (wolfi 20230201)</code></h3>
-<h4>Vulnerabilities (38)</h4>
+<h4>Vulnerabilities (39)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -235,6 +235,13 @@
         <td>12.2.0-r1</td>
     </tr>
     <tr>
+        <td><code>npm-12</code></td>
+        <td>CVE-2026-140008</td>
+        <td>HIGH</td>
+        <td>12.0.2-r2</td>
+        <td>12.2.3-r2</td>
+    </tr>
+    <tr>
         <td><code>py3-pip-wheel</code></td>
         <td>CVE-2026-111943</td>
         <td>HIGH</td>
@@ -335,7 +342,7 @@
 </table>
 <h4>No Misconfigurations found</h4>
 <h3>Target <code>Node.js</code></h3>
-<h4>Vulnerabilities (417)</h4>
+<h4>Vulnerabilities (418)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -999,6 +1006,13 @@
         <td><code>cross-spawn</code></td>
         <td>CVE-2026-137199</td>
         <td>CRITICAL</td>
+        <td>7.0.6</td>
+        <td>7.1.0, 6.0.7</td>
+    </tr>
+    <tr>
+        <td><code>cross-spawn</code></td>
+        <td>CVE-2026-137198</td>
+        <td>HIGH</td>
         <td>7.0.6</td>
         <td>7.1.0, 6.0.7</td>
     </tr>
@@ -3277,14 +3291,14 @@
     </tr>
     <tr>
         <td><code>certifi</code></td>
-        <td>GHSA-6q48-6c7w-9gw2</td>
+        <td>CVE-2026-144304</td>
         <td>CRITICAL</td>
         <td>2026.7.22</td>
         <td>2026.10.18</td>
     </tr>
     <tr>
         <td><code>certifi</code></td>
-        <td>GHSA-6q48-6c7w-9gw2</td>
+        <td>CVE-2026-144304</td>
         <td>CRITICAL</td>
         <td>2026.6.17</td>
         <td>2026.10.18</td>

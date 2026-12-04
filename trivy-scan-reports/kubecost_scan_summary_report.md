@@ -328,7 +328,7 @@
 <h2>Image <code>icr.io/kubecost/cost-model:2.9.7</code></h2>
 
 <h3>Target <code>icr.io/kubecost/cost-model:2.9.7 (redhat 9.8)</code></h3>
-<h4>Vulnerabilities (71)</h4>
+<h4>Vulnerabilities (64)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -548,13 +548,6 @@
         <td>2.37.4-28.el9_9</td>
     </tr>
     <tr>
-        <td><code>libblkid</code></td>
-        <td>CVE-2026-53615</td>
-        <td>HIGH</td>
-        <td>2.37.4-25.el9</td>
-        <td>2.37.4-28.el9_9.1</td>
-    </tr>
-    <tr>
         <td><code>libcurl-minimal</code></td>
         <td>CVE-2026-8286</td>
         <td>HIGH</td>
@@ -632,25 +625,11 @@
         <td>2.37.4-28.el9_9</td>
     </tr>
     <tr>
-        <td><code>libfdisk</code></td>
-        <td>CVE-2026-53615</td>
-        <td>HIGH</td>
-        <td>2.37.4-25.el9</td>
-        <td>2.37.4-28.el9_9.1</td>
-    </tr>
-    <tr>
         <td><code>libmount</code></td>
         <td>CVE-2026-53613</td>
         <td>HIGH</td>
         <td>2.37.4-25.el9</td>
         <td>2.37.4-28.el9_9</td>
-    </tr>
-    <tr>
-        <td><code>libmount</code></td>
-        <td>CVE-2026-53615</td>
-        <td>HIGH</td>
-        <td>2.37.4-25.el9</td>
-        <td>2.37.4-28.el9_9.1</td>
     </tr>
     <tr>
         <td><code>libsmartcols</code></td>
@@ -660,25 +639,11 @@
         <td>2.37.4-28.el9_9</td>
     </tr>
     <tr>
-        <td><code>libsmartcols</code></td>
-        <td>CVE-2026-53615</td>
-        <td>HIGH</td>
-        <td>2.37.4-25.el9</td>
-        <td>2.37.4-28.el9_9.1</td>
-    </tr>
-    <tr>
         <td><code>libuuid</code></td>
         <td>CVE-2026-53613</td>
         <td>HIGH</td>
         <td>2.37.4-25.el9</td>
         <td>2.37.4-28.el9_9</td>
-    </tr>
-    <tr>
-        <td><code>libuuid</code></td>
-        <td>CVE-2026-53615</td>
-        <td>HIGH</td>
-        <td>2.37.4-25.el9</td>
-        <td>2.37.4-28.el9_9.1</td>
     </tr>
     <tr>
         <td><code>libxml2</code></td>
@@ -814,25 +779,11 @@
         <td>2.37.4-28.el9_9</td>
     </tr>
     <tr>
-        <td><code>util-linux</code></td>
-        <td>CVE-2026-53615</td>
-        <td>HIGH</td>
-        <td>2.37.4-25.el9</td>
-        <td>2.37.4-28.el9_9.1</td>
-    </tr>
-    <tr>
         <td><code>util-linux-core</code></td>
         <td>CVE-2026-53613</td>
         <td>HIGH</td>
         <td>2.37.4-25.el9</td>
         <td>2.37.4-28.el9_9</td>
-    </tr>
-    <tr>
-        <td><code>util-linux-core</code></td>
-        <td>CVE-2026-53615</td>
-        <td>HIGH</td>
-        <td>2.37.4-25.el9</td>
-        <td>2.37.4-28.el9_9.1</td>
     </tr>
 </table>
 <h4>No Misconfigurations found</h4>
@@ -1257,7 +1208,7 @@
 <h2>Image <code>icr.io/kubecost/frontend:2.9.7</code></h2>
 
 <h3>Target <code>icr.io/kubecost/frontend:2.9.7 (redhat 9.8)</code></h3>
-<h4>Vulnerabilities (113)</h4>
+<h4>Vulnerabilities (106)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -1477,13 +1428,6 @@
         <td>2.37.4-28.el9_9</td>
     </tr>
     <tr>
-        <td><code>libblkid</code></td>
-        <td>CVE-2026-53615</td>
-        <td>HIGH</td>
-        <td>2.37.4-25.el9</td>
-        <td>2.37.4-28.el9_9.1</td>
-    </tr>
-    <tr>
         <td><code>libcurl-minimal</code></td>
         <td>CVE-2026-8286</td>
         <td>HIGH</td>
@@ -1561,25 +1505,11 @@
         <td>2.37.4-28.el9_9</td>
     </tr>
     <tr>
-        <td><code>libfdisk</code></td>
-        <td>CVE-2026-53615</td>
-        <td>HIGH</td>
-        <td>2.37.4-25.el9</td>
-        <td>2.37.4-28.el9_9.1</td>
-    </tr>
-    <tr>
         <td><code>libmount</code></td>
         <td>CVE-2026-53613</td>
         <td>HIGH</td>
         <td>2.37.4-25.el9</td>
         <td>2.37.4-28.el9_9</td>
-    </tr>
-    <tr>
-        <td><code>libmount</code></td>
-        <td>CVE-2026-53615</td>
-        <td>HIGH</td>
-        <td>2.37.4-25.el9</td>
-        <td>2.37.4-28.el9_9.1</td>
     </tr>
     <tr>
         <td><code>libsmartcols</code></td>
@@ -1589,25 +1519,11 @@
         <td>2.37.4-28.el9_9</td>
     </tr>
     <tr>
-        <td><code>libsmartcols</code></td>
-        <td>CVE-2026-53615</td>
-        <td>HIGH</td>
-        <td>2.37.4-25.el9</td>
-        <td>2.37.4-28.el9_9.1</td>
-    </tr>
-    <tr>
         <td><code>libuuid</code></td>
         <td>CVE-2026-53613</td>
         <td>HIGH</td>
         <td>2.37.4-25.el9</td>
         <td>2.37.4-28.el9_9</td>
-    </tr>
-    <tr>
-        <td><code>libuuid</code></td>
-        <td>CVE-2026-53615</td>
-        <td>HIGH</td>
-        <td>2.37.4-25.el9</td>
-        <td>2.37.4-28.el9_9.1</td>
     </tr>
     <tr>
         <td><code>libxml2</code></td>
@@ -2037,32 +1953,18 @@
         <td>2.37.4-28.el9_9</td>
     </tr>
     <tr>
-        <td><code>util-linux</code></td>
-        <td>CVE-2026-53615</td>
-        <td>HIGH</td>
-        <td>2.37.4-25.el9</td>
-        <td>2.37.4-28.el9_9.1</td>
-    </tr>
-    <tr>
         <td><code>util-linux-core</code></td>
         <td>CVE-2026-53613</td>
         <td>HIGH</td>
         <td>2.37.4-25.el9</td>
         <td>2.37.4-28.el9_9</td>
     </tr>
-    <tr>
-        <td><code>util-linux-core</code></td>
-        <td>CVE-2026-53615</td>
-        <td>HIGH</td>
-        <td>2.37.4-25.el9</td>
-        <td>2.37.4-28.el9_9.1</td>
-    </tr>
 </table>
 <h4>No Misconfigurations found</h4>
 <h2>Image <code>icr.io/kubecost/modeling:v0.1.34</code></h2>
 
 <h3>Target <code>icr.io/kubecost/modeling:v0.1.34 (redhat 9.7)</code></h3>
-<h4>Vulnerabilities (93)</h4>
+<h4>Vulnerabilities (89)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -2331,13 +2233,6 @@
         <td>2.37.4-28.el9_9</td>
     </tr>
     <tr>
-        <td><code>libblkid</code></td>
-        <td>CVE-2026-53615</td>
-        <td>HIGH</td>
-        <td>2.37.4-21.el9</td>
-        <td>2.37.4-28.el9_9.1</td>
-    </tr>
-    <tr>
         <td><code>libcap</code></td>
         <td>CVE-2026-4878</td>
         <td>HIGH</td>
@@ -2422,13 +2317,6 @@
         <td>2.37.4-28.el9_9</td>
     </tr>
     <tr>
-        <td><code>libmount</code></td>
-        <td>CVE-2026-53615</td>
-        <td>HIGH</td>
-        <td>2.37.4-21.el9</td>
-        <td>2.37.4-28.el9_9.1</td>
-    </tr>
-    <tr>
         <td><code>libnghttp2</code></td>
         <td>CVE-2026-27135</td>
         <td>HIGH</td>
@@ -2443,25 +2331,11 @@
         <td>2.37.4-28.el9_9</td>
     </tr>
     <tr>
-        <td><code>libsmartcols</code></td>
-        <td>CVE-2026-53615</td>
-        <td>HIGH</td>
-        <td>2.37.4-21.el9</td>
-        <td>2.37.4-28.el9_9.1</td>
-    </tr>
-    <tr>
         <td><code>libuuid</code></td>
         <td>CVE-2026-53613</td>
         <td>HIGH</td>
         <td>2.37.4-21.el9</td>
         <td>2.37.4-28.el9_9</td>
-    </tr>
-    <tr>
-        <td><code>libuuid</code></td>
-        <td>CVE-2026-53615</td>
-        <td>HIGH</td>
-        <td>2.37.4-21.el9</td>
-        <td>2.37.4-28.el9_9.1</td>
     </tr>
     <tr>
         <td><code>libxml2</code></td>
@@ -2743,7 +2617,7 @@
     </tr>
     <tr>
         <td><code>certifi</code></td>
-        <td>GHSA-6q48-6c7w-9gw2</td>
+        <td>CVE-2026-144304</td>
         <td>CRITICAL</td>
         <td>2025.10.5</td>
         <td>2026.10.18</td>

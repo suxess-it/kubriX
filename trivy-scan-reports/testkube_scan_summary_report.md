@@ -509,14 +509,14 @@
         <td>CVE-2026-107494</td>
         <td>HIGH</td>
         <td>3.5.9-1~deb13u1</td>
-        <td></td>
+        <td>3.5.10-1~deb13u1</td>
     </tr>
     <tr>
         <td><code>libssl3t64</code></td>
         <td>CVE-2026-124709</td>
         <td>HIGH</td>
         <td>3.5.9-1~deb13u1</td>
-        <td></td>
+        <td>3.5.10-1~deb13u1</td>
     </tr>
     <tr>
         <td><code>libsystemd0</code></td>
@@ -649,28 +649,28 @@
         <td>CVE-2026-107494</td>
         <td>HIGH</td>
         <td>3.5.9-1~deb13u1</td>
-        <td></td>
+        <td>3.5.10-1~deb13u1</td>
     </tr>
     <tr>
         <td><code>openssl</code></td>
         <td>CVE-2026-124709</td>
         <td>HIGH</td>
         <td>3.5.9-1~deb13u1</td>
-        <td></td>
+        <td>3.5.10-1~deb13u1</td>
     </tr>
     <tr>
         <td><code>openssl-provider-legacy</code></td>
         <td>CVE-2026-107494</td>
         <td>HIGH</td>
         <td>3.5.9-1~deb13u1</td>
-        <td></td>
+        <td>3.5.10-1~deb13u1</td>
     </tr>
     <tr>
         <td><code>openssl-provider-legacy</code></td>
         <td>CVE-2026-124709</td>
         <td>HIGH</td>
         <td>3.5.9-1~deb13u1</td>
-        <td></td>
+        <td>3.5.10-1~deb13u1</td>
     </tr>
     <tr>
         <td><code>perl-base</code></td>

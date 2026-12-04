@@ -1,7 +1,7 @@
 <h2>Image <code>ghcr.io/grafana/alloy-operator:1.14.4</code></h2>
 
 <h3>Target <code>ghcr.io/grafana/alloy-operator:1.14.4 (redhat 9.8)</code></h3>
-<h4>Vulnerabilities (56)</h4>
+<h4>Vulnerabilities (52)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -172,13 +172,6 @@
         <td>2.37.4-28.el9_9</td>
     </tr>
     <tr>
-        <td><code>libblkid</code></td>
-        <td>CVE-2026-53615</td>
-        <td>HIGH</td>
-        <td>2.37.4-25.el9</td>
-        <td>2.37.4-28.el9_9.1</td>
-    </tr>
-    <tr>
         <td><code>libcurl-minimal</code></td>
         <td>CVE-2026-8286</td>
         <td>HIGH</td>
@@ -256,13 +249,6 @@
         <td>2.37.4-28.el9_9</td>
     </tr>
     <tr>
-        <td><code>libmount</code></td>
-        <td>CVE-2026-53615</td>
-        <td>HIGH</td>
-        <td>2.37.4-25.el9</td>
-        <td>2.37.4-28.el9_9.1</td>
-    </tr>
-    <tr>
         <td><code>libsmartcols</code></td>
         <td>CVE-2026-53613</td>
         <td>HIGH</td>
@@ -270,25 +256,11 @@
         <td>2.37.4-28.el9_9</td>
     </tr>
     <tr>
-        <td><code>libsmartcols</code></td>
-        <td>CVE-2026-53615</td>
-        <td>HIGH</td>
-        <td>2.37.4-25.el9</td>
-        <td>2.37.4-28.el9_9.1</td>
-    </tr>
-    <tr>
         <td><code>libuuid</code></td>
         <td>CVE-2026-53613</td>
         <td>HIGH</td>
         <td>2.37.4-25.el9</td>
         <td>2.37.4-28.el9_9</td>
-    </tr>
-    <tr>
-        <td><code>libuuid</code></td>
-        <td>CVE-2026-53615</td>
-        <td>HIGH</td>
-        <td>2.37.4-25.el9</td>
-        <td>2.37.4-28.el9_9.1</td>
     </tr>
     <tr>
         <td><code>libxml2</code></td>
