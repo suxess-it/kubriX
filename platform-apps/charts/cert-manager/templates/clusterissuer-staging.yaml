@@ -2,7 +2,7 @@
 apiVersion: cert-manager.io/v1
 kind: ClusterIssuer
 metadata:
-  {{- if .Values.letsEncrypStagingClusterIssuer.default }}
+  {{- if .Values.letsEncryptStagingClusterIssuer.default }}
   name: default-issuer
   {{- else }}
   name: letsencrypt-staging
