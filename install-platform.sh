@@ -1251,9 +1251,6 @@ fi
 KUBRIX_REPO_BRANCH_SED=$( printf '%s' "${KUBRIX_REPO_BRANCH}" | sed -e 's/[\/&]/\\&/g' );
 KUBRIX_REPO_SED=$( printf '%s' "${KUBRIX_REPO}" | sed -e 's/[\/&]/\\&/g' );
 
-# bootstrap-app
-cat bootstrap-app-${KUBRIX_TARGET_TYPE}.yaml | sed "s/targetRevision:.*/targetRevision: ${KUBRIX_REPO_BRANCH_SED}/g" | sed "s/repoURL:.*/repoURL: ${KUBRIX_REPO_SED}/g" | kubectl apply -n argocd -f -
-
 # create app list
 # Keep discovery self-contained: older customer repositories do not have the
 # rendering helper shipped with new kubriX versions.
@@ -1268,6 +1265,16 @@ while IFS= read -r value_file; do
 done <<< "$bootstrap_value_files"
 # Order status output by numeric sync wave (missing annotation means wave 0), then name.
 base_apps=$(helm template platform-apps/target-chart "${target_chart_value_args[@]}" | yq --no-doc -r 'select(.kind == "Application") | [(.metadata.annotations."argocd.argoproj.io/sync-wave" // "0"), .metadata.name] | @tsv' | LC_ALL=C sort -k1,1n -k2,2 | cut -f2 | tr '\n' ' ')
+# SeaweedFS installs namespaced RBAC for its S3 consumers before their apps sync.
+if [[ " ${base_apps} " == *" sx-seaweedfs "* ]]; then
+  for namespace in loki mimir; do
+    kubectl get ns "$namespace" >/dev/null 2>&1 || kubectl create ns "$namespace"
+  done
+fi
+
+# bootstrap-app
+cat bootstrap-app-${KUBRIX_TARGET_TYPE}.yaml | sed "s/targetRevision:.*/targetRevision: ${KUBRIX_REPO_BRANCH_SED}/g" | sed "s/repoURL:.*/repoURL: ${KUBRIX_REPO_SED}/g" | kubectl apply -n argocd -f -
+
 # list apps which need some sort of special treatment in bootstrap
 base_apps_without_individual="$base_apps"
 
