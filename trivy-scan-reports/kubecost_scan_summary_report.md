@@ -328,7 +328,7 @@
 <h2>Image <code>icr.io/kubecost/cost-model:2.9.7</code></h2>
 
 <h3>Target <code>icr.io/kubecost/cost-model:2.9.7 (redhat 9.8)</code></h3>
-<h4>Vulnerabilities (64)</h4>
+<h4>Vulnerabilities (68)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -668,6 +668,20 @@
     </tr>
     <tr>
         <td><code>openssl</code></td>
+        <td>CVE-2026-107494</td>
+        <td>HIGH</td>
+        <td>1:3.5.5-4.el9_8</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>openssl</code></td>
+        <td>CVE-2026-124709</td>
+        <td>HIGH</td>
+        <td>1:3.5.5-4.el9_8</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>openssl</code></td>
         <td>CVE-2026-14456</td>
         <td>HIGH</td>
         <td>1:3.5.5-4.el9_8</td>
@@ -679,6 +693,20 @@
         <td>HIGH</td>
         <td>1:3.5.5-4.el9_8</td>
         <td>1:3.5.8-2.el9_8</td>
+    </tr>
+    <tr>
+        <td><code>openssl-libs</code></td>
+        <td>CVE-2026-107494</td>
+        <td>HIGH</td>
+        <td>1:3.5.5-4.el9_8</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>openssl-libs</code></td>
+        <td>CVE-2026-124709</td>
+        <td>HIGH</td>
+        <td>1:3.5.5-4.el9_8</td>
+        <td></td>
     </tr>
     <tr>
         <td><code>openssl-libs</code></td>
@@ -1208,7 +1236,7 @@
 <h2>Image <code>icr.io/kubecost/frontend:2.9.7</code></h2>
 
 <h3>Target <code>icr.io/kubecost/frontend:2.9.7 (redhat 9.8)</code></h3>
-<h4>Vulnerabilities (106)</h4>
+<h4>Vulnerabilities (110)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -1842,6 +1870,20 @@
     </tr>
     <tr>
         <td><code>openssl</code></td>
+        <td>CVE-2026-107494</td>
+        <td>HIGH</td>
+        <td>1:3.5.5-4.el9_8</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>openssl</code></td>
+        <td>CVE-2026-124709</td>
+        <td>HIGH</td>
+        <td>1:3.5.5-4.el9_8</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>openssl</code></td>
         <td>CVE-2026-14456</td>
         <td>HIGH</td>
         <td>1:3.5.5-4.el9_8</td>
@@ -1853,6 +1895,20 @@
         <td>HIGH</td>
         <td>1:3.5.5-4.el9_8</td>
         <td>1:3.5.8-2.el9_8</td>
+    </tr>
+    <tr>
+        <td><code>openssl-libs</code></td>
+        <td>CVE-2026-107494</td>
+        <td>HIGH</td>
+        <td>1:3.5.5-4.el9_8</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>openssl-libs</code></td>
+        <td>CVE-2026-124709</td>
+        <td>HIGH</td>
+        <td>1:3.5.5-4.el9_8</td>
+        <td></td>
     </tr>
     <tr>
         <td><code>openssl-libs</code></td>
@@ -1964,7 +2020,7 @@
 <h2>Image <code>icr.io/kubecost/modeling:v0.1.34</code></h2>
 
 <h3>Target <code>icr.io/kubecost/modeling:v0.1.34 (redhat 9.7)</code></h3>
-<h4>Vulnerabilities (89)</h4>
+<h4>Vulnerabilities (92)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -2367,6 +2423,20 @@
     </tr>
     <tr>
         <td><code>openssl-libs</code></td>
+        <td>CVE-2026-107494</td>
+        <td>HIGH</td>
+        <td>1:3.5.1-4.el9_7</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>openssl-libs</code></td>
+        <td>CVE-2026-124709</td>
+        <td>HIGH</td>
+        <td>1:3.5.1-4.el9_7</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>openssl-libs</code></td>
         <td>CVE-2026-14456</td>
         <td>HIGH</td>
         <td>1:3.5.1-4.el9_7</td>
@@ -2553,6 +2623,13 @@
         <td>HIGH</td>
         <td>3.12.12-1.el9_7</td>
         <td>3.12.15-1.el9_8</td>
+    </tr>
+    <tr>
+        <td><code>python3.12-pip-wheel</code></td>
+        <td>CVE-2026-144304</td>
+        <td>HIGH</td>
+        <td>23.2.1-5.el9</td>
+        <td></td>
     </tr>
     <tr>
         <td><code>python3.12-pip-wheel</code></td>

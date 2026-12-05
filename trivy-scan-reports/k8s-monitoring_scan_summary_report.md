@@ -1,7 +1,7 @@
 <h2>Image <code>ghcr.io/grafana/alloy-operator:1.14.4</code></h2>
 
 <h3>Target <code>ghcr.io/grafana/alloy-operator:1.14.4 (redhat 9.8)</code></h3>
-<h4>Vulnerabilities (52)</h4>
+<h4>Vulnerabilities (54)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -281,6 +281,20 @@
         <td>CVE-2026-124851</td>
         <td>HIGH</td>
         <td>1.5.5-1.el9</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>openssl-libs</code></td>
+        <td>CVE-2026-107494</td>
+        <td>HIGH</td>
+        <td>1:3.5.5-4.el9_8</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>openssl-libs</code></td>
+        <td>CVE-2026-124709</td>
+        <td>HIGH</td>
+        <td>1:3.5.5-4.el9_8</td>
         <td></td>
     </tr>
     <tr>
