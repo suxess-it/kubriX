@@ -2431,7 +2431,7 @@
 </table>
 <h4>No Misconfigurations found</h4>
 <h3>Target <code>Node.js</code></h3>
-<h4>Vulnerabilities (70)</h4>
+<h4>Vulnerabilities (72)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -2502,6 +2502,13 @@
         <td>HIGH</td>
         <td>7.0.3</td>
         <td>7.0.5, 6.0.6</td>
+    </tr>
+    <tr>
+        <td><code>cross-spawn</code></td>
+        <td>CVE-2026-137197</td>
+        <td>HIGH</td>
+        <td>7.0.3</td>
+        <td>7.1.1, 6.0.8</td>
     </tr>
     <tr>
         <td><code>fast-uri</code></td>
@@ -2803,6 +2810,13 @@
         <td>CRITICAL</td>
         <td>6.2.0</td>
         <td>7.5.19</td>
+    </tr>
+    <tr>
+        <td><code>tar</code></td>
+        <td>CVE-2026-140229</td>
+        <td>HIGH</td>
+        <td>6.2.0</td>
+        <td>8.0.0</td>
     </tr>
     <tr>
         <td><code>tar</code></td>
