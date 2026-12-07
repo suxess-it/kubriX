@@ -1,7 +1,7 @@
 # per default no kyvernoPolicies get applied, add them in the list in your values files to enable them
 kyvernoPolicies:
   # render policies.kyverno.io/v1 (CEL) policies instead of deprecated kyverno.io/v1 ClusterPolicies
-  useCelPolicies: false
+  useCelPolicies: true
 
   createDenyAllAllowCoreDNSNetworkPolicy:
     enabled: false
@@ -35,9 +35,9 @@ kyverno:
       clusterRole:
         extraResources:
           - apiGroups:
-              - '*'
+              - "*"
             resources:
-              - '*'
+              - "*"
             verbs:
               - get
               - list
@@ -50,9 +50,9 @@ kyverno:
       clusterRole:
         extraResources:
           - apiGroups:
-              - '*'
+              - "*"
             resources:
-              - '*'
+              - "*"
             verbs:
               - get
               - list
@@ -72,9 +72,9 @@ kyverno:
       clusterRole:
         extraResources:
           - apiGroups:
-              - '*'
+              - "*"
             resources:
-              - '*'
+              - "*"
             verbs:
               - get
               - list
