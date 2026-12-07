@@ -1,4 +1,4 @@
-{{ if and .Values.kyvernoPolicies.createKubevirtRolebinding.enabled .Values.kyvernoPolicies.useCelPolicies }}
+{{ if .Values.kyvernoPolicies.createKubevirtRolebinding.enabled }}
 apiVersion: policies.kyverno.io/v1
 kind: GeneratingPolicy
 metadata:

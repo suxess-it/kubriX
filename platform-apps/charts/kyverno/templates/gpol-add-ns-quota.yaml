@@ -1,4 +1,4 @@
-{{ if and .Values.kyvernoPolicies.createResourceQuotaAndLimitrange.enabled .Values.kyvernoPolicies.useCelPolicies }}
+{{ if .Values.kyvernoPolicies.createResourceQuotaAndLimitrange.enabled }}
 apiVersion: policies.kyverno.io/v1
 kind: GeneratingPolicy
 metadata:

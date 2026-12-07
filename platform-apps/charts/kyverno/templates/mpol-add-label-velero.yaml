@@ -1,4 +1,4 @@
-{{ if and .Values.kyvernoPolicies.createExcludeFromBackupLabel.enabled .Values.kyvernoPolicies.useCelPolicies }}
+{{ if .Values.kyvernoPolicies.createExcludeFromBackupLabel.enabled }}
 apiVersion: policies.kyverno.io/v1
 kind: MutatingPolicy
 metadata:

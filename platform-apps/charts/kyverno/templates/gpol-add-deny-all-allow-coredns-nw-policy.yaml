@@ -1,4 +1,4 @@
-{{ if and .Values.kyvernoPolicies.createDenyAllAllowCoreDNSNetworkPolicy.enabled .Values.kyvernoPolicies.useCelPolicies }}
+{{ if .Values.kyvernoPolicies.createDenyAllAllowCoreDNSNetworkPolicy.enabled }}
 apiVersion: policies.kyverno.io/v1
 kind: GeneratingPolicy
 metadata:

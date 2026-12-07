@@ -1,4 +1,4 @@
-{{ if and .Values.kyvernoPolicies.validateKargoProjectName.enabled .Values.kyvernoPolicies.useCelPolicies }}
+{{ if .Values.kyvernoPolicies.validateKargoProjectName.enabled }}
 {{- if .Capabilities.APIVersions.Has "kargo.akuity.io/v1alpha1/Project" }}
 apiVersion: policies.kyverno.io/v1
 kind: ValidatingPolicy
