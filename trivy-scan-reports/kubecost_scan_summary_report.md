@@ -664,7 +664,7 @@
         <td>CVE-2026-124851</td>
         <td>HIGH</td>
         <td>1.5.5-1.el9</td>
-        <td></td>
+        <td>1.5.5-1.el9_9.1</td>
     </tr>
     <tr>
         <td><code>openssl</code></td>
@@ -1572,7 +1572,7 @@
         <td>CVE-2026-124851</td>
         <td>HIGH</td>
         <td>1.5.5-1.el9</td>
-        <td></td>
+        <td>1.5.5-1.el9_9.1</td>
     </tr>
     <tr>
         <td><code>nginx</code></td>
@@ -2412,7 +2412,7 @@
         <td>CVE-2026-124851</td>
         <td>HIGH</td>
         <td>1.5.5-1.el9</td>
-        <td></td>
+        <td>1.5.5-1.el9_9.1</td>
     </tr>
     <tr>
         <td><code>openssl-libs</code></td>

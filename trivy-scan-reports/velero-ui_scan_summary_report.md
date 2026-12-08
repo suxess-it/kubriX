@@ -2431,7 +2431,7 @@
 </table>
 <h4>No Misconfigurations found</h4>
 <h3>Target <code>Node.js</code></h3>
-<h4>Vulnerabilities (72)</h4>
+<h4>Vulnerabilities (74)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -2810,6 +2810,20 @@
         <td>CRITICAL</td>
         <td>6.2.0</td>
         <td>7.5.19</td>
+    </tr>
+    <tr>
+        <td><code>tar</code></td>
+        <td>CVE-2026-140118</td>
+        <td>HIGH</td>
+        <td>6.2.0</td>
+        <td>8.0.0</td>
+    </tr>
+    <tr>
+        <td><code>tar</code></td>
+        <td>CVE-2026-140119</td>
+        <td>HIGH</td>
+        <td>6.2.0</td>
+        <td>8.0.0</td>
     </tr>
     <tr>
         <td><code>tar</code></td>

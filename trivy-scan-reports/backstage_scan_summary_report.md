@@ -57,7 +57,7 @@
 <h2>Image <code>ghcr.io/suxess-it/sx-backstage:v1.51.2</code></h2>
 
 <h3>Target <code>ghcr.io/suxess-it/sx-backstage:v1.51.2 (wolfi 20230201)</code></h3>
-<h4>Vulnerabilities (41)</h4>
+<h4>Vulnerabilities (43)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -166,6 +166,13 @@
     </tr>
     <tr>
         <td><code>node-gyp</code></td>
+        <td>CVE-2026-140242</td>
+        <td>HIGH</td>
+        <td>13.0.1-r1</td>
+        <td>13.1.0-r3</td>
+    </tr>
+    <tr>
+        <td><code>node-gyp</code></td>
         <td>CVE-2026-84933</td>
         <td>HIGH</td>
         <td>13.0.1-r1</td>
@@ -240,6 +247,13 @@
         <td>HIGH</td>
         <td>12.0.2-r2</td>
         <td>12.2.3-r2</td>
+    </tr>
+    <tr>
+        <td><code>npm-12</code></td>
+        <td>CVE-2026-140242</td>
+        <td>HIGH</td>
+        <td>12.0.2-r2</td>
+        <td>12.2.3-r5</td>
     </tr>
     <tr>
         <td><code>py3-pip-wheel</code></td>
@@ -356,7 +370,7 @@
 </table>
 <h4>No Misconfigurations found</h4>
 <h3>Target <code>Node.js</code></h3>
-<h4>Vulnerabilities (423)</h4>
+<h4>Vulnerabilities (431)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -1459,6 +1473,34 @@
     </tr>
     <tr>
         <td><code>tar</code></td>
+        <td>CVE-2026-140118</td>
+        <td>HIGH</td>
+        <td>6.2.1</td>
+        <td>8.0.0</td>
+    </tr>
+    <tr>
+        <td><code>tar</code></td>
+        <td>CVE-2026-140118</td>
+        <td>HIGH</td>
+        <td>6.2.1</td>
+        <td>8.0.0</td>
+    </tr>
+    <tr>
+        <td><code>tar</code></td>
+        <td>CVE-2026-140119</td>
+        <td>HIGH</td>
+        <td>6.2.1</td>
+        <td>8.0.0</td>
+    </tr>
+    <tr>
+        <td><code>tar</code></td>
+        <td>CVE-2026-140119</td>
+        <td>HIGH</td>
+        <td>6.2.1</td>
+        <td>8.0.0</td>
+    </tr>
+    <tr>
+        <td><code>tar</code></td>
         <td>CVE-2026-140229</td>
         <td>HIGH</td>
         <td>6.2.1</td>
@@ -1729,6 +1771,20 @@
         <td>CRITICAL</td>
         <td>7.5.13</td>
         <td>7.5.19</td>
+    </tr>
+    <tr>
+        <td><code>tar</code></td>
+        <td>CVE-2026-140118</td>
+        <td>HIGH</td>
+        <td>7.5.13</td>
+        <td>8.0.0</td>
+    </tr>
+    <tr>
+        <td><code>tar</code></td>
+        <td>CVE-2026-140119</td>
+        <td>HIGH</td>
+        <td>7.5.13</td>
+        <td>8.0.0</td>
     </tr>
     <tr>
         <td><code>tar</code></td>
@@ -1862,6 +1918,20 @@
         <td>CRITICAL</td>
         <td>7.5.15</td>
         <td>7.5.19</td>
+    </tr>
+    <tr>
+        <td><code>tar</code></td>
+        <td>CVE-2026-140118</td>
+        <td>HIGH</td>
+        <td>7.5.15</td>
+        <td>8.0.0</td>
+    </tr>
+    <tr>
+        <td><code>tar</code></td>
+        <td>CVE-2026-140119</td>
+        <td>HIGH</td>
+        <td>7.5.15</td>
+        <td>8.0.0</td>
     </tr>
     <tr>
         <td><code>tar</code></td>
