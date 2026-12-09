@@ -94,9 +94,21 @@ tests:
       kyvernoPolicies.celPolicies.enabled: false
     asserts:
       - hasDocuments: {count: 0}
+        template: policy-add-deny-all-allow-coredns-nw-policy.yaml
+      - hasDocuments: {count: 0}
         template: policy-add-ns-quota.yaml
       - hasDocuments: {count: 0}
+        template: policy-add-label-velero.yaml
+      - hasDocuments: {count: 0}
+        template: policy-kubevirt-rolebinding.yaml
+      - hasDocuments: {count: 0}
+        template: policy-kargo-project-name-validation-apps-in-any-ns.yaml
+      - hasDocuments: {count: 0}
+        template: gpol-add-deny-all-allow-coredns-nw-policy.yaml
+      - hasDocuments: {count: 0}
         template: gpol-add-ns-quota.yaml
+      - hasDocuments: {count: 0}
+        template: gpol-kubevirt-rolebinding.yaml
       - hasDocuments: {count: 0}
         template: mpol-add-label-velero.yaml
       - hasDocuments: {count: 0}

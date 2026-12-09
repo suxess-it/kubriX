@@ -11,6 +11,22 @@ set:
   kyvernoPolicies.createResourceQuotaAndLimitrange.enabled: true
   kyvernoPolicies.createKubevirtRolebinding.enabled: true
 tests:
+  # the CEL policy adopts resources labelled with generate.kyverno.io/policy-name of the legacy policy
+  - it: CEL and legacy policies have the same names
+    asserts:
+      - equal: {path: metadata.name, value: add-ns-quota}
+        template: policy-add-ns-quota.yaml
+      - equal: {path: metadata.name, value: add-ns-quota}
+        template: gpol-add-ns-quota.yaml
+      - equal: {path: metadata.name, value: add-deny-all-allow-coredns-networkpolicy}
+        template: policy-add-deny-all-allow-coredns-nw-policy.yaml
+      - equal: {path: metadata.name, value: add-deny-all-allow-coredns-networkpolicy}
+        template: gpol-add-deny-all-allow-coredns-nw-policy.yaml
+      - equal: {path: metadata.name, value: policy-kubevirt-rolebinding}
+        template: policy-kubevirt-rolebinding.yaml
+      - equal: {path: metadata.name, value: policy-kubevirt-rolebinding}
+        template: gpol-kubevirt-rolebinding.yaml
+
   - it: quota and limitrange
     asserts:
       - equal: {path: "spec.rules[0].generate.kind", value: ResourceQuota}

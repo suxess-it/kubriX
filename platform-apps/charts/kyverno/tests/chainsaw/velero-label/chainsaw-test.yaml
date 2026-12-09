@@ -64,6 +64,19 @@ spec:
             namespace: velero-label-test
             labels:
               velero.io/exclude-from-backup: "true"
+  - name: removing the label is undone at admission (update)
+    try:
+    - script:
+        content: kubectl label configmap kube-root-ca.crt velero.io/exclude-from-backup- -n velero-label-test
+    - assert:
+        resource:
+          apiVersion: v1
+          kind: ConfigMap
+          metadata:
+            name: kube-root-ca.crt
+            namespace: velero-label-test
+            labels:
+              velero.io/exclude-from-backup: "true"
   - name: other configmaps don't get the label
     try:
     - apply:
