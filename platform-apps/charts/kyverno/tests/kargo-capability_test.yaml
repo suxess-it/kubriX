@@ -1,0 +1,13 @@
+suite: kargo policies need the kargo Project API
+templates:
+  - policy-kargo-project-name-validation-apps-in-any-ns.yaml
+  - vpol-kargo-project-name-validation-apps-in-any-ns.yaml
+set:
+  kyvernoPolicies.validateKargoProjectName.enabled: true
+tests:
+  - it: skips the kargo policies when the kargo Project API is not available
+    asserts:
+      - hasDocuments: {count: 0}
+        template: policy-kargo-project-name-validation-apps-in-any-ns.yaml
+      - hasDocuments: {count: 0}
+        template: vpol-kargo-project-name-validation-apps-in-any-ns.yaml

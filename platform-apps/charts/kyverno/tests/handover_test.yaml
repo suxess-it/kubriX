@@ -1,0 +1,69 @@
+suite: CEL policies generate the same resources as the legacy policies, so they can take them over
+templates:
+  - policy-add-ns-quota.yaml
+  - policy-add-deny-all-allow-coredns-nw-policy.yaml
+  - policy-kubevirt-rolebinding.yaml
+  - gpol-add-ns-quota.yaml
+  - gpol-add-deny-all-allow-coredns-nw-policy.yaml
+  - gpol-kubevirt-rolebinding.yaml
+set:
+  kyvernoPolicies.createDenyAllAllowCoreDNSNetworkPolicy.enabled: true
+  kyvernoPolicies.createResourceQuotaAndLimitrange.enabled: true
+  kyvernoPolicies.createKubevirtRolebinding.enabled: true
+tests:
+  # the CEL policy adopts resources labelled with generate.kyverno.io/policy-name of the legacy policy
+  - it: CEL and legacy policies have the same names
+    asserts:
+      - equal: {path: metadata.name, value: add-ns-quota}
+        template: policy-add-ns-quota.yaml
+      - equal: {path: metadata.name, value: add-ns-quota}
+        template: gpol-add-ns-quota.yaml
+      - equal: {path: metadata.name, value: add-deny-all-allow-coredns-networkpolicy}
+        template: policy-add-deny-all-allow-coredns-nw-policy.yaml
+      - equal: {path: metadata.name, value: add-deny-all-allow-coredns-networkpolicy}
+        template: gpol-add-deny-all-allow-coredns-nw-policy.yaml
+      - equal: {path: metadata.name, value: policy-kubevirt-rolebinding}
+        template: policy-kubevirt-rolebinding.yaml
+      - equal: {path: metadata.name, value: policy-kubevirt-rolebinding}
+        template: gpol-kubevirt-rolebinding.yaml
+
+  - it: quota and limitrange
+    asserts:
+      - equal: {path: "spec.rules[0].generate.kind", value: ResourceQuota}
+        template: policy-add-ns-quota.yaml
+      - equal: {path: "spec.rules[0].generate.name", value: default-resourcequota}
+        template: policy-add-ns-quota.yaml
+      - equal: {path: "spec.rules[1].generate.kind", value: LimitRange}
+        template: policy-add-ns-quota.yaml
+      - equal: {path: "spec.rules[1].generate.name", value: default-limitrange}
+        template: policy-add-ns-quota.yaml
+      - matchRegex:
+          path: spec.generate[0].template.value
+          pattern: 'kind: ResourceQuota\s+metadata:\s+name: default-resourcequota\s'
+        template: gpol-add-ns-quota.yaml
+      - matchRegex:
+          path: spec.generate[0].template.value
+          pattern: 'kind: LimitRange\s+metadata:\s+name: default-limitrange\s'
+        template: gpol-add-ns-quota.yaml
+
+  - it: networkpolicy
+    asserts:
+      - equal: {path: "spec.rules[0].generate.kind", value: NetworkPolicy}
+        template: policy-add-deny-all-allow-coredns-nw-policy.yaml
+      - equal: {path: "spec.rules[0].generate.name", value: default-deny-all-except-dns}
+        template: policy-add-deny-all-allow-coredns-nw-policy.yaml
+      - matchRegex:
+          path: spec.generate[0].template.value
+          pattern: 'kind: NetworkPolicy\s+metadata:\s+name: default-deny-all-except-dns\s'
+        template: gpol-add-deny-all-allow-coredns-nw-policy.yaml
+
+  - it: kubevirt rolebinding
+    asserts:
+      - equal: {path: "spec.rules[0].generate.name", value: "kubevirt-rolebinding-{{request.object.metadata.name}}"}
+        template: policy-kubevirt-rolebinding.yaml
+      - equal: {path: "spec.rules[0].generate.namespace", value: kubevirt}
+        template: policy-kubevirt-rolebinding.yaml
+      - matchRegex:
+          path: spec.generate[0].template.value
+          pattern: 'name: kubevirt-rolebinding-\(\( object\.metadata\.name \)\)\s+namespace: kubevirt\s'
+        template: gpol-kubevirt-rolebinding.yaml

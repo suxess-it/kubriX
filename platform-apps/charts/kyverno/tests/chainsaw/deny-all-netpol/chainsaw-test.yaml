@@ -1,0 +1,112 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/kyverno/chainsaw/main/.schemas/json/test-chainsaw-v1alpha1.json
+apiVersion: chainsaw.kyverno.io/v1alpha1
+kind: Test
+metadata:
+  name: deny-all-netpol
+spec:
+  steps:
+  - name: namespaces exist before the policy
+    try:
+    - apply:
+        resource:
+          apiVersion: v1
+          kind: Namespace
+          metadata:
+            name: team-preexisting
+    - apply:
+        resource:
+          apiVersion: v1
+          kind: Namespace
+          metadata:
+            name: infra-preexisting
+  - name: create policy (excludeNamespaces contains infra-*)
+    try:
+    - script:
+        content: ../policy.sh apply gpol-add-deny-all-allow-coredns-nw-policy.yaml
+    - assert:
+        resource:
+          apiVersion: policies.kyverno.io/v1
+          kind: GeneratingPolicy
+          metadata:
+            name: add-deny-all-allow-coredns-networkpolicy
+          status:
+            conditionStatus:
+              ready: true
+    cleanup:
+    - script:
+        content: ../policy.sh delete gpol-add-deny-all-allow-coredns-nw-policy.yaml
+  - name: existing namespaces get the networkpolicy, unless excluded
+    try:
+    - assert:
+        file: netpol-assert.yaml
+        bindings:
+        - name: namespace
+          value: team-preexisting
+    - error:
+        resource:
+          apiVersion: networking.k8s.io/v1
+          kind: NetworkPolicy
+          metadata:
+            name: default-deny-all-except-dns
+            namespace: infra-preexisting
+  - name: new namespaces get the networkpolicy, unless excluded
+    try:
+    - apply:
+        resource:
+          apiVersion: v1
+          kind: Namespace
+          metadata:
+            name: infra-monitoring
+    - apply:
+        resource:
+          apiVersion: v1
+          kind: Namespace
+          metadata:
+            name: team-a
+    - assert:
+        file: netpol-assert.yaml
+        bindings:
+        - name: namespace
+          value: team-a
+    # error passes on its first check, give the background controller time to (wrongly) generate
+    - sleep:
+        duration: 10s
+    - error:
+        resource:
+          apiVersion: networking.k8s.io/v1
+          kind: NetworkPolicy
+          metadata:
+            name: default-deny-all-except-dns
+            namespace: infra-monitoring
+  - name: an update of an excluded namespace doesn't generate the networkpolicy
+    try:
+    - patch:
+        resource:
+          apiVersion: v1
+          kind: Namespace
+          metadata:
+            name: infra-monitoring
+            labels:
+              kubrix.io/test: updated
+    - sleep:
+        duration: 10s
+    - error:
+        resource:
+          apiVersion: networking.k8s.io/v1
+          kind: NetworkPolicy
+          metadata:
+            name: default-deny-all-except-dns
+            namespace: infra-monitoring
+  - name: a deleted networkpolicy is restored (synchronize)
+    try:
+    - delete:
+        ref:
+          apiVersion: networking.k8s.io/v1
+          kind: NetworkPolicy
+          name: default-deny-all-except-dns
+          namespace: team-a
+    - assert:
+        file: netpol-assert.yaml
+        bindings:
+        - name: namespace
+          value: team-a

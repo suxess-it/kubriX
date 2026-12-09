@@ -1,0 +1,93 @@
+suite: CEL policies keep the behavior of the legacy policies
+templates:
+  - gpol-*.yaml
+  - mpol-*.yaml
+  - vpol-*.yaml
+capabilities:
+  apiVersions:
+    - kargo.akuity.io/v1alpha1/Project
+set:
+  kyvernoPolicies.createDenyAllAllowCoreDNSNetworkPolicy.enabled: true
+  kyvernoPolicies.createResourceQuotaAndLimitrange.enabled: true
+  kyvernoPolicies.validateKargoProjectName.enabled: true
+  kyvernoPolicies.createKubevirtRolebinding.enabled: true
+  kyvernoPolicies.createExcludeFromBackupLabel.enabled: true
+tests:
+  - it: generating policies trigger on namespace create and update
+    asserts:
+      - equal:
+          path: spec.matchConstraints.resourceRules[0].operations
+          value: [CREATE, UPDATE]
+        template: gpol-add-ns-quota.yaml
+      - equal:
+          path: spec.matchConstraints.resourceRules[0].operations
+          value: [CREATE, UPDATE]
+        template: gpol-add-deny-all-allow-coredns-nw-policy.yaml
+      - equal:
+          path: spec.matchConstraints.resourceRules[0].operations
+          value: [CREATE, UPDATE]
+        template: gpol-kubevirt-rolebinding.yaml
+
+  - it: generated resources are synchronized
+    asserts:
+      - equal: {path: spec.evaluation.synchronize.enabled, value: true}
+        template: gpol-add-ns-quota.yaml
+      - equal: {path: spec.evaluation.synchronize.enabled, value: true}
+        template: gpol-add-deny-all-allow-coredns-nw-policy.yaml
+      - equal: {path: spec.evaluation.synchronize.enabled, value: true}
+        template: gpol-kubevirt-rolebinding.yaml
+
+  - it: networkpolicy is generated for existing namespaces, quota only on create or update (like legacy)
+    asserts:
+      - equal: {path: spec.evaluation.generateExisting.enabled, value: true}
+        template: gpol-add-deny-all-allow-coredns-nw-policy.yaml
+      - notExists: {path: spec.evaluation.generateExisting}
+        template: gpol-add-ns-quota.yaml
+
+  - it: networkpolicy exclusions come from excludeNamespaces (wildcard matching is tested with chainsaw)
+    set:
+      kyvernoPolicies.createDenyAllAllowCoreDNSNetworkPolicy.excludeNamespaces: [kube-system, infra-*]
+    template: gpol-add-deny-all-allow-coredns-nw-policy.yaml
+    asserts:
+      - matchRegex:
+          path: spec.matchConditions[0].expression
+          pattern: '^!\["kube-system","infra-\*"\]\.exists\('
+
+  - it: networkpolicy uses the configured dns port
+    set:
+      kyvernoPolicies.createDenyAllAllowCoreDNSNetworkPolicy.dnsPort: 5353
+    template: gpol-add-deny-all-allow-coredns-nw-policy.yaml
+    asserts:
+      - matchRegex:
+          path: spec.generate[0].template.value
+          pattern: 'port: 5353\s+protocol: UDP'
+
+  - it: kargo projects are denied on create and update (wildcard matching is tested with chainsaw)
+    template: vpol-kargo-project-name-validation-apps-in-any-ns.yaml
+    asserts:
+      - equal: {path: spec.validationActions, value: [Deny]}
+      - equal:
+          path: spec.matchConstraints.resourceRules[0].operations
+          value: [CREATE, UPDATE]
+      - equal:
+          path: spec.matchConstraints.resourceRules[0].resources
+          value: [projects]
+
+  - it: kubevirt rolebinding is only generated for labelled namespaces
+    template: gpol-kubevirt-rolebinding.yaml
+    asserts:
+      # an objectSelector would keep the rolebinding when the label is removed
+      - notExists:
+          path: spec.matchConstraints.objectSelector
+      - equal:
+          path: spec.matchConditions[0].expression
+          value: object.metadata.?labels[?"kubrix.io/kyverno"].orValue("") == "kubevirt-rolebinding"
+
+  - it: velero label is applied at admission and to existing configmaps
+    template: mpol-add-label-velero.yaml
+    asserts:
+      - equal: {path: spec.evaluation.admission.enabled, value: true}
+      - equal: {path: spec.evaluation.mutateExisting.enabled, value: true}
+      - equal:
+          path: spec.matchConditions[0].expression
+          value: object.metadata.name == "kube-root-ca.crt"

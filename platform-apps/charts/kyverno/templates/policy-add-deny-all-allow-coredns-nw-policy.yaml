@@ -1,4 +1,4 @@
-{{ if .Values.kyvernoPolicies.createDenyAllAllowCoreDNSNetworkPolicy.enabled }}
+{{ if and .Values.kyvernoPolicies.createDenyAllAllowCoreDNSNetworkPolicy.enabled .Values.kyvernoPolicies.legacyPolicies.enabled }}
 apiVersion: kyverno.io/v1
 kind: ClusterPolicy
 metadata:
@@ -39,6 +39,7 @@ spec:
       name: default-deny-all-except-dns
       namespace: "{{`{{request.object.metadata.name}}`}}"
       synchronize: true
+      orphanDownstreamOnPolicyDelete: true
       data:
         spec:
           podSelector: {}

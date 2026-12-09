@@ -57,6 +57,7 @@ jobs:
       targets: ${{ steps.select-targets.outputs.targets }}
       clusterTestRequired: ${{ steps.filter.outputs.clusterTestRequired }}
       requested: ${{ steps.request.outputs.requested }}
+      kyvernoChanges: ${{ steps.filter.outputs.kyvernoChanges }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -98,6 +99,8 @@ jobs:
               - '.github/workflows/create-kubrix-installer-image.yml'
             appChanges:
               - 'platform-apps/charts/**'
+            kyvernoChanges:
+              - 'platform-apps/charts/kyverno/**'
             globalChanges:
                - 'Dockerfile'
                - '.github/workflows/cluster-test.yml'
@@ -1054,6 +1057,44 @@ jobs:
         env:
           GH_TOKEN: ${{ steps.repo-final-cleanup-token.outputs.token }}
         run: bash .github/log-github-rate-limit.sh after-cleanup
+
+  # render tests for the kyverno policy templates, no cluster needed
+  kyverno-helm-unittest:
+    needs: changes
+    if: ${{ github.event_name == 'pull_request' && needs.changes.outputs.kyvernoChanges == 'true' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Run helm unittests
+        uses: d3adb5/helm-unittest-action@v2.5.1
+        with:
+          helm-version: v4.3.3
+          unittest-version: v1.3.0
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          charts: platform-apps/charts/kyverno
+
+  # lightweight kyverno policy tests for PRs where the full cluster test is not requested
+  kyverno-policy-test:
+    needs: changes
+    if: ${{ github.event_name == 'pull_request' && needs.changes.outputs.kyvernoChanges == 'true' && needs.changes.outputs.requested != 'true' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Create k8s Kind Cluster
+        uses: helm/kind-action@v1.15.2
+        with:
+          cluster_name: kyverno-policy-test
+
+      - name: Install chainsaw
+        uses: kyverno/action-install-chainsaw@v0.2.15
+
+      - name: Install Kyverno
+        run: platform-apps/charts/kyverno/tests/chainsaw/install-kyverno.sh
+
+      - name: Run chainsaw tests
+        run: chainsaw test --config platform-apps/charts/kyverno/tests/chainsaw/.chainsaw.yaml platform-apps/charts/kyverno/tests/chainsaw
 
   cluster-test-gate:
     name: Cluster Test Gate

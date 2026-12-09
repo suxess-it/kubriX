@@ -1,0 +1,89 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/kyverno/chainsaw/main/.schemas/json/test-chainsaw-v1alpha1.json
+apiVersion: chainsaw.kyverno.io/v1alpha1
+kind: Test
+metadata:
+  name: add-ns-quota
+spec:
+  steps:
+  - name: namespace exists before the policy
+    try:
+    - apply:
+        resource:
+          apiVersion: v1
+          kind: Namespace
+          metadata:
+            name: quota-preexisting
+  - name: create policy
+    try:
+    - script:
+        content: ../policy.sh apply gpol-add-ns-quota.yaml
+    - assert:
+        resource:
+          apiVersion: policies.kyverno.io/v1
+          kind: GeneratingPolicy
+          metadata:
+            name: add-ns-quota
+          status:
+            conditionStatus:
+              ready: true
+    cleanup:
+    - script:
+        content: ../policy.sh delete gpol-add-ns-quota.yaml
+  - name: new namespace gets quota and limitrange
+    try:
+    - apply:
+        resource:
+          apiVersion: v1
+          kind: Namespace
+          metadata:
+            name: quota-new
+    - assert:
+        file: quota-assert.yaml
+        bindings:
+        - name: namespace
+          value: quota-new
+  - name: pre-existing namespace has no quota before an update (no generateExisting, like legacy)
+    try:
+    # error passes on its first check, give the background controller time to (wrongly) generate
+    - sleep:
+        duration: 10s
+    - error:
+        resource:
+          apiVersion: v1
+          kind: ResourceQuota
+          metadata:
+            name: default-resourcequota
+            namespace: quota-preexisting
+  - name: updating the pre-existing namespace triggers generation
+    try:
+    - patch:
+        resource:
+          apiVersion: v1
+          kind: Namespace
+          metadata:
+            name: quota-preexisting
+            labels:
+              kubrix.io/test: updated
+    - assert:
+        file: quota-assert.yaml
+        bindings:
+        - name: namespace
+          value: quota-preexisting
+  - name: generated quota survives a namespace update
+    try:
+    # with a CREATE-only trigger, synchronize deletes the downstream resources on the next update
+    - patch:
+        resource:
+          apiVersion: v1
+          kind: Namespace
+          metadata:
+            name: quota-new
+            labels:
+              kubrix.io/test: updated
+    - sleep:
+        duration: 10s
+    - assert:
+        file: quota-assert.yaml
+        bindings:
+        - name: namespace
+          value: quota-new

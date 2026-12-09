@@ -1,4 +1,4 @@
-{{ if .Values.kyvernoPolicies.createExcludeFromBackupLabel.enabled }}
+{{ if and .Values.kyvernoPolicies.createExcludeFromBackupLabel.enabled .Values.kyvernoPolicies.legacyPolicies.enabled }}
 apiVersion: kyverno.io/v1
 kind: ClusterPolicy
 metadata:

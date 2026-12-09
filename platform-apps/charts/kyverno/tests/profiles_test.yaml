@@ -1,0 +1,67 @@
+suite: shipped values files enable the expected policies
+templates:
+  - policy-*.yaml
+  - gpol-*.yaml
+  - mpol-*.yaml
+  - vpol-*.yaml
+  - crb-kubevirt-rolebinding.yaml
+capabilities:
+  apiVersions:
+    - kargo.akuity.io/v1alpha1/Project
+tests:
+  - it: chart defaults enable no policies
+    asserts:
+      - hasDocuments: {count: 0}
+        template: policy-add-deny-all-allow-coredns-nw-policy.yaml
+      - hasDocuments: {count: 0}
+        template: policy-add-ns-quota.yaml
+      - hasDocuments: {count: 0}
+        template: policy-add-label-velero.yaml
+      - hasDocuments: {count: 0}
+        template: policy-kubevirt-rolebinding.yaml
+      - hasDocuments: {count: 0}
+        template: policy-kargo-project-name-validation-apps-in-any-ns.yaml
+      - hasDocuments: {count: 0}
+        template: gpol-add-deny-all-allow-coredns-nw-policy.yaml
+      - hasDocuments: {count: 0}
+        template: gpol-add-ns-quota.yaml
+      - hasDocuments: {count: 0}
+        template: gpol-kubevirt-rolebinding.yaml
+      - hasDocuments: {count: 0}
+        template: mpol-add-label-velero.yaml
+      - hasDocuments: {count: 0}
+        template: vpol-kargo-project-name-validation-apps-in-any-ns.yaml
+      - hasDocuments: {count: 0}
+        template: crb-kubevirt-rolebinding.yaml
+
+  - it: kind enables the velero label and kargo project validation, legacy and CEL
+    values:
+      - ../values-cluster-kind.yaml
+    asserts:
+      - hasDocuments: {count: 1}
+        template: policy-add-label-velero.yaml
+      - hasDocuments: {count: 1}
+        template: mpol-add-label-velero.yaml
+      - hasDocuments: {count: 1}
+        template: policy-kargo-project-name-validation-apps-in-any-ns.yaml
+      - hasDocuments: {count: 1}
+        template: vpol-kargo-project-name-validation-apps-in-any-ns.yaml
+      - hasDocuments: {count: 0}
+        template: gpol-add-ns-quota.yaml
+      - hasDocuments: {count: 0}
+        template: gpol-add-deny-all-allow-coredns-nw-policy.yaml
+      - hasDocuments: {count: 0}
+        template: gpol-kubevirt-rolebinding.yaml
+
+  - it: demo-metalstack enables the kubevirt rolebinding, legacy and CEL
+    values:
+      - ../values-demo-metalstack.yaml
+    asserts:
+      - hasDocuments: {count: 1}
+        template: policy-kubevirt-rolebinding.yaml
+      - hasDocuments: {count: 1}
+        template: gpol-kubevirt-rolebinding.yaml
+      - hasDocuments: {count: 1}
+        template: crb-kubevirt-rolebinding.yaml
+      - hasDocuments: {count: 0}
+        template: gpol-add-ns-quota.yaml
