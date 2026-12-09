@@ -76,9 +76,12 @@ tests:
   - it: kubevirt rolebinding is only generated for labelled namespaces
     template: gpol-kubevirt-rolebinding.yaml
     asserts:
+      # an objectSelector would keep the rolebinding when the label is removed
+      - notExists:
+          path: spec.matchConstraints.objectSelector
       - equal:
-          path: spec.matchConstraints.objectSelector.matchLabels
-          value: {kubrix.io/kyverno: kubevirt-rolebinding}
+          path: spec.matchConditions[0].expression
+          value: object.metadata.?labels[?"kubrix.io/kyverno"].orValue("") == "kubevirt-rolebinding"
 
   - it: velero label is applied at admission and to existing configmaps
     template: mpol-add-label-velero.yaml

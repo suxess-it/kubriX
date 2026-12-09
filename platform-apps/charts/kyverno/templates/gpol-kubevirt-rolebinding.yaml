@@ -19,9 +19,10 @@ spec:
       apiVersions: ["v1"]
       operations: ["CREATE", "UPDATE"]
       resources: ["namespaces"]
-    objectSelector:
-      matchLabels:
-        kubrix.io/kyverno: kubevirt-rolebinding
+  # a matchCondition instead of an objectSelector, so that removing the label deletes the rolebinding (like legacy)
+  matchConditions:
+  - name: kubevirt-rolebinding-label
+    expression: object.metadata.?labels[?"kubrix.io/kyverno"].orValue("") == "kubevirt-rolebinding"
   generate:
   - template:
       interpolate: cel
