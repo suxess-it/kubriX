@@ -1,0 +1,13 @@
+apiVersion: chainsaw.kyverno.io/v1alpha2
+kind: Configuration
+metadata:
+  name: kyverno-policies
+spec:
+  timeouts:
+    apply: 30s
+    assert: 60s
+    error: 30s
+    exec: 60s
+  execution:
+    # tests create cluster-scoped policies and namespaces
+    parallel: 1

@@ -1,4 +1,4 @@
-{{ if .Values.kyvernoPolicies.createResourceQuotaAndLimitrange.enabled }}
+{{ if and .Values.kyvernoPolicies.createResourceQuotaAndLimitrange.enabled .Values.kyvernoPolicies.legacyPolicies.enabled }}
 apiVersion: kyverno.io/v1
 kind: ClusterPolicy
 metadata:
@@ -29,6 +29,7 @@ spec:
       kind: ResourceQuota
       name: default-resourcequota
       synchronize: true
+      orphanDownstreamOnPolicyDelete: true
       namespace: "{{`{{request.object.metadata.name}}`}}"
       data:
         metadata:
@@ -52,6 +53,7 @@ spec:
       kind: LimitRange
       name: default-limitrange
       synchronize: true
+      orphanDownstreamOnPolicyDelete: true
       namespace: "{{`{{request.object.metadata.name}}`}}"
       data:
         metadata:

@@ -1,0 +1,25 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: argocd
+---
+# destinations as rendered by team-onboarding (templates/oss/app-project.yaml)
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: team1
+  namespace: argocd
+spec:
+  destinations:
+  - name: in-cluster
+    namespace: adn-team1
+  - name: in-cluster
+    namespace: team1-*-kargo-project
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: team1-kargo
+  namespace: argocd
+spec:
+  project: team1

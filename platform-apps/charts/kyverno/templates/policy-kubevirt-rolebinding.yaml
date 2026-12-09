@@ -1,4 +1,4 @@
-{{ if .Values.kyvernoPolicies.createKubevirtRolebinding.enabled }}
+{{ if and .Values.kyvernoPolicies.createKubevirtRolebinding.enabled .Values.kyvernoPolicies.legacyPolicies.enabled }}
 apiVersion: kyverno.io/v1
 kind: ClusterPolicy
 metadata:
@@ -27,6 +27,7 @@ spec:
                 kubrix.io/kyverno: kubevirt-rolebinding
       generate:
         synchronize: true
+        orphanDownstreamOnPolicyDelete: true
         apiVersion: rbac.authorization.k8s.io/v1
         kind: RoleBinding
         name: kubevirt-rolebinding-{{`{{request.object.metadata.name}}`}}

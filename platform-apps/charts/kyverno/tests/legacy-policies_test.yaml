@@ -1,0 +1,32 @@
+suite: legacy policies can be removed without deleting generated resources
+templates:
+  - policy-*.yaml
+capabilities:
+  apiVersions:
+    - kargo.akuity.io/v1alpha1/Project
+set:
+  kyvernoPolicies.createDenyAllAllowCoreDNSNetworkPolicy.enabled: true
+  kyvernoPolicies.createResourceQuotaAndLimitrange.enabled: true
+  kyvernoPolicies.validateKargoProjectName.enabled: true
+  kyvernoPolicies.createKubevirtRolebinding.enabled: true
+  kyvernoPolicies.createExcludeFromBackupLabel.enabled: true
+tests:
+  - it: synchronized generate rules orphan their downstream resources on policy deletion
+    asserts:
+      - equal: {path: "spec.rules[0].generate.orphanDownstreamOnPolicyDelete", value: true}
+        template: policy-add-ns-quota.yaml
+      - equal: {path: "spec.rules[1].generate.orphanDownstreamOnPolicyDelete", value: true}
+        template: policy-add-ns-quota.yaml
+      - equal: {path: "spec.rules[0].generate.orphanDownstreamOnPolicyDelete", value: true}
+        template: policy-add-deny-all-allow-coredns-nw-policy.yaml
+      - equal: {path: "spec.rules[0].generate.orphanDownstreamOnPolicyDelete", value: true}
+        template: policy-kubevirt-rolebinding.yaml
+
+  - it: networkpolicy excludes the configured namespaces
+    set:
+      kyvernoPolicies.createDenyAllAllowCoreDNSNetworkPolicy.excludeNamespaces: [kube-system, infra-*]
+    template: policy-add-deny-all-allow-coredns-nw-policy.yaml
+    asserts:
+      - equal:
+          path: "spec.rules[0].exclude.any[0].resources.namespaces"
+          value: [kube-system, infra-*]
