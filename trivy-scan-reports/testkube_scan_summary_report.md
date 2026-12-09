@@ -1,7 +1,37 @@
 <h2>Image <code>docker.io/kubeshop/bitnami-mongodb:9.0.8-2</code></h2>
 
 <h3>Target <code>docker.io/kubeshop/bitnami-mongodb:9.0.8-2 (ubuntu 26.04)</code></h3>
-<h4>No Vulnerabilities found</h4>
+<h4>Vulnerabilities (3)</h4>
+<table>
+    <tr>
+        <th>Package</th>
+        <th>ID</th>
+        <th>Severity</th>
+        <th>Installed Version</th>
+        <th>Fixed Version</th>
+    </tr>
+    <tr>
+        <td><code>libc-bin</code></td>
+        <td>CVE-2026-136270</td>
+        <td>HIGH</td>
+        <td>2.43-2ubuntu2.7</td>
+        <td>2.43-2ubuntu2.8</td>
+    </tr>
+    <tr>
+        <td><code>libc-gconv-modules-extra</code></td>
+        <td>CVE-2026-136270</td>
+        <td>HIGH</td>
+        <td>2.43-2ubuntu2.7</td>
+        <td>2.43-2ubuntu2.8</td>
+    </tr>
+    <tr>
+        <td><code>libc6</code></td>
+        <td>CVE-2026-136270</td>
+        <td>HIGH</td>
+        <td>2.43-2ubuntu2.7</td>
+        <td>2.43-2ubuntu2.8</td>
+    </tr>
+</table>
 <h4>No Misconfigurations found</h4>
 <h3>Target <code>opt/bitnami/common/bin/render-template</code></h3>
 <h4>No Vulnerabilities found</h4>
@@ -292,7 +322,7 @@
 <h2>Image <code>docker.io/kubeshop/testkube-minio:2025.10-2</code></h2>
 
 <h3>Target <code>docker.io/kubeshop/testkube-minio:2025.10-2 (debian 13.8)</code></h3>
-<h4>Vulnerabilities (58)</h4>
+<h4>Vulnerabilities (60)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -377,6 +407,20 @@
         <td>HIGH</td>
         <td>2.41.5-0+deb13u1</td>
         <td></td>
+    </tr>
+    <tr>
+        <td><code>libc-bin</code></td>
+        <td>CVE-2026-136270</td>
+        <td>HIGH</td>
+        <td>2.41-12+deb13u5</td>
+        <td>2.41-12+deb13u6</td>
+    </tr>
+    <tr>
+        <td><code>libc6</code></td>
+        <td>CVE-2026-136270</td>
+        <td>HIGH</td>
+        <td>2.41-12+deb13u5</td>
+        <td>2.41-12+deb13u6</td>
     </tr>
     <tr>
         <td><code>libcurl4t64</code></td>

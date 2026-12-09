@@ -1,7 +1,7 @@
 <h2>Image <code>docker.io/velero/velero:v1.18.2</code></h2>
 
 <h3>Target <code>docker.io/velero/velero:v1.18.2 (ubuntu 22.04)</code></h3>
-<h4>Vulnerabilities (2)</h4>
+<h4>Vulnerabilities (3)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -9,6 +9,13 @@
         <th>Severity</th>
         <th>Installed Version</th>
         <th>Fixed Version</th>
+    </tr>
+    <tr>
+        <td><code>libc6</code></td>
+        <td>CVE-2026-136270</td>
+        <td>HIGH</td>
+        <td>2.35-0ubuntu3.13</td>
+        <td>2.35-0ubuntu3.19</td>
     </tr>
     <tr>
         <td><code>libssl3</code></td>

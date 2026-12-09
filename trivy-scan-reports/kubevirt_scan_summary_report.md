@@ -391,7 +391,7 @@
 <h2>Image <code>quay.io/kubevirt/virt-operator:v1.5.0</code></h2>
 
 <h3>Target <code>quay.io/kubevirt/virt-operator:v1.5.0 (debian 12.6)</code></h3>
-<h4>Vulnerabilities (10)</h4>
+<h4>Vulnerabilities (11)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -399,6 +399,13 @@
         <th>Severity</th>
         <th>Installed Version</th>
         <th>Fixed Version</th>
+    </tr>
+    <tr>
+        <td><code>libc6</code></td>
+        <td>CVE-2026-136270</td>
+        <td>HIGH</td>
+        <td>2.36-9+deb12u7</td>
+        <td>2.36-9+deb12u15</td>
     </tr>
     <tr>
         <td><code>libssl3</code></td>

@@ -25,7 +25,7 @@
 <h2>Image <code>docker.io/kiwigrid/k8s-sidecar:2.14.3</code></h2>
 
 <h3>Target <code>docker.io/kiwigrid/k8s-sidecar:2.14.3 (alpine 3.24.3)</code></h3>
-<h4>Vulnerabilities (7)</h4>
+<h4>Vulnerabilities (10)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -75,6 +75,27 @@
         <td>HIGH</td>
         <td>3.5.9-r0</td>
         <td>3.5.9-r2</td>
+    </tr>
+    <tr>
+        <td><code>sqlite-libs</code></td>
+        <td>CVE-2026-119373</td>
+        <td>HIGH</td>
+        <td>3.53.4-r0</td>
+        <td>3.54.1-r0</td>
+    </tr>
+    <tr>
+        <td><code>sqlite-libs</code></td>
+        <td>CVE-2026-119374</td>
+        <td>HIGH</td>
+        <td>3.53.4-r0</td>
+        <td>3.54.1-r0</td>
+    </tr>
+    <tr>
+        <td><code>sqlite-libs</code></td>
+        <td>CVE-2026-119379</td>
+        <td>HIGH</td>
+        <td>3.53.4-r0</td>
+        <td>3.54.1-r0</td>
     </tr>
     <tr>
         <td><code>ssl_client</code></td>

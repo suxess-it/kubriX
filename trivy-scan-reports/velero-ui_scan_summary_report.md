@@ -1,7 +1,7 @@
 <h2>Image <code>docker.io/dserio83/velero-api:0.3.1</code></h2>
 
 <h3>Target <code>docker.io/dserio83/velero-api:0.3.1 (debian 12.11)</code></h3>
-<h4>Vulnerabilities (254)</h4>
+<h4>Vulnerabilities (256)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -22,7 +22,7 @@
         <td>CVE-2026-53613</td>
         <td>HIGH</td>
         <td>1:2.38.1-5+deb12u3</td>
-        <td></td>
+        <td>2.38.1-5+deb12u4</td>
     </tr>
     <tr>
         <td><code>curl</code></td>
@@ -169,7 +169,7 @@
         <td>CVE-2026-53613</td>
         <td>HIGH</td>
         <td>2.38.1-5+deb12u3</td>
-        <td></td>
+        <td>2.38.1-5+deb12u4</td>
     </tr>
     <tr>
         <td><code>libbrotli1</code></td>
@@ -177,6 +177,20 @@
         <td>CRITICAL</td>
         <td>1.0.9-2+b6</td>
         <td>1.0.9-2+deb12u1</td>
+    </tr>
+    <tr>
+        <td><code>libc-bin</code></td>
+        <td>CVE-2026-136270</td>
+        <td>HIGH</td>
+        <td>2.36-9+deb12u10</td>
+        <td>2.36-9+deb12u15</td>
+    </tr>
+    <tr>
+        <td><code>libc6</code></td>
+        <td>CVE-2026-136270</td>
+        <td>HIGH</td>
+        <td>2.36-9+deb12u10</td>
+        <td>2.36-9+deb12u15</td>
     </tr>
     <tr>
         <td><code>libcap2</code></td>
@@ -862,7 +876,7 @@
         <td>CVE-2026-53613</td>
         <td>HIGH</td>
         <td>2.38.1-5+deb12u3</td>
-        <td></td>
+        <td>2.38.1-5+deb12u4</td>
     </tr>
     <tr>
         <td><code>libncursesw6</code></td>
@@ -1156,7 +1170,7 @@
         <td>CVE-2026-53613</td>
         <td>HIGH</td>
         <td>2.38.1-5+deb12u3</td>
-        <td></td>
+        <td>2.38.1-5+deb12u4</td>
     </tr>
     <tr>
         <td><code>libsqlite3-0</code></td>
@@ -1310,7 +1324,7 @@
         <td>CVE-2026-53613</td>
         <td>HIGH</td>
         <td>2.38.1-5+deb12u3</td>
-        <td></td>
+        <td>2.38.1-5+deb12u4</td>
     </tr>
     <tr>
         <td><code>libzstd1</code></td>
@@ -1324,7 +1338,7 @@
         <td>CVE-2026-53613</td>
         <td>HIGH</td>
         <td>2.38.1-5+deb12u3</td>
-        <td></td>
+        <td>2.38.1-5+deb12u4</td>
     </tr>
     <tr>
         <td><code>ncurses-base</code></td>
@@ -1765,14 +1779,14 @@
         <td>CVE-2026-53613</td>
         <td>HIGH</td>
         <td>2.38.1-5+deb12u3</td>
-        <td></td>
+        <td>2.38.1-5+deb12u4</td>
     </tr>
     <tr>
         <td><code>util-linux-extra</code></td>
         <td>CVE-2026-53613</td>
         <td>HIGH</td>
         <td>2.38.1-5+deb12u3</td>
-        <td></td>
+        <td>2.38.1-5+deb12u4</td>
     </tr>
     <tr>
         <td><code>zlib1g</code></td>
@@ -3157,7 +3171,7 @@
 <h2>Image <code>docker.io/dserio83/velero-watchdog:0.1.8</code></h2>
 
 <h3>Target <code>docker.io/dserio83/velero-watchdog:0.1.8 (debian 12.10)</code></h3>
-<h4>Vulnerabilities (212)</h4>
+<h4>Vulnerabilities (214)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -3178,7 +3192,7 @@
         <td>CVE-2026-53613</td>
         <td>HIGH</td>
         <td>1:2.38.1-5+deb12u3</td>
-        <td></td>
+        <td>2.38.1-5+deb12u4</td>
     </tr>
     <tr>
         <td><code>curl</code></td>
@@ -3325,7 +3339,7 @@
         <td>CVE-2026-53613</td>
         <td>HIGH</td>
         <td>2.38.1-5+deb12u3</td>
-        <td></td>
+        <td>2.38.1-5+deb12u4</td>
     </tr>
     <tr>
         <td><code>libbrotli1</code></td>
@@ -3333,6 +3347,20 @@
         <td>CRITICAL</td>
         <td>1.0.9-2+b6</td>
         <td>1.0.9-2+deb12u1</td>
+    </tr>
+    <tr>
+        <td><code>libc-bin</code></td>
+        <td>CVE-2026-136270</td>
+        <td>HIGH</td>
+        <td>2.36-9+deb12u10</td>
+        <td>2.36-9+deb12u15</td>
+    </tr>
+    <tr>
+        <td><code>libc6</code></td>
+        <td>CVE-2026-136270</td>
+        <td>HIGH</td>
+        <td>2.36-9+deb12u10</td>
+        <td>2.36-9+deb12u15</td>
     </tr>
     <tr>
         <td><code>libcap2</code></td>
@@ -4032,7 +4060,7 @@
         <td>CVE-2026-53613</td>
         <td>HIGH</td>
         <td>2.38.1-5+deb12u3</td>
-        <td></td>
+        <td>2.38.1-5+deb12u4</td>
     </tr>
     <tr>
         <td><code>libncursesw6</code></td>
@@ -4172,7 +4200,7 @@
         <td>CVE-2026-53613</td>
         <td>HIGH</td>
         <td>2.38.1-5+deb12u3</td>
-        <td></td>
+        <td>2.38.1-5+deb12u4</td>
     </tr>
     <tr>
         <td><code>libsqlite3-0</code></td>
@@ -4326,7 +4354,7 @@
         <td>CVE-2026-53613</td>
         <td>HIGH</td>
         <td>2.38.1-5+deb12u3</td>
-        <td></td>
+        <td>2.38.1-5+deb12u4</td>
     </tr>
     <tr>
         <td><code>libzstd1</code></td>
@@ -4340,7 +4368,7 @@
         <td>CVE-2026-53613</td>
         <td>HIGH</td>
         <td>2.38.1-5+deb12u3</td>
-        <td></td>
+        <td>2.38.1-5+deb12u4</td>
     </tr>
     <tr>
         <td><code>ncurses-base</code></td>
@@ -4613,14 +4641,14 @@
         <td>CVE-2026-53613</td>
         <td>HIGH</td>
         <td>2.38.1-5+deb12u3</td>
-        <td></td>
+        <td>2.38.1-5+deb12u4</td>
     </tr>
     <tr>
         <td><code>util-linux-extra</code></td>
         <td>CVE-2026-53613</td>
         <td>HIGH</td>
         <td>2.38.1-5+deb12u3</td>
-        <td></td>
+        <td>2.38.1-5+deb12u4</td>
     </tr>
     <tr>
         <td><code>wget</code></td>

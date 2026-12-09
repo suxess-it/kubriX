@@ -2634,7 +2634,7 @@
 <h2>Image <code>docker.io/redis/redis-stack:7.2.0-v11</code></h2>
 
 <h3>Target <code>docker.io/redis/redis-stack:7.2.0-v11 (ubuntu 22.04)</code></h3>
-<h4>Vulnerabilities (7)</h4>
+<h4>Vulnerabilities (9)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -2663,6 +2663,20 @@
         <td>HIGH</td>
         <td>2.4.12</td>
         <td>2.4.15ubuntu0.1</td>
+    </tr>
+    <tr>
+        <td><code>libc-bin</code></td>
+        <td>CVE-2026-136270</td>
+        <td>HIGH</td>
+        <td>2.35-0ubuntu3.8</td>
+        <td>2.35-0ubuntu3.19</td>
+    </tr>
+    <tr>
+        <td><code>libc6</code></td>
+        <td>CVE-2026-136270</td>
+        <td>HIGH</td>
+        <td>2.35-0ubuntu3.8</td>
+        <td>2.35-0ubuntu3.19</td>
     </tr>
     <tr>
         <td><code>libssl-dev</code></td>
