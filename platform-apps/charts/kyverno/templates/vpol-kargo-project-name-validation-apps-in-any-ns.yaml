@@ -1,4 +1,4 @@
-{{ if .Values.kyvernoPolicies.validateKargoProjectName.enabled }}
+{{ if and .Values.kyvernoPolicies.validateKargoProjectName.enabled .Values.kyvernoPolicies.celPolicies.enabled }}
 {{- if .Capabilities.APIVersions.Has "kargo.akuity.io/v1alpha1/Project" }}
 apiVersion: policies.kyverno.io/v1
 kind: ValidatingPolicy
@@ -34,9 +34,14 @@ spec:
   - name: allowedDestinations
     expression: >-
       resource.Get("argoproj.io/v1alpha1", "appprojects", "argocd", variables.argocdProject)
-        .spec.destinations.map(d, d.namespace)
+        .spec.destinations.filter(d, has(d.namespace)).map(d, d.namespace)
+  # same semantics as legacy Kyverno wildcards: * = any chars, ? = exactly one char
+  - name: matchesDestination
+    expression: >-
+      variables.allowedDestinations.exists(p, p.matches("^[a-z0-9.*?-]*$") &&
+        object.metadata.name.matches("^" + p.replace(".", "[.]").replace("*", ".*").replace("?", ".") + "$"))
   validations:
-  - expression: object.metadata.name in variables.allowedDestinations
+  - expression: variables.matchesDestination
     messageExpression: >-
       "Kargo project '" + object.metadata.name + "' doesn't match the allowed destinations '" +
       variables.allowedDestinations.join(", ") + "' of the argocd project '" + variables.argocdProject +

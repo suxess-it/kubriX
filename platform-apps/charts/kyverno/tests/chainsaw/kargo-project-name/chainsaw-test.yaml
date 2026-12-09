@@ -1,0 +1,54 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/kyverno/chainsaw/main/.schemas/json/test-chainsaw-v1alpha1.json
+apiVersion: chainsaw.kyverno.io/v1alpha1
+kind: Test
+metadata:
+  name: kargo-project-name
+spec:
+  steps:
+  - name: argocd and kargo prerequisites
+    try:
+    - apply:
+        file: crds.yaml
+    - assert:
+        resource:
+          apiVersion: apiextensions.k8s.io/v1
+          kind: CustomResourceDefinition
+          metadata:
+            name: projects.kargo.akuity.io
+          status:
+            (conditions[?type == 'Established']):
+            - status: "True"
+    - apply:
+        file: argocd.yaml
+  - name: create policy
+    try:
+    - script:
+        content: ../policy.sh apply vpol-kargo-project-name-validation-apps-in-any-ns.yaml
+    - assert:
+        resource:
+          apiVersion: policies.kyverno.io/v1
+          kind: ValidatingPolicy
+          metadata:
+            name: kargo-project-name-validation-apps-in-any-ns
+          status:
+            conditionStatus:
+              ready: true
+    cleanup:
+    - script:
+        content: ../policy.sh delete vpol-kargo-project-name-validation-apps-in-any-ns.yaml
+  - name: project matching a literal destination is accepted
+    try:
+    - apply:
+        file: project-literal.yaml
+  - name: project matching a wildcard destination is accepted
+    try:
+    - apply:
+        file: project-wildcard.yaml
+  - name: project matching no destination is rejected
+    try:
+    - apply:
+        file: project-denied.yaml
+        expect:
+        - check:
+            ($error != null): true
+            (contains($error, 'doesn''t match the allowed destinations')): true

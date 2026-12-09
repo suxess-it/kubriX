@@ -1,5 +1,13 @@
 # per default no kyvernoPolicies get applied, add them in the list in your values files to enable them
 kyvernoPolicies:
+  # migration to Kyverno 1.20: 1) enable both  2) disable legacyPolicies in a separate sync  3) upgrade Kyverno
+  legacyPolicies:
+    # kyverno.io/v1 ClusterPolicies, no longer enforced by Kyverno >= 1.20
+    enabled: true
+  celPolicies:
+    # policies.kyverno.io CEL policies
+    enabled: true
+
   createDenyAllAllowCoreDNSNetworkPolicy:
     enabled: false
     excludeNamespaces:

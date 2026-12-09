@@ -1,0 +1,58 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/kyverno/chainsaw/main/.schemas/json/test-chainsaw-v1alpha1.json
+apiVersion: chainsaw.kyverno.io/v1alpha1
+kind: Test
+metadata:
+  name: velero-label
+spec:
+  steps:
+  - name: create policy
+    try:
+    - script:
+        content: ../policy.sh apply mpol-add-label-velero.yaml
+    - assert:
+        resource:
+          apiVersion: policies.kyverno.io/v1
+          kind: MutatingPolicy
+          metadata:
+            name: add-labels-to-cm-velero
+          status:
+            conditionStatus:
+              ready: true
+    cleanup:
+    - script:
+        content: ../policy.sh delete mpol-add-label-velero.yaml
+  - name: kube-root-ca.crt gets the label
+    try:
+    - apply:
+        resource:
+          apiVersion: v1
+          kind: Namespace
+          metadata:
+            name: velero-label-test
+    - assert:
+        resource:
+          apiVersion: v1
+          kind: ConfigMap
+          metadata:
+            name: kube-root-ca.crt
+            namespace: velero-label-test
+            labels:
+              velero.io/exclude-from-backup: "true"
+  - name: other configmaps don't get the label
+    try:
+    - apply:
+        resource:
+          apiVersion: v1
+          kind: ConfigMap
+          metadata:
+            name: other
+            namespace: velero-label-test
+    - error:
+        resource:
+          apiVersion: v1
+          kind: ConfigMap
+          metadata:
+            name: other
+            namespace: velero-label-test
+            labels:
+              velero.io/exclude-from-backup: "true"

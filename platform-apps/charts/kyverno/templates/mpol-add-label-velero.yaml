@@ -1,4 +1,4 @@
-{{ if .Values.kyvernoPolicies.createExcludeFromBackupLabel.enabled }}
+{{ if and .Values.kyvernoPolicies.createExcludeFromBackupLabel.enabled .Values.kyvernoPolicies.celPolicies.enabled }}
 apiVersion: policies.kyverno.io/v1
 kind: MutatingPolicy
 metadata:
@@ -11,7 +11,11 @@ metadata:
     policies.kyverno.io/description: >-
       add exclude label velero.io/exclude-from-backup so that restore works without problems
 spec:
+  # unlike the legacy policy (async mutate.targets), the label is set synchronously at admission;
+  # mutateExisting labels ConfigMaps which already exist. The end state is the same.
   evaluation:
+    admission:
+      enabled: true
     mutateExisting:
       enabled: true
   matchConstraints:

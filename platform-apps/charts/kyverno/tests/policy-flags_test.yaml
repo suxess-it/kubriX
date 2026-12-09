@@ -1,0 +1,151 @@
+suite: legacy and CEL policies can be enabled and disabled independently
+templates:
+  - policy-*.yaml
+  - gpol-*.yaml
+  - mpol-*.yaml
+  - vpol-*.yaml
+  - crb-kubevirt-rolebinding.yaml
+capabilities:
+  apiVersions:
+    - kargo.akuity.io/v1alpha1/Project
+set:
+  kyvernoPolicies.createDenyAllAllowCoreDNSNetworkPolicy.enabled: true
+  kyvernoPolicies.createResourceQuotaAndLimitrange.enabled: true
+  kyvernoPolicies.validateKargoProjectName.enabled: true
+  kyvernoPolicies.createKubevirtRolebinding.enabled: true
+  kyvernoPolicies.createExcludeFromBackupLabel.enabled: true
+tests:
+  - it: renders legacy and CEL policies by default (migration step 1)
+    asserts:
+      - isKind: {of: ClusterPolicy}
+        template: policy-add-deny-all-allow-coredns-nw-policy.yaml
+      - isKind: {of: ClusterPolicy}
+        template: policy-add-ns-quota.yaml
+      - isKind: {of: ClusterPolicy}
+        template: policy-add-label-velero.yaml
+      - isKind: {of: ClusterPolicy}
+        template: policy-kubevirt-rolebinding.yaml
+      - isKind: {of: ClusterPolicy}
+        template: policy-kargo-project-name-validation-apps-in-any-ns.yaml
+      - isKind: {of: GeneratingPolicy}
+        template: gpol-add-deny-all-allow-coredns-nw-policy.yaml
+      - isKind: {of: GeneratingPolicy}
+        template: gpol-add-ns-quota.yaml
+      - isKind: {of: GeneratingPolicy}
+        template: gpol-kubevirt-rolebinding.yaml
+      - isKind: {of: MutatingPolicy}
+        template: mpol-add-label-velero.yaml
+      - isKind: {of: ValidatingPolicy}
+        template: vpol-kargo-project-name-validation-apps-in-any-ns.yaml
+
+  - it: renders only CEL policies when legacy policies are disabled (migration step 2)
+    set:
+      kyvernoPolicies.legacyPolicies.enabled: false
+    asserts:
+      - hasDocuments: {count: 0}
+        template: policy-add-deny-all-allow-coredns-nw-policy.yaml
+      - hasDocuments: {count: 0}
+        template: policy-add-ns-quota.yaml
+      - hasDocuments: {count: 0}
+        template: policy-add-label-velero.yaml
+      - hasDocuments: {count: 0}
+        template: policy-kubevirt-rolebinding.yaml
+      - hasDocuments: {count: 0}
+        template: policy-kargo-project-name-validation-apps-in-any-ns.yaml
+      - hasDocuments: {count: 1}
+        template: gpol-add-deny-all-allow-coredns-nw-policy.yaml
+      - hasDocuments: {count: 1}
+        template: gpol-add-ns-quota.yaml
+      - hasDocuments: {count: 1}
+        template: gpol-kubevirt-rolebinding.yaml
+      - hasDocuments: {count: 1}
+        template: mpol-add-label-velero.yaml
+      - hasDocuments: {count: 1}
+        template: vpol-kargo-project-name-validation-apps-in-any-ns.yaml
+
+  - it: renders only legacy policies when CEL policies are disabled
+    set:
+      kyvernoPolicies.celPolicies.enabled: false
+    asserts:
+      - hasDocuments: {count: 1}
+        template: policy-add-deny-all-allow-coredns-nw-policy.yaml
+      - hasDocuments: {count: 1}
+        template: policy-add-ns-quota.yaml
+      - hasDocuments: {count: 1}
+        template: policy-add-label-velero.yaml
+      - hasDocuments: {count: 1}
+        template: policy-kubevirt-rolebinding.yaml
+      - hasDocuments: {count: 1}
+        template: policy-kargo-project-name-validation-apps-in-any-ns.yaml
+      - hasDocuments: {count: 0}
+        template: gpol-add-deny-all-allow-coredns-nw-policy.yaml
+      - hasDocuments: {count: 0}
+        template: gpol-add-ns-quota.yaml
+      - hasDocuments: {count: 0}
+        template: gpol-kubevirt-rolebinding.yaml
+      - hasDocuments: {count: 0}
+        template: mpol-add-label-velero.yaml
+      - hasDocuments: {count: 0}
+        template: vpol-kargo-project-name-validation-apps-in-any-ns.yaml
+
+  - it: renders no policies when both policy types are disabled
+    set:
+      kyvernoPolicies.legacyPolicies.enabled: false
+      kyvernoPolicies.celPolicies.enabled: false
+    asserts:
+      - hasDocuments: {count: 0}
+        template: policy-add-ns-quota.yaml
+      - hasDocuments: {count: 0}
+        template: gpol-add-ns-quota.yaml
+      - hasDocuments: {count: 0}
+        template: mpol-add-label-velero.yaml
+      - hasDocuments: {count: 0}
+        template: vpol-kargo-project-name-validation-apps-in-any-ns.yaml
+
+  - it: keeps the kubevirt background-controller binding independent of the policy type
+    set:
+      kyvernoPolicies.legacyPolicies.enabled: false
+      kyvernoPolicies.celPolicies.enabled: false
+    asserts:
+      - isKind: {of: ClusterRoleBinding}
+        template: crb-kubevirt-rolebinding.yaml
+
+  - it: renders nothing when the individual policies are disabled
+    set:
+      kyvernoPolicies.createDenyAllAllowCoreDNSNetworkPolicy.enabled: false
+      kyvernoPolicies.createResourceQuotaAndLimitrange.enabled: false
+      kyvernoPolicies.validateKargoProjectName.enabled: false
+      kyvernoPolicies.createKubevirtRolebinding.enabled: false
+      kyvernoPolicies.createExcludeFromBackupLabel.enabled: false
+    asserts:
+      - hasDocuments: {count: 0}
+        template: policy-add-deny-all-allow-coredns-nw-policy.yaml
+      - hasDocuments: {count: 0}
+        template: policy-add-ns-quota.yaml
+      - hasDocuments: {count: 0}
+        template: policy-add-label-velero.yaml
+      - hasDocuments: {count: 0}
+        template: policy-kubevirt-rolebinding.yaml
+      - hasDocuments: {count: 0}
+        template: policy-kargo-project-name-validation-apps-in-any-ns.yaml
+      - hasDocuments: {count: 0}
+        template: gpol-add-deny-all-allow-coredns-nw-policy.yaml
+      - hasDocuments: {count: 0}
+        template: gpol-add-ns-quota.yaml
+      - hasDocuments: {count: 0}
+        template: gpol-kubevirt-rolebinding.yaml
+      - hasDocuments: {count: 0}
+        template: mpol-add-label-velero.yaml
+      - hasDocuments: {count: 0}
+        template: vpol-kargo-project-name-validation-apps-in-any-ns.yaml
+      - hasDocuments: {count: 0}
+        template: crb-kubevirt-rolebinding.yaml
+
+  - it: skips the kargo policies when the kargo Project API is not available
+    capabilities:
+      apiVersions: []
+    asserts:
+      - hasDocuments: {count: 0}
+        template: policy-kargo-project-name-validation-apps-in-any-ns.yaml
+      - hasDocuments: {count: 0}
+        template: vpol-kargo-project-name-validation-apps-in-any-ns.yaml

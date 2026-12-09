@@ -1,0 +1,19 @@
+kyvernoPolicies:
+  legacyPolicies:
+    enabled: false
+  celPolicies:
+    enabled: true
+  createDenyAllAllowCoreDNSNetworkPolicy:
+    enabled: true
+    excludeNamespaces:
+      - kube-system
+      - kyverno
+      - infra-*
+  createResourceQuotaAndLimitrange:
+    enabled: true
+  validateKargoProjectName:
+    enabled: true
+  createKubevirtRolebinding:
+    enabled: true
+  createExcludeFromBackupLabel:
+    enabled: true

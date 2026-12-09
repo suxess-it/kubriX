@@ -1,4 +1,4 @@
-{{ if .Values.kyvernoPolicies.createResourceQuotaAndLimitrange.enabled }}
+{{ if and .Values.kyvernoPolicies.createResourceQuotaAndLimitrange.enabled .Values.kyvernoPolicies.celPolicies.enabled }}
 apiVersion: policies.kyverno.io/v1
 kind: GeneratingPolicy
 metadata:
@@ -22,7 +22,7 @@ spec:
     resourceRules:
     - apiGroups: [""]
       apiVersions: ["v1"]
-      operations: ["CREATE"]
+      operations: ["CREATE", "UPDATE"]
       resources: ["namespaces"]
   generate:
   - template:
