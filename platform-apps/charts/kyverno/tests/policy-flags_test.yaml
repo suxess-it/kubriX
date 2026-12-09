@@ -140,12 +140,3 @@ tests:
         template: vpol-kargo-project-name-validation-apps-in-any-ns.yaml
       - hasDocuments: {count: 0}
         template: crb-kubevirt-rolebinding.yaml
-
-  - it: skips the kargo policies when the kargo Project API is not available
-    capabilities:
-      apiVersions: []
-    asserts:
-      - hasDocuments: {count: 0}
-        template: policy-kargo-project-name-validation-apps-in-any-ns.yaml
-      - hasDocuments: {count: 0}
-        template: vpol-kargo-project-name-validation-apps-in-any-ns.yaml

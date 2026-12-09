@@ -38,41 +38,15 @@ spec:
           metadata:
             name: quota-new
     - assert:
-        resource:
-          apiVersion: v1
-          kind: ResourceQuota
-          metadata:
-            name: default-resourcequota
-            namespace: quota-new
-    - assert:
-        resource:
-          apiVersion: v1
-          kind: LimitRange
-          metadata:
-            name: default-limitrange
-            namespace: quota-new
-  - name: generated quota survives a namespace update
+        file: quota-assert.yaml
+        bindings:
+        - name: namespace
+          value: quota-new
+  - name: pre-existing namespace has no quota before an update (no generateExisting, like legacy)
     try:
-    # with a CREATE-only trigger, synchronize deletes the downstream resources on the next update
-    - patch:
-        resource:
-          apiVersion: v1
-          kind: Namespace
-          metadata:
-            name: quota-new
-            labels:
-              kubrix.io/test: updated
+    # error passes on its first check, give the background controller time to (wrongly) generate
     - sleep:
         duration: 10s
-    - assert:
-        resource:
-          apiVersion: v1
-          kind: ResourceQuota
-          metadata:
-            name: default-resourcequota
-            namespace: quota-new
-  - name: pre-existing namespace has no quota before an update
-    try:
     - error:
         resource:
           apiVersion: v1
@@ -91,16 +65,25 @@ spec:
             labels:
               kubrix.io/test: updated
     - assert:
+        file: quota-assert.yaml
+        bindings:
+        - name: namespace
+          value: quota-preexisting
+  - name: generated quota survives a namespace update
+    try:
+    # with a CREATE-only trigger, synchronize deletes the downstream resources on the next update
+    - patch:
         resource:
           apiVersion: v1
-          kind: ResourceQuota
+          kind: Namespace
           metadata:
-            name: default-resourcequota
-            namespace: quota-preexisting
+            name: quota-new
+            labels:
+              kubrix.io/test: updated
+    - sleep:
+        duration: 10s
     - assert:
-        resource:
-          apiVersion: v1
-          kind: LimitRange
-          metadata:
-            name: default-limitrange
-            namespace: quota-preexisting
+        file: quota-assert.yaml
+        bindings:
+        - name: namespace
+          value: quota-new

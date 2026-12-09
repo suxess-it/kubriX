@@ -5,6 +5,21 @@ metadata:
   name: velero-label
 spec:
   steps:
+  - name: kube-root-ca.crt exists before the policy
+    try:
+    - apply:
+        resource:
+          apiVersion: v1
+          kind: Namespace
+          metadata:
+            name: velero-preexisting
+    - assert:
+        resource:
+          apiVersion: v1
+          kind: ConfigMap
+          metadata:
+            name: kube-root-ca.crt
+            namespace: velero-preexisting
   - name: create policy
     try:
     - script:
@@ -21,7 +36,18 @@ spec:
     cleanup:
     - script:
         content: ../policy.sh delete mpol-add-label-velero.yaml
-  - name: kube-root-ca.crt gets the label
+  - name: existing kube-root-ca.crt gets the label (mutateExisting)
+    try:
+    - assert:
+        resource:
+          apiVersion: v1
+          kind: ConfigMap
+          metadata:
+            name: kube-root-ca.crt
+            namespace: velero-preexisting
+            labels:
+              velero.io/exclude-from-backup: "true"
+  - name: new kube-root-ca.crt gets the label
     try:
     - apply:
         resource:
@@ -47,6 +73,9 @@ spec:
           metadata:
             name: other
             namespace: velero-label-test
+    # error passes on its first check, give mutateExisting time to (wrongly) label it
+    - sleep:
+        duration: 10s
     - error:
         resource:
           apiVersion: v1

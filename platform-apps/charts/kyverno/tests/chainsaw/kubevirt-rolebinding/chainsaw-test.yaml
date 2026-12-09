@@ -50,16 +50,16 @@ spec:
           apiVersion: v1
           kind: Namespace
           metadata:
-            name: vm-labelled
-            labels:
-              kubrix.io/kyverno: kubevirt-rolebinding
+            name: vm-unlabelled
     - apply:
         resource:
           apiVersion: v1
           kind: Namespace
           metadata:
-            name: vm-unlabelled
-  - name: labelled namespace gets a rolebinding
+            name: vm-labelled
+            labels:
+              kubrix.io/kyverno: kubevirt-rolebinding
+  - name: labelled namespace gets a rolebinding for its default serviceaccount
     try:
     - assert:
         resource:
@@ -72,12 +72,28 @@ spec:
           - kind: ServiceAccount
             name: default
             namespace: vm-labelled
+          roleRef:
+            apiGroup: rbac.authorization.k8s.io
+            kind: ClusterRole
+            name: kubevirt-datavolume-permission
   - name: unlabelled namespace gets no rolebinding
     try:
+    # vm-unlabelled was created before vm-labelled, whose rolebinding exists already
     - error:
         resource:
           apiVersion: rbac.authorization.k8s.io/v1
           kind: RoleBinding
           metadata:
             name: kubevirt-rolebinding-vm-unlabelled
+            namespace: kubevirt
+  - name: removing the label removes the rolebinding (synchronize)
+    try:
+    - script:
+        content: kubectl label namespace vm-labelled kubrix.io/kyverno-
+    - error:
+        resource:
+          apiVersion: rbac.authorization.k8s.io/v1
+          kind: RoleBinding
+          metadata:
+            name: kubevirt-rolebinding-vm-labelled
             namespace: kubevirt

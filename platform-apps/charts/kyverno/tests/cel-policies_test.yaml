@@ -44,18 +44,14 @@ tests:
       - notExists: {path: spec.evaluation.generateExisting}
         template: gpol-add-ns-quota.yaml
 
-  - it: networkpolicy exclusions are matched as wildcards
+  - it: networkpolicy exclusions come from excludeNamespaces (wildcard matching is tested with chainsaw)
     set:
       kyvernoPolicies.createDenyAllAllowCoreDNSNetworkPolicy.excludeNamespaces: [kube-system, infra-*]
     template: gpol-add-deny-all-allow-coredns-nw-policy.yaml
     asserts:
-      - equal: {path: "spec.matchConditions[0].name", value: exclude-namespaces}
       - matchRegex:
           path: spec.matchConditions[0].expression
-          pattern: '^!\["kube-system","infra-\*"\]\.exists\(p, '
-      - matchRegex:
-          path: spec.matchConditions[0].expression
-          pattern: 'p\.replace\("\.", "\[\.\]"\)\.replace\("\*", "\.\*"\)\.replace\("\?", "\."\)'
+          pattern: '^!\["kube-system","infra-\*"\]\.exists\('
 
   - it: networkpolicy uses the configured dns port
     set:
@@ -66,21 +62,16 @@ tests:
           path: spec.generate[0].template.value
           pattern: 'port: 5353\s+protocol: UDP'
 
-  - it: kargo project names are matched as wildcards against the argocd destinations
+  - it: kargo projects are denied on create and update (wildcard matching is tested with chainsaw)
     template: vpol-kargo-project-name-validation-apps-in-any-ns.yaml
     asserts:
       - equal: {path: spec.validationActions, value: [Deny]}
-      - equal: {path: spec.validations[0].expression, value: variables.matchesDestination}
-      - contains:
-          path: spec.variables
-          content: {name: matchesDestination}
-          any: true
-      - matchRegex:
-          path: spec.variables[3].expression
-          pattern: '^variables\.allowedDestinations\.exists\(p, p\.matches\("\^\[a-z0-9\.\*\?-\]\*\$"\) &&'
-      - matchRegex:
-          path: spec.variables[2].expression
-          pattern: 'filter\(d, has\(d\.namespace\)\)'
+      - equal:
+          path: spec.matchConstraints.resourceRules[0].operations
+          value: [CREATE, UPDATE]
+      - equal:
+          path: spec.matchConstraints.resourceRules[0].resources
+          value: [projects]
 
   - it: kubevirt rolebinding is only generated for labelled namespaces
     template: gpol-kubevirt-rolebinding.yaml

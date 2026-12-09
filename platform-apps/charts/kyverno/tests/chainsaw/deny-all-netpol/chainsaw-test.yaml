@@ -5,6 +5,20 @@ metadata:
   name: deny-all-netpol
 spec:
   steps:
+  - name: namespaces exist before the policy
+    try:
+    - apply:
+        resource:
+          apiVersion: v1
+          kind: Namespace
+          metadata:
+            name: team-preexisting
+    - apply:
+        resource:
+          apiVersion: v1
+          kind: Namespace
+          metadata:
+            name: infra-preexisting
   - name: create policy (excludeNamespaces contains infra-*)
     try:
     - script:
@@ -21,7 +35,21 @@ spec:
     cleanup:
     - script:
         content: ../policy.sh delete gpol-add-deny-all-allow-coredns-nw-policy.yaml
-  - name: create namespaces
+  - name: existing namespaces get the networkpolicy, unless excluded
+    try:
+    - assert:
+        file: netpol-assert.yaml
+        bindings:
+        - name: namespace
+          value: team-preexisting
+    - error:
+        resource:
+          apiVersion: networking.k8s.io/v1
+          kind: NetworkPolicy
+          metadata:
+            name: default-deny-all-except-dns
+            namespace: infra-preexisting
+  - name: new namespaces get the networkpolicy, unless excluded
     try:
     - apply:
         resource:
@@ -35,17 +63,14 @@ spec:
           kind: Namespace
           metadata:
             name: team-a
-  - name: namespace not matching an exclude gets the networkpolicy
-    try:
     - assert:
-        resource:
-          apiVersion: networking.k8s.io/v1
-          kind: NetworkPolicy
-          metadata:
-            name: default-deny-all-except-dns
-            namespace: team-a
-  - name: namespace matching the wildcard exclude gets no networkpolicy, also after an update
-    try:
+        file: netpol-assert.yaml
+        bindings:
+        - name: namespace
+          value: team-a
+    # error passes on its first check, give the background controller time to (wrongly) generate
+    - sleep:
+        duration: 10s
     - error:
         resource:
           apiVersion: networking.k8s.io/v1
@@ -53,6 +78,8 @@ spec:
           metadata:
             name: default-deny-all-except-dns
             namespace: infra-monitoring
+  - name: an update of an excluded namespace doesn't generate the networkpolicy
+    try:
     - patch:
         resource:
           apiVersion: v1
@@ -61,6 +88,8 @@ spec:
             name: infra-monitoring
             labels:
               kubrix.io/test: updated
+    - sleep:
+        duration: 10s
     - error:
         resource:
           apiVersion: networking.k8s.io/v1
@@ -68,3 +97,16 @@ spec:
           metadata:
             name: default-deny-all-except-dns
             namespace: infra-monitoring
+  - name: a deleted networkpolicy is restored (synchronize)
+    try:
+    - delete:
+        ref:
+          apiVersion: networking.k8s.io/v1
+          kind: NetworkPolicy
+          name: default-deny-all-except-dns
+          namespace: team-a
+    - assert:
+        file: netpol-assert.yaml
+        bindings:
+        - name: namespace
+          value: team-a
