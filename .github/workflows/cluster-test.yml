@@ -105,6 +105,9 @@ jobs:
             veleroChanges:
               - 'platform-apps/charts/velero/**'
               - 'platform-apps/charts/seaweedfs/**'
+              - 'platform-apps/target-chart/templates/**'
+              - 'platform-apps/target-chart/tests/**'
+              - 'platform-apps/target-chart/values-kubrix-default.yaml'
             globalChanges:
                - 'Dockerfile'
                - '.github/workflows/cluster-test.yml'
@@ -1100,7 +1103,7 @@ jobs:
       - name: Run chainsaw tests
         run: chainsaw test --config platform-apps/charts/kyverno/tests/chainsaw/.chainsaw.yaml platform-apps/charts/kyverno/tests/chainsaw
 
-  # render tests for the velero storage backends, no cluster needed
+  # render tests for the velero storage backends and the seaweedfs consumer wiring, no cluster needed
   velero-helm-unittest:
     needs: changes
     if: ${{ github.event_name == 'pull_request' && needs.changes.outputs.veleroChanges == 'true' }}
@@ -1114,7 +1117,7 @@ jobs:
           helm-version: v4.3.3
           unittest-version: v1.3.0
           github-token: ${{ secrets.GITHUB_TOKEN }}
-          charts: platform-apps/charts/velero
+          charts: platform-apps/charts/velero platform-apps/charts/seaweedfs platform-apps/target-chart
 
   # velero backup/restore and credential rotation against seaweedfs, for PRs where the full cluster test is not requested
   velero-backup-test:

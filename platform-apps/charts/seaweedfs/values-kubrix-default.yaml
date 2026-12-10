@@ -1,5 +1,7 @@
 seaweedfs-operator:
-  # Watch the SeaweedFS cluster and the namespaces that declare S3 resources.
+  # Watch the SeaweedFS cluster and the namespaces that declare S3 resources. Every watched namespace
+  # may reference the cluster (templates/reference-grants.yaml). The target chart replaces this list
+  # with the namespaces of the enabled apps marked seaweedfsConsumer; these are the plain helm defaults.
   watchNamespaces:
     - seaweedfs
     - loki
@@ -42,8 +44,3 @@ seaweed:
         cert-manager.io/cluster-issuer: default-issuer
         traefik.ingress.kubernetes.io/router.middlewares: seaweedfs-oauth2-forward-auth@kubernetescrd
 
-
-# Namespaces allowed to create Bucket/S3Identity/S3Credentials CRs referencing this cluster
-consumers:
-  loki: {}
-  mimir: {}

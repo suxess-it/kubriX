@@ -65,8 +65,3 @@ applications:
 
   seaweedfs:
     enabled: true
-    {{- if ne .kubriX.clusterType "kind" }}
-    # velero is installed, see above
-    valueFiles:
-    - values-consumer-velero.yaml
-    {{- end }}

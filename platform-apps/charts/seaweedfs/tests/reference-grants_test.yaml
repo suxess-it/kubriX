@@ -1,0 +1,26 @@
+suite: every watched namespace except seaweedfs itself may reference the cluster
+templates:
+  - reference-grants.yaml
+values:
+  - ../values-kubrix-default.yaml
+tests:
+  - it: the defaults grant loki and mimir
+    release:
+      namespace: seaweedfs
+    asserts:
+      - hasDocuments: {count: 2}
+      - equal: {path: metadata.name, value: loki}
+        documentIndex: 0
+      - equal: {path: metadata.name, value: mimir}
+        documentIndex: 1
+
+  - it: the namespaces passed by the target chart are granted
+    release:
+      namespace: seaweedfs
+    set:
+      seaweedfs-operator.watchNamespaces: [seaweedfs, velero]
+    asserts:
+      - hasDocuments: {count: 1}
+      - equal: {path: metadata.name, value: velero}
+      - equal: {path: "spec.from[0]", value: {group: seaweed.seaweedfs.com, kind: Bucket, namespace: velero}}
+      - equal: {path: "spec.to[0]", value: {group: seaweed.seaweedfs.com, kind: Seaweed, name: seaweedfs}}
