@@ -23,24 +23,12 @@ MinIO is no longer supported as a backend.
 Velero gets its own `velero` bucket, its own S3 identity and a policy limited to that bucket.
 The bucket uses `reclaimPolicy: Retain`, so removing Velero keeps the backups.
 
-SeaweedFS must allow Velero as a consumer. The target profiles that install Velero
-(`kubrix-oss-stack`, `peak`, `demo-metalstack`, `kind-security`) add
-`platform-apps/charts/seaweedfs/values-consumer-velero.yaml` to the SeaweedFS application.
-For your own profile, add the same file:
-
-```yaml
-# platform-apps/target-chart/values-<profile>.yaml
-applications:
-  seaweedfs:
-    enabled: true
-    valueFiles:
-    - values-consumer-velero.yaml
-```
-
-The file restates `seaweedfs-operator.watchNamespaces` (a list) and is applied after
-`values-customer.yaml`. If you change the watched namespaces, include `velero`.
-If you exclude Velero (`KUBRIX_APP_EXCLUDE`) from one of these profiles, remove the file as
-well, because the operator creates a Role in every watched namespace.
+SeaweedFS has to be installed in the same profile. Nothing else needs to be configured: the
+`velero` application is marked `seaweedfsConsumer: true` in
+`platform-apps/target-chart/values-kubrix-default.yaml`, so the target chart passes the `velero`
+namespace to SeaweedFS whenever Velero is enabled, and `install-platform.sh` creates the namespace
+before SeaweedFS syncs. With `backend: external` you can set `seaweedfsConsumer: false` on the
+application in your target values; leaving it is harmless.
 
 The filer serves S3 over plain HTTP inside the cluster
 (`http://seaweedfs-filer.seaweedfs.svc:8333`).

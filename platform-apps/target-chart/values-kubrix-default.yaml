@@ -51,6 +51,8 @@ applications:
     enabled: false
     annotations:
       argocd.argoproj.io/sync-wave: '-8'
+    # watches the namespaces of all enabled apps with seaweedfsConsumer: true
+    consumerNamespacesParameter: seaweedfs-operator.watchNamespaces
 
   argocd:
     enabled: true
@@ -85,6 +87,7 @@ applications:
       argocd.argoproj.io/sync-wave: '1'
   loki:
     enabled: false
+    seaweedfsConsumer: true
     annotations:
       argocd.argoproj.io/sync-wave: '0'
       argocd.argoproj.io/compare-options: ServerSideDiff=true
@@ -94,6 +97,7 @@ applications:
     - ServerSideApply=true
   mimir:
     enabled: false
+    seaweedfsConsumer: true
     annotations:
       argocd.argoproj.io/sync-wave: '0'
   grafana:
@@ -161,6 +165,7 @@ applications:
       argocd.argoproj.io/sync-wave: '0'
   velero:
     enabled: false
+    seaweedfsConsumer: true
     annotations:
       argocd.argoproj.io/sync-wave: '0'
   minio:

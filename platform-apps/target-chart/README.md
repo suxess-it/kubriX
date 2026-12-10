@@ -39,6 +39,13 @@ Application fields such as `annotations`, `syncOptions`, `helmOptions`,
 `namespaceResourceTracking`, and `managedNamespaceMetadata` remain supported.
 Maps merge recursively; lists such as `syncOptions` replace the inherited list.
 
+Applications that store data in SeaweedFS set `seaweedfsConsumer: true`
+(`loki`, `mimir` and `velero` in `values-kubrix-default.yaml`). The `seaweedfs`
+application sets `consumerNamespacesParameter`, so its Application gets that helm
+parameter with its own namespace plus the namespaces of all enabled consumers, for
+example `{seaweedfs,loki,mimir,velero}`. Disabled or excluded applications are left
+out. The parameter takes precedence over the chart's values files.
+
 Target-chart values files configure the Application resources themselves.
 `default.valueFiles` and each application's `valueFiles` still configure the
 values layers passed to the **child platform charts**. These are separate scopes.

@@ -6,6 +6,8 @@ here="$(cd "$(dirname "$0")" && pwd)"
 charts="$(cd "$here/../../.." && pwd)"
 velero="$charts/velero"
 seaweedfs="$charts/seaweedfs"
+# what the target chart passes to sx-seaweedfs when velero is the only consumer
+watch='{seaweedfs,velero}'
 
 helm repo add external-secrets https://charts.external-secrets.io --force-update >/dev/null
 helm dependency update "$velero"
@@ -29,8 +31,7 @@ eso=$!
 helm upgrade --install seaweedfs-operator "$seaweedfs"/charts/seaweedfs-operator-*.tgz \
   --namespace seaweedfs --wait --timeout 5m \
   -f <(yq '."seaweedfs-operator"' "$seaweedfs/values-kubrix-default.yaml") \
-  -f <(yq '."seaweedfs-operator"' "$seaweedfs/values-consumer-velero.yaml") \
-  -f <(yq '."seaweedfs-operator"' "$seaweedfs/values-kind-security.yaml") \
+  --set "watchNamespaces=$watch" \
   --set webhook.enabled=false \
   --set serviceMonitor.enabled=false &
 operator=$!
@@ -41,7 +42,7 @@ wait "$operator"
 helm template sx-seaweedfs "$seaweedfs" \
   -s templates/seaweed.yaml -s templates/reference-grants.yaml \
   -f "$seaweedfs/values-kubrix-default.yaml" \
-  -f "$seaweedfs/values-consumer-velero.yaml" \
+  --set "seaweedfs-operator.watchNamespaces=$watch" \
   --set seaweed.admin=null \
   --set seaweed.filer.ingress=null \
   --set seaweed.volume.storage=1Gi \
