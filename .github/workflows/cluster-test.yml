@@ -58,6 +58,7 @@ jobs:
       clusterTestRequired: ${{ steps.filter.outputs.clusterTestRequired }}
       requested: ${{ steps.request.outputs.requested }}
       kyvernoChanges: ${{ steps.filter.outputs.kyvernoChanges }}
+      targetChartChanges: ${{ steps.filter.outputs.targetChartChanges }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -101,6 +102,8 @@ jobs:
               - 'platform-apps/charts/**'
             kyvernoChanges:
               - 'platform-apps/charts/kyverno/**'
+            targetChartChanges:
+              - 'platform-apps/target-chart/**'
             globalChanges:
                - 'Dockerfile'
                - '.github/workflows/cluster-test.yml'
@@ -539,7 +542,25 @@ jobs:
         run: |
           kubectl get applications -n argocd
           kubectl get applications -n argocd -o yaml
-          
+
+      # Pods rejected by Pod Security Admission never exist, so the apps just stay Progressing.
+      # Fail with the admission message instead, and list pods that would not pass 'restricted'.
+      - name: check pod security admission
+        if: always()
+        shell: bash
+        run: |
+          for ns in $(kubectl get ns -l 'pod-security.kubernetes.io/enforce in (baseline,privileged)' -o name); do
+            echo "===== ${ns} would violate restricted:"
+            kubectl label --dry-run=server --overwrite "${ns}" pod-security.kubernetes.io/enforce=restricted 2>&1 | grep -i warning || true
+          done
+          violations=$(kubectl get events -A --field-selector reason=FailedCreate -o json \
+            | jq -r '.items[] | select(.message | test("violates PodSecurity")) | "\(.metadata.namespace)/\(.involvedObject.name): \(.message)"')
+          if [[ -n "${violations}" ]]; then
+            echo "::error::Pods rejected by Pod Security Admission"
+            echo "${violations}"
+            exit 1
+          fi
+
       - name: Update Openbao with GitHub OAuth credentials for Testkube tests
         if: ${{ matrix.target-type  == 'kind-portal' || matrix.target-type  == 'kind-hub-prime' }}
         env:
@@ -1073,6 +1094,22 @@ jobs:
           unittest-version: v1.3.0
           github-token: ${{ secrets.GITHUB_TOKEN }}
           charts: platform-apps/charts/kyverno
+
+  # render tests for the target chart applications, no cluster needed
+  target-chart-helm-unittest:
+    needs: changes
+    if: ${{ github.event_name == 'pull_request' && needs.changes.outputs.targetChartChanges == 'true' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Run helm unittests
+        uses: d3adb5/helm-unittest-action@v2.5.1
+        with:
+          helm-version: v4.3.3
+          unittest-version: v1.3.0
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          charts: platform-apps/target-chart
 
   # lightweight kyverno policy tests for PRs where the full cluster test is not requested
   kyverno-policy-test:

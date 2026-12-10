@@ -1,0 +1,26 @@
+suite: legacy list profiles without shared defaults keep their namespace labels unchanged
+templates:
+  - oss/application.yaml
+set:
+  default.valueFiles: [values-kubrix-default.yaml]
+tests:
+  - it: applications get no pod security labels
+    set:
+      applications:
+        - name: example
+    asserts:
+      - notExists:
+          path: spec.syncPolicy.managedNamespaceMetadata.labels
+
+  - it: application labels are rendered as before
+    set:
+      applications:
+        - name: example
+          managedNamespaceMetadata:
+            labels:
+              owner: platform
+    asserts:
+      - equal:
+          path: spec.syncPolicy.managedNamespaceMetadata.labels
+          value:
+            owner: platform

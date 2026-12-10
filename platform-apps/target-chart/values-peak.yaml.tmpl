@@ -20,13 +20,6 @@ applications:
     enabled: true
 
 
-  k8s-monitoring:
-    managedNamespaceMetadata:
-      labels:
-        pod-security.kubernetes.io/enforce: privileged
-        pod-security.kubernetes.io/audit: privileged
-        pod-security.kubernetes.io/warn: privileged
-
   prometheus-blackbox-exporter:
     enabled: true
 
@@ -47,22 +40,12 @@ applications:
 
   falco:
     enabled: true
-    managedNamespaceMetadata:
-      labels:
-        pod-security.kubernetes.io/enforce: privileged
-        pod-security.kubernetes.io/audit: privileged
-        pod-security.kubernetes.io/warn: privileged
 
   kyverno:
     enabled: true
 
   velero:
     enabled: true
-    managedNamespaceMetadata:
-      labels:
-        pod-security.kubernetes.io/enforce: privileged
-        pod-security.kubernetes.io/audit: privileged
-        pod-security.kubernetes.io/warn: privileged
 
 # velero-ui can be enabled in customer values.
 

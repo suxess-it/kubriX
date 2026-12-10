@@ -1,5 +1,11 @@
 # Shared stack and application settings; profiles override only their differences.
 applicationMap: true
+# Labels for every managed namespace; apps needing more privileges lower only 'enforce'.
+default:
+  namespaceLabels:
+    pod-security.kubernetes.io/enforce: restricted
+    pod-security.kubernetes.io/audit: restricted
+    pod-security.kubernetes.io/warn: restricted
 applications:
   metallb:
     enabled: false
@@ -8,8 +14,6 @@ applications:
     managedNamespaceMetadata:
       labels:
         pod-security.kubernetes.io/enforce: privileged
-        pod-security.kubernetes.io/audit: privileged
-        pod-security.kubernetes.io/warn: privileged
   prometheus-operator-crds:
     enabled: true
     annotations:
@@ -28,6 +32,9 @@ applications:
     enabled: true
     annotations:
       argocd.argoproj.io/sync-wave: '-10'
+    managedNamespaceMetadata:
+      labels:
+        pod-security.kubernetes.io/enforce: baseline
   external-secrets:
     enabled: true
     annotations:
@@ -46,6 +53,9 @@ applications:
     enabled: true
     annotations:
       argocd.argoproj.io/sync-wave: '-8'
+    managedNamespaceMetadata:
+      labels:
+        pod-security.kubernetes.io/enforce: baseline
 
   seaweedfs:
     enabled: false
@@ -65,6 +75,9 @@ applications:
       argocd.argoproj.io/compare-options: ServerSideDiff=true
     syncOptions:
     - ServerSideApply=true
+    managedNamespaceMetadata:
+      labels:
+        pod-security.kubernetes.io/enforce: privileged
   cnpg:
     enabled: true
     annotations:
@@ -79,6 +92,9 @@ applications:
       argocd.argoproj.io/compare-options: ServerSideDiff=true
     syncOptions:
     - ServerSideApply=true
+    managedNamespaceMetadata:
+      labels:
+        pod-security.kubernetes.io/enforce: baseline
   oauth2-proxy:
     enabled: true
     annotations:
@@ -107,6 +123,9 @@ applications:
     enabled: false
     annotations:
       argocd.argoproj.io/sync-wave: '0'
+    managedNamespaceMetadata:
+      labels:
+        pod-security.kubernetes.io/enforce: baseline
   testkube:
     enabled: false
     annotations:
@@ -124,6 +143,9 @@ applications:
     enabled: false
     annotations:
       argocd.argoproj.io/sync-wave: '0'
+    managedNamespaceMetadata:
+      labels:
+        pod-security.kubernetes.io/enforce: baseline
   argo-rollouts:
     enabled: false
     annotations:
@@ -132,6 +154,9 @@ applications:
     enabled: false
     annotations:
       argocd.argoproj.io/sync-wave: '0'
+    managedNamespaceMetadata:
+      labels:
+        pod-security.kubernetes.io/enforce: baseline
   falco:
     enabled: false
     annotations:
@@ -141,6 +166,9 @@ applications:
       skipCrds: true
     syncOptions:
     - ServerSideApply=true
+    managedNamespaceMetadata:
+      labels:
+        pod-security.kubernetes.io/enforce: privileged
   kubecost:
     enabled: false
     annotations:
@@ -155,15 +183,42 @@ applications:
     enabled: false
     annotations:
       argocd.argoproj.io/sync-wave: '0'
+    managedNamespaceMetadata:
+      labels:
+        pod-security.kubernetes.io/enforce: baseline
   kubevirt:
     enabled: false
     annotations:
       argocd.argoproj.io/sync-wave: '0'
+    managedNamespaceMetadata:
+      labels:
+        pod-security.kubernetes.io/enforce: privileged
   velero:
     enabled: false
     annotations:
       argocd.argoproj.io/sync-wave: '0'
+    managedNamespaceMetadata:
+      labels:
+        pod-security.kubernetes.io/enforce: privileged
   minio:
     enabled: false
     annotations:
       argocd.argoproj.io/sync-wave: '0'
+    managedNamespaceMetadata:
+      labels:
+        pod-security.kubernetes.io/enforce: baseline
+  trivy:
+    enabled: false
+    managedNamespaceMetadata:
+      labels:
+        pod-security.kubernetes.io/enforce: privileged
+  komoplane:
+    enabled: false
+    managedNamespaceMetadata:
+      labels:
+        pod-security.kubernetes.io/enforce: baseline
+  velero-ui:
+    enabled: false
+    managedNamespaceMetadata:
+      labels:
+        pod-security.kubernetes.io/enforce: baseline

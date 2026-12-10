@@ -59,6 +59,27 @@ alphabetically within the same wave. Missing sync-wave annotations mean wave `0`
 `KUBRIX_APP_EXCLUDE` sets map entries to `enabled: false` in the generated
 target profile, including applications inherited from the common stack.
 
+## Pod Security
+
+`default.namespaceLabels` in `values-kubrix-default.yaml` labels every managed
+namespace with the `restricted` Pod Security level for `enforce`, `audit` and
+`warn`. Application labels in `managedNamespaceMetadata.labels` override single
+keys, so applications that need host access lower only `enforce`:
+
+```yaml
+applications:
+  my-platform-app:
+    managedNamespaceMetadata:
+      labels:
+        pod-security.kubernetes.io/enforce: baseline
+```
+
+Pods rejected by Pod Security Admission are never created, so the Application
+stays Progressing without failing pods; check namespace events for
+`violates PodSecurity`. Argo CD cannot sync past the blocked sync wave to
+apply a corrected label, so unblock an already stuck installation once with
+`kubectl label ns <namespace> pod-security.kubernetes.io/enforce=<level> --overwrite`.
+
 ## Existing installations
 
 `values.yaml` retains `applicationMap: false` and contains no map defaults.
