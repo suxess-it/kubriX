@@ -1100,14 +1100,18 @@ jobs:
 
   # Reports the required "Cluster Test Gate" as a commit status, so that a PR without a
   # requested cluster test shows as pending (still blocking) instead of failed.
+  # Fork PRs get a read-only token and cannot report statuses, so there this job
+  # itself is the "Cluster Test Gate" check and passes only on success.
   cluster-test-gate:
-    name: Cluster Test Decision
+    name: ${{ github.event.pull_request.head.repo.full_name != github.repository && 'Cluster Test Gate' || 'Cluster Test Decision' }}
     if: ${{ always() && github.event_name == 'pull_request' }}
     needs: [changes, create-kubrix-installer-image, create-cluster]
     runs-on: ubuntu-latest
     permissions:
       statuses: write
       pull-requests: write
+    env:
+      FORK: ${{ github.event.pull_request.head.repo.full_name != github.repository }}
     steps:
       - id: decide
         name: Decide the cluster-test state
@@ -1134,6 +1138,7 @@ jobs:
           echo "description=$description" >> "$GITHUB_OUTPUT"
 
       - name: Report the Cluster Test Gate status
+        if: ${{ env.FORK != 'true' }}
         env:
           GH_TOKEN: ${{ github.token }}
           SHA: ${{ github.event.pull_request.head.sha }}
@@ -1150,12 +1155,18 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           PR: ${{ github.event.pull_request.number }}
+          SHA: ${{ github.event.pull_request.head.sha }}
         run: |
+          # A newer revision has its own request; do not consume a label re-added for it.
+          if [[ "$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR" --jq .head.sha)" != "$SHA" ]]; then
+            echo "PR head moved on; keeping the run-cluster-tests label."
+            exit 0
+          fi
           gh api -X DELETE "repos/$GITHUB_REPOSITORY/issues/$PR/labels/run-cluster-tests" > /dev/null \
             || echo "run-cluster-tests label was already removed."
 
       - name: Fail on failed cluster tests
-        if: ${{ steps.decide.outputs.state == 'failure' }}
+        if: ${{ steps.decide.outputs.state == 'failure' || (env.FORK == 'true' && steps.decide.outputs.state == 'pending') }}
         env:
           DESCRIPTION: ${{ steps.decide.outputs.description }}
         run: |

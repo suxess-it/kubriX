@@ -34,6 +34,12 @@ matrix when tests are required. Missing configuration, an empty matrix,
 cancellation, failure, or skipped required tests cannot satisfy it; the job
 itself fails only when the status is `failure`. A workflow_dispatch run is for diagnostics and does not
 satisfy the PR gate; use the label for required PR validation.
+The label is only removed while the PR head still matches the run's revision, so
+a request for a newer commit is not consumed by a finishing older run.
+
+Fork PRs get a read-only token and cannot report commit statuses. There the job
+itself is named `Cluster Test Gate` and passes only on `success`: changes without
+cluster-test-relevant files can merge, all others stay blocked (no `pending`).
 
 ## One-time repository setup
 

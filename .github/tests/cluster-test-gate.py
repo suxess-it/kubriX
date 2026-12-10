@@ -6,7 +6,6 @@ from pathlib import Path
 import subprocess
 import tempfile
 import unittest
-from types import SimpleNamespace
 import yaml
 
 WORKFLOW = Path(__file__).resolve().parents[1] / 'workflows/cluster-test.yml'
@@ -54,8 +53,15 @@ class ClusterTestGate(unittest.TestCase):
     def test_gate_reports_status_and_fails_only_on_failure(self):
         steps = yaml.safe_load(WORKFLOW.read_text())['jobs']['cluster-test-gate']['steps']
         self.assertIn('context="Cluster Test Gate"', steps[1]['run'])
-        self.assertEqual(steps[-1]['if'], "${{ steps.decide.outputs.state == 'failure' }}")
+        self.assertEqual(steps[-1]['if'], "${{ steps.decide.outputs.state == 'failure' || "
+                                          "(env.FORK == 'true' && steps.decide.outputs.state == 'pending') }}")
         self.assertIn('exit 1', steps[-1]['run'])
+
+    def test_fork_job_is_the_gate(self):
+        gate = yaml.safe_load(WORKFLOW.read_text())['jobs']['cluster-test-gate']
+        self.assertIn("'Cluster Test Gate'", gate['name'])
+        self.assertIn('head.repo.full_name != github.repository', gate['env']['FORK'])
+        self.assertEqual(gate['steps'][1]['if'], "${{ env.FORK != 'true' }}")
 
     def test_label_removed_after_requested_run_except_automated(self):
         workflow = yaml.safe_load(WORKFLOW.read_text())
@@ -66,6 +72,7 @@ class ClusterTestGate(unittest.TestCase):
         self.assertIn("needs.changes.outputs.requested == 'true'", step['if'])
         self.assertIn("needs.changes.outputs.automated != 'true'", step['if'])
         self.assertIn('labels/run-cluster-tests', step['run'])
+        self.assertIn('--jq .head.sha', step['run'])
 
     def test_required_paths_match_original_trigger(self):
         workflow = yaml.load(WORKFLOW.read_text(), Loader=yaml.BaseLoader)
@@ -73,55 +80,42 @@ class ClusterTestGate(unittest.TestCase):
         filters = yaml.safe_load(filter_step['with']['filters'])
         self.assertEqual(filters['clusterTestRequired'], workflow['on']['push']['paths'])
 
+    def request_script(self):
+        step = next(step for step in yaml.safe_load(WORKFLOW.read_text())['jobs']['changes']['steps']
+                    if step.get('id') == 'request')
+        self.assertEqual(step['env']['RUN_ATTEMPT'], '${{ github.run_attempt }}')
+        return ' '.join(step['with']['script'].split())
+
+    def test_request_outside_pr_and_on_stale_revision(self):
+        script = self.request_script()
+        self.assertIn("if (!pr) { core.setOutput('requested', 'true'); return; }", script)
+        self.assertIn("if (current.state !== 'open' || current.head.sha !== pr.head.sha) { core.setFailed(", script)
+
     def test_request_policy(self):
-        expression = yaml.safe_load(WORKFLOW.read_text())['jobs']['changes']['steps'][2]['if']
-        expression = expression.replace('&&', ' and ').replace('||', ' or ')
-        expression = expression.replace('github.event.pull_request.labels.*.name', 'labels')
-        for author, labels, action, added_label in itertools.product(
-            ['renovate[bot]', 'human'], [[], ['run-cluster-tests']],
-            ['opened', 'reopened', 'synchronize', 'labeled'],
-            ['run-cluster-tests', 'unrelated'],
-        ):
-            with self.subTest(author=author, labels=labels, action=action, added_label=added_label):
-                github = SimpleNamespace(repository='suxess-it/kubriX', event_name='pull_request', event=SimpleNamespace(
-                    action=action, label=SimpleNamespace(name=added_label),
-                    pull_request=SimpleNamespace(user=SimpleNamespace(login=author))))
-                actual = eval('(' + expression + ')', {'__builtins__': {}}, {
-                    'github': github, 'labels': labels, 'contains': lambda values, value: value in values})
-                expected = (added_label == 'run-cluster-tests' if action == 'labeled' else
-                            author == 'renovate[bot]' and 'run-cluster-tests' in labels)
-                self.assertEqual(actual, expected)
+        # The label router re-runs the PR workflow, so a request is the current label plus a re-run attempt.
+        script = self.request_script()
+        self.assertIn("const labels = current.labels.map(label => label.name);", script)
+        self.assertIn("const automated = current.user.login === 'renovate[bot]' || syncBot;", script)
+        self.assertIn("const requested = labels.includes('run-cluster-tests') && "
+                      "(Number(process.env.RUN_ATTEMPT) > 1 || automated);", script)
 
     def test_prime_sync_request_policy(self):
-        expression = yaml.safe_load(WORKFLOW.read_text())['jobs']['changes']['steps'][2]['if']
-        expression = expression.replace('&&', ' and ').replace('||', ' or ')
-        expression = expression.replace('github.event.pull_request.labels.*.name', 'labels')
-        for repo, author, branch, labels, action in itertools.product(
-            ['suxess-it/kubriX-prime', 'suxess-it/kubriX'],
-            ['kubrix-ci-sync[bot]', 'human'], ['sync-upstream-pr-123', 'backport-pr-123'],
-            [[], ['run-cluster-tests'], ['run-cluster-tests', 'upstream-sync'],
-             ['run-cluster-tests', 'upstream-sync', 'automerge']],
-            ['opened', 'reopened', 'synchronize', 'labeled'],
-        ):
-            with self.subTest(repo=repo, author=author, branch=branch, labels=labels, action=action):
-                github = SimpleNamespace(repository=repo, event_name='pull_request', event=SimpleNamespace(
-                    action=action, label=SimpleNamespace(name='unrelated'),
-                    pull_request=SimpleNamespace(user=SimpleNamespace(login=author), head=SimpleNamespace(ref=branch))))
-                actual = eval('(' + expression + ')', {'__builtins__': {}}, {
-                    'github': github, 'labels': labels, 'contains': lambda values, value: value in values,
-                    'startsWith': lambda value, prefix: value.startswith(prefix)})
-                expected = (repo == 'suxess-it/kubriX-prime' and author == 'kubrix-ci-sync[bot]' and
-                            branch == 'sync-upstream-pr-123' and action != 'labeled' and
-                            all(label in labels for label in ['run-cluster-tests', 'upstream-sync', 'automerge']))
-                self.assertEqual(actual, expected)
+        self.assertIn("const syncBot = context.repo.owner === 'suxess-it' && "
+                      "context.repo.repo === 'kubriX-prime' && "
+                      "current.user.login === 'kubrix-ci-sync[bot]' && "
+                      "current.head.ref.startsWith('sync-upstream-pr-') && "
+                      "labels.includes('upstream-sync') && labels.includes('automerge');", self.request_script())
 
     def test_empty_target_matrix_cannot_satisfy_gate(self):
         workflow = yaml.safe_load(WORKFLOW.read_text())
         jobs = workflow['jobs']
         self.assertIn("needs.changes.outputs.targets != '[]'", jobs['create-cluster']['if'])
-        # Unrelated labels must neither emit a skipped required check nor cancel an active test run.
-        self.assertIn('github.event.label.name', jobs['cluster-test-gate']['name'])
-        self.assertIn('github.run_id', workflow['concurrency']['group'])
+        # Labels are routed by request-cluster-tests.yml: no label event starts or cancels this workflow,
+        # and only run-cluster-tests re-runs it.
+        self.assertNotIn('labeled', workflow[True]['pull_request']['types'])
+        router = yaml.safe_load((WORKFLOW.parent / 'request-cluster-tests.yml').read_text())
+        self.assertEqual(router[True]['pull_request_target']['types'], ['labeled'])
+        self.assertEqual(router['jobs']['request']['if'], "github.event.label.name == 'run-cluster-tests'")
 
 
 if __name__ == '__main__':
