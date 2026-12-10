@@ -6,6 +6,11 @@ default:
   - values-customer-generated.yaml
   - values-customer.yaml
 applications:
+  traefik:
+    managedNamespaceMetadata:
+      labels:
+        # hostPort 80/443 on kind
+        pod-security.kubernetes.io/enforce: privileged
   testkube:
     enabled: true
   kargo:
