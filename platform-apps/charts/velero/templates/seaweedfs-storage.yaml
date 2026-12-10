@@ -1,0 +1,164 @@
+{{- if eq (include "velero.backend" .) "seaweedfs" }}
+{{- $cluster := dig "seaweedfs" "cluster" (dict "name" "seaweedfs" "namespace" "seaweedfs") .Values.backupStorageLocation }}
+apiVersion: seaweed.seaweedfs.com/v1
+kind: S3Identity
+metadata:
+  name: velero
+  annotations:
+    argocd.argoproj.io/sync-options: SkipDryRunOnMissingResource=true
+spec:
+  name: velero
+  seaweedRef:
+    {{- toYaml $cluster | nindent 4 }}
+---
+apiVersion: seaweed.seaweedfs.com/v1
+kind: S3Credentials
+metadata:
+  name: velero
+  annotations:
+    argocd.argoproj.io/sync-options: SkipDryRunOnMissingResource=true
+spec:
+  identityRef:
+    name: velero
+  seaweedRef:
+    {{- toYaml $cluster | nindent 4 }}
+  secretRef:
+    name: velero-s3-credentials
+    accessKeyField: accessKey
+    secretKeyField: secretKey
+---
+apiVersion: seaweed.seaweedfs.com/v1
+kind: S3Policy
+metadata:
+  name: velero-rw
+  annotations:
+    argocd.argoproj.io/sync-options: SkipDryRunOnMissingResource=true
+spec:
+  seaweedRef:
+    {{- toYaml $cluster | nindent 4 }}
+  statements:
+    - effect: Allow
+      actions: ["s3:ListBucket", "s3:ListBucketMultipartUploads", "s3:GetBucketLocation"]
+      resources: ["velero"]
+    - effect: Allow
+      actions: ["s3:GetObject", "s3:PutObject", "s3:DeleteObject",
+                "s3:AbortMultipartUpload", "s3:ListMultipartUploadParts"]
+      resources: ["velero/*"]
+---
+apiVersion: seaweed.seaweedfs.com/v1
+kind: S3PolicyBinding
+metadata:
+  name: velero-rw
+  annotations:
+    argocd.argoproj.io/sync-options: SkipDryRunOnMissingResource=true
+spec:
+  seaweedRef:
+    {{- toYaml $cluster | nindent 4 }}
+  policyRef:
+    name: velero-rw
+  subjects:
+    - kind: S3Identity
+      name: velero
+---
+apiVersion: seaweed.seaweedfs.com/v1
+kind: Bucket
+metadata:
+  name: velero
+  annotations:
+    argocd.argoproj.io/sync-options: SkipDryRunOnMissingResource=true
+spec:
+  name: velero
+  clusterRef:
+    {{- toYaml $cluster | nindent 4 }}
+  # keep the backups when velero is removed
+  reclaimPolicy: Retain
+---
+# The operator writes the S3 keys as two plain fields. Velero expects an AWS credentials
+# file and re-reads it on every use, so ESO templates one from the operator secret.
+# Rotated keys (recreated S3Credentials) reach velero within the refresh interval, no restart needed.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: velero-secret-reader
+  namespace: velero
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: velero-secret-reader
+  namespace: velero
+rules:
+  - apiGroups: [""]
+    resources: [secrets]
+    resourceNames: [velero-s3-credentials]
+    verbs: [get]
+  # needed by ESO to validate the store
+  - apiGroups: [authorization.k8s.io]
+    resources: [selfsubjectrulesreviews]
+    verbs: [create]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: velero-secret-reader
+  namespace: velero
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: velero-secret-reader
+subjects:
+  - kind: ServiceAccount
+    name: velero-secret-reader
+    namespace: velero
+---
+apiVersion: external-secrets.io/v1
+kind: SecretStore
+metadata:
+  name: velero-local
+  namespace: velero
+  annotations:
+    argocd.argoproj.io/sync-options: SkipDryRunOnMissingResource=true
+spec:
+  provider:
+    kubernetes:
+      remoteNamespace: velero
+      server:
+        url: https://kubernetes.default.svc
+        caProvider:
+          type: ConfigMap
+          name: kube-root-ca.crt
+          key: ca.crt
+      auth:
+        serviceAccount:
+          name: velero-secret-reader
+---
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: velero-cloud-credentials
+  namespace: velero
+  annotations:
+    argocd.argoproj.io/sync-options: SkipDryRunOnMissingResource=true
+spec:
+  refreshInterval: "15s"
+  secretStoreRef:
+    name: velero-local
+    kind: SecretStore
+  target:
+    name: velero-cloud-credentials
+    template:
+      data:
+        cloud: |-
+          [default]
+          aws_access_key_id: "{{ `{{ .aws_access_key_id }}` }}"
+          aws_secret_access_key: "{{ `{{ .aws_secret_access_key }}` }}"
+  data:
+  - secretKey: aws_access_key_id
+    remoteRef:
+      key: velero-s3-credentials
+      property: accessKey
+  - secretKey: aws_secret_access_key
+    remoteRef:
+      key: velero-s3-credentials
+      property: secretKey
+{{- end }}

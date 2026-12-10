@@ -1,0 +1,120 @@
+suite: seaweedfs backend (default)
+templates:
+  - velero_bsl.yaml
+  - external_secret_velero.yaml
+  - seaweedfs-storage.yaml
+values:
+  - ../values-kubrix-default.yaml
+tests:
+  - it: the BSL points at the in-cluster seaweedfs filer
+    template: velero_bsl.yaml
+    documentIndex: 0
+    asserts:
+      - isKind: {of: BackupStorageLocation}
+      - equal: {path: spec.config.s3Url, value: http://seaweedfs-filer.seaweedfs.svc:8333}
+      - equal: {path: spec.config.region, value: us-east-1}
+      - equal: {path: spec.objectStorage.bucket, value: velero}
+      - equal: {path: spec.config.insecureSkipTLSVerify, value: "false"}
+      - notExists: {path: spec.config.publicUrl}
+      - notExists: {path: spec.objectStorage.caCertRef}
+      - equal: {path: spec.credential, value: {key: cloud, name: velero-cloud-credentials}}
+
+  - it: the demo-metalstack values don't bring back minio
+    template: velero_bsl.yaml
+    values:
+      - ../values-demo-metalstack.yaml
+    documentIndex: 0
+    asserts:
+      - equal: {path: spec.config.s3Url, value: http://seaweedfs-filer.seaweedfs.svc:8333}
+      - notExists: {path: spec.config.publicUrl}
+
+  - it: a custom seaweedfs cluster ref changes the filer URL
+    template: velero_bsl.yaml
+    set:
+      backupStorageLocation.seaweedfs.cluster: {name: s3, namespace: storage}
+    documentIndex: 0
+    asserts:
+      - equal: {path: spec.config.s3Url, value: http://s3-filer.storage.svc:8333}
+
+  - it: velero gets its own retained bucket, identity and bucket-scoped policy
+    template: seaweedfs-storage.yaml
+    asserts:
+      - containsDocument: {kind: S3Identity, apiVersion: seaweed.seaweedfs.com/v1, name: velero, any: true}
+      - equal:
+          path: spec
+          value:
+            name: velero
+            clusterRef: {name: seaweedfs, namespace: seaweedfs}
+            reclaimPolicy: Retain
+        documentSelector: {path: kind, value: Bucket}
+      - equal:
+          path: spec.secretRef
+          value: {name: velero-s3-credentials, accessKeyField: accessKey, secretKeyField: secretKey}
+        documentSelector: {path: kind, value: S3Credentials}
+      - equal:
+          path: spec.statements[0].resources
+          value: [velero]
+        documentSelector: {path: kind, value: S3Policy}
+      - equal:
+          path: spec.statements[1].resources
+          value: [velero/*]
+        documentSelector: {path: kind, value: S3Policy}
+      - equal:
+          path: spec.subjects
+          value: [{kind: S3Identity, name: velero}]
+        documentSelector: {path: kind, value: S3PolicyBinding}
+
+  - it: a namespaced store can read only the operator-generated secret
+    template: seaweedfs-storage.yaml
+    asserts:
+      - equal:
+          path: spec.provider.kubernetes
+          value:
+            remoteNamespace: velero
+            server:
+              url: https://kubernetes.default.svc
+              caProvider: {type: ConfigMap, name: kube-root-ca.crt, key: ca.crt}
+            auth:
+              serviceAccount: {name: velero-secret-reader}
+        documentSelector: {path: kind, value: SecretStore}
+      - equal:
+          path: rules
+          value:
+            - apiGroups: [""]
+              resources: [secrets]
+              resourceNames: [velero-s3-credentials]
+              verbs: [get]
+            - apiGroups: [authorization.k8s.io]
+              resources: [selfsubjectrulesreviews]
+              verbs: [create]
+        documentSelector: {path: kind, value: Role}
+      - equal:
+          path: subjects
+          value: [{kind: ServiceAccount, name: velero-secret-reader, namespace: velero}]
+        documentSelector: {path: kind, value: RoleBinding}
+
+  - it: velero-cloud-credentials is templated from the operator secret, not OpenBao
+    template: seaweedfs-storage.yaml
+    documentSelector: {path: kind, value: ExternalSecret}
+    asserts:
+      - equal: {path: metadata.name, value: velero-cloud-credentials}
+      - equal: {path: spec.secretStoreRef, value: {name: velero-local, kind: SecretStore}}
+      - equal: {path: spec.target.name, value: velero-cloud-credentials}
+      - matchRegex: {path: spec.target.template.data.cloud, pattern: '^\[default\]'}
+      - equal:
+          path: spec.data
+          value:
+            - secretKey: aws_access_key_id
+              remoteRef: {key: velero-s3-credentials, property: accessKey}
+            - secretKey: aws_secret_access_key
+              remoteRef: {key: velero-s3-credentials, property: secretKey}
+
+  - it: no OpenBao cloud credentials for seaweedfs
+    template: external_secret_velero.yaml
+    asserts:
+      - hasDocuments: {count: 1}
+      - equal: {path: metadata.name, value: velero-repo-credentials}
+
+  - it: nothing references minio
+    asserts:
+      - notMatchRegexRaw: {pattern: "(?i)minio"}
