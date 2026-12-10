@@ -59,6 +59,7 @@ jobs:
       requested: ${{ steps.request.outputs.requested }}
       kyvernoChanges: ${{ steps.filter.outputs.kyvernoChanges }}
       veleroChanges: ${{ steps.filter.outputs.veleroChanges }}
+      kubecostChanges: ${{ steps.filter.outputs.kubecostChanges }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -108,6 +109,8 @@ jobs:
               - 'platform-apps/target-chart/templates/**'
               - 'platform-apps/target-chart/tests/**'
               - 'platform-apps/target-chart/values-kubrix-default.yaml'
+            kubecostChanges:
+              - 'platform-apps/charts/kubecost/**'
             globalChanges:
                - 'Dockerfile'
                - '.github/workflows/cluster-test.yml'
@@ -1118,6 +1121,22 @@ jobs:
           unittest-version: v1.3.0
           github-token: ${{ secrets.GITHUB_TOKEN }}
           charts: platform-apps/charts/velero platform-apps/charts/seaweedfs platform-apps/target-chart
+
+  # render tests for the kubecost storage backends, no cluster needed
+  kubecost-helm-unittest:
+    needs: changes
+    if: ${{ github.event_name == 'pull_request' && needs.changes.outputs.kubecostChanges == 'true' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Run helm unittests
+        uses: d3adb5/helm-unittest-action@v2.5.1
+        with:
+          helm-version: v4.3.3
+          unittest-version: v1.3.0
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          charts: platform-apps/charts/kubecost
 
   # velero backup/restore and credential rotation against seaweedfs, for PRs where the full cluster test is not requested
   velero-backup-test:
