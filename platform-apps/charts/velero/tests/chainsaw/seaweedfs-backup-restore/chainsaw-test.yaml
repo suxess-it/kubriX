@@ -1,0 +1,140 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/kyverno/chainsaw/main/.schemas/json/test-chainsaw-v1alpha1.json
+apiVersion: chainsaw.kyverno.io/v1alpha1
+kind: Test
+metadata:
+  name: seaweedfs-backup-restore
+spec:
+  namespace: velero-e2e
+  steps:
+  - name: seaweedfs credentials reach velero
+    try:
+    - assert:
+        resource:
+          apiVersion: seaweed.seaweedfs.com/v1
+          kind: Bucket
+          metadata:
+            name: velero
+            namespace: velero
+          status:
+            phase: Ready
+    - assert:
+        resource:
+          apiVersion: v1
+          kind: Secret
+          metadata:
+            name: velero-s3-credentials
+            namespace: velero
+    - assert:
+        resource:
+          apiVersion: external-secrets.io/v1
+          kind: ExternalSecret
+          metadata:
+            name: velero-cloud-credentials
+            namespace: velero
+          status:
+            (conditions[?type == 'Ready']):
+            - status: "True"
+    - assert:
+        resource:
+          apiVersion: velero.io/v1
+          kind: BackupStorageLocation
+          metadata:
+            name: default
+            namespace: velero
+          status:
+            phase: Available
+
+  - name: workload with a volume
+    try:
+    - apply:
+        file: workload.yaml
+    - assert:
+        resource:
+          apiVersion: v1
+          kind: Pod
+          metadata:
+            name: writer
+          status:
+            phase: Running
+
+  - name: file system backup
+    try:
+    - apply:
+        resource:
+          apiVersion: velero.io/v1
+          kind: Backup
+          metadata:
+            name: velero-e2e-1
+            namespace: velero
+          spec:
+            includedNamespaces: [velero-e2e]
+            defaultVolumesToFsBackup: true
+            ttl: 1h0m0s
+    - assert:
+        resource:
+          apiVersion: velero.io/v1
+          kind: Backup
+          metadata:
+            name: velero-e2e-1
+            namespace: velero
+          status:
+            phase: Completed
+    # the volume went through node-agent/kopia
+    - assert:
+        resource:
+          apiVersion: velero.io/v1
+          kind: PodVolumeBackup
+          metadata:
+            namespace: velero
+            labels:
+              velero.io/backup-name: velero-e2e-1
+          status:
+            phase: Completed
+    catch:
+    - script:
+        content: kubectl -n velero logs -l name=velero --tail 100
+
+  - name: restore into another namespace
+    try:
+    - apply:
+        resource:
+          apiVersion: velero.io/v1
+          kind: Restore
+          metadata:
+            name: velero-e2e-1
+            namespace: velero
+          spec:
+            backupName: velero-e2e-1
+            namespaceMapping:
+              velero-e2e: velero-e2e-restored
+    - assert:
+        resource:
+          apiVersion: velero.io/v1
+          kind: Restore
+          metadata:
+            name: velero-e2e-1
+            namespace: velero
+          status:
+            phase: Completed
+    - script:
+        content: |
+          kubectl -n velero-e2e-restored wait pod/writer --for=condition=Ready --timeout=180s >/dev/null
+          kubectl -n velero-e2e-restored exec writer -c writer -- cat /data/hello.txt
+        check:
+          ($error == null): true
+          ($stdout): kubriX
+    catch:
+    - script:
+        content: kubectl -n velero logs -l name=velero --tail 100
+    finally:
+    - script:
+        content: kubectl delete namespace velero-e2e-restored --ignore-not-found --wait=false
+
+  - name: rotated credentials work without a restart
+    try:
+    - script:
+        timeout: 5m
+        content: ../rotate-and-backup.sh velero-e2e-2
+    catch:
+    - script:
+        content: kubectl -n velero logs -l name=velero --tail 100

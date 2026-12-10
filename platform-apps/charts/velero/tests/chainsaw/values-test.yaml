@@ -1,0 +1,18 @@
+# chainsaw only: no kubevirt plugin, no prometheus and no snapshot CRDs in the test cluster
+velero:
+  configuration:
+    features: ""
+  initContainers:
+    - name: velero-plugin-for-aws
+      image: velero/velero-plugin-for-aws:v1.14.0
+      imagePullPolicy: IfNotPresent
+      volumeMounts:
+        - mountPath: /target
+          name: plugins
+  metrics:
+    serviceMonitor:
+      enabled: false
+    nodeAgentPodMonitor:
+      enabled: false
+    prometheusRule:
+      enabled: false
