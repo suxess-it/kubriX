@@ -549,17 +549,58 @@ jobs:
         if: always()
         shell: bash
         run: |
+          failed=0
+          # every namespace carries the enforce level its Application declares
+          while read -r ns level; do
+            actual=$(kubectl get ns "${ns}" -o jsonpath='{.metadata.labels.pod-security\.kubernetes\.io/enforce}' 2>/dev/null || true)
+            if [[ "${actual}" != "${level}" ]]; then
+              echo "::error::Namespace ${ns} has enforce '${actual}', expected '${level}'"
+              failed=1
+            fi
+          done < <(kubectl get applications -n argocd -o json | jq -r '.items[]
+            | select(.spec.syncPolicy.managedNamespaceMetadata.labels["pod-security.kubernetes.io/enforce"])
+            | "\(.spec.destination.namespace) \(.spec.syncPolicy.managedNamespaceMetadata.labels["pod-security.kubernetes.io/enforce"])"')
+
+          # admission really rejects a privileged pod in a restricted namespace
+          probe_ns=$(kubectl get ns -l pod-security.kubernetes.io/enforce=restricted -o jsonpath='{.items[0].metadata.name}')
+          if [[ -z "${probe_ns}" ]]; then
+            echo "::error::No namespace enforces restricted"
+            failed=1
+          elif probe=$(kubectl apply --dry-run=server -f - 2>&1 <<EOF
+          apiVersion: v1
+          kind: Pod
+          metadata:
+            name: psa-probe
+            namespace: ${probe_ns}
+          spec:
+            containers:
+            - name: probe
+              image: busybox
+              securityContext:
+                privileged: true
+          EOF
+          ); then
+            echo "::error::Privileged probe pod was admitted in restricted namespace ${probe_ns}"
+            failed=1
+          elif ! grep -q "violates PodSecurity" <<< "${probe}"; then
+            echo "::error::Probe pod in ${probe_ns} failed for another reason: ${probe}"
+            failed=1
+          fi
+
           for ns in $(kubectl get ns -l 'pod-security.kubernetes.io/enforce in (baseline,privileged)' -o name); do
             echo "===== ${ns} would violate restricted:"
             kubectl label --dry-run=server --overwrite "${ns}" pod-security.kubernetes.io/enforce=restricted 2>&1 | grep -i warning || true
           done
           violations=$(kubectl get events -A --field-selector reason=FailedCreate -o json \
-            | jq -r '.items[] | select(.message | test("violates PodSecurity")) | "\(.metadata.namespace)/\(.involvedObject.name): \(.message)"')
+            | jq -r '[.items[] | select(.message | test("violates PodSecurity"))]
+              | unique_by(.metadata.namespace + "/" + .involvedObject.name)[]
+              | "\(.metadata.namespace)/\(.involvedObject.name): \(.message)"')
           if [[ -n "${violations}" ]]; then
             echo "::error::Pods rejected by Pod Security Admission"
             echo "${violations}"
-            exit 1
+            failed=1
           fi
+          exit "${failed}"
 
       - name: Update Openbao with GitHub OAuth credentials for Testkube tests
         if: ${{ matrix.target-type  == 'kind-portal' || matrix.target-type  == 'kind-hub-prime' }}
@@ -1136,7 +1177,7 @@ jobs:
   cluster-test-gate:
     name: Cluster Test Gate
     if: ${{ always() && github.event_name == 'pull_request' }}
-    needs: [changes, create-kubrix-installer-image, create-cluster]
+    needs: [changes, create-kubrix-installer-image, create-cluster, target-chart-helm-unittest]
     runs-on: ubuntu-latest
     permissions: {}
     steps:
@@ -1146,9 +1187,15 @@ jobs:
           CHANGES_RESULT: ${{ needs.changes.result }}
           BUILD_RESULT: ${{ needs.create-kubrix-installer-image.result }}
           CLUSTER_RESULT: ${{ needs.create-cluster.result }}
+          TARGET_CHART_UNITTEST_RESULT: ${{ needs.target-chart-helm-unittest.result }}
         run: |
           if [[ "$CHANGES_RESULT" != "success" ]]; then
             echo "::error::Could not determine whether cluster tests are required."
+            exit 1
+          fi
+          # skipped when the target chart did not change
+          if [[ "$TARGET_CHART_UNITTEST_RESULT" != "success" && "$TARGET_CHART_UNITTEST_RESULT" != "skipped" ]]; then
+            echo "::error::Target chart helm unittests did not succeed."
             exit 1
           fi
           if [[ "$TEST_REQUIRED" == "false" ]]; then
