@@ -57,7 +57,7 @@
 <h2>Image <code>ghcr.io/suxess-it/sx-backstage:v1.51.2</code></h2>
 
 <h3>Target <code>ghcr.io/suxess-it/sx-backstage:v1.51.2 (wolfi 20230201)</code></h3>
-<h4>Vulnerabilities (43)</h4>
+<h4>Vulnerabilities (64)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -166,10 +166,157 @@
     </tr>
     <tr>
         <td><code>node-gyp</code></td>
+        <td>CVE-2026-140118</td>
+        <td>HIGH</td>
+        <td>13.0.1-r1</td>
+        <td>13.2.0-r0</td>
+    </tr>
+    <tr>
+        <td><code>node-gyp</code></td>
+        <td>CVE-2026-140119</td>
+        <td>HIGH</td>
+        <td>13.0.1-r1</td>
+        <td>13.2.0-r0</td>
+    </tr>
+    <tr>
+        <td><code>node-gyp</code></td>
+        <td>CVE-2026-140229</td>
+        <td>HIGH</td>
+        <td>13.0.1-r1</td>
+        <td>13.2.0-r0</td>
+    </tr>
+    <tr>
+        <td><code>node-gyp</code></td>
+        <td>CVE-2026-140230</td>
+        <td>HIGH</td>
+        <td>13.0.1-r1</td>
+        <td>13.2.0-r0</td>
+    </tr>
+    <tr>
+        <td><code>node-gyp</code></td>
+        <td>CVE-2026-140231</td>
+        <td>HIGH</td>
+        <td>13.0.1-r1</td>
+        <td>13.2.0-r0</td>
+    </tr>
+    <tr>
+        <td><code>node-gyp</code></td>
+        <td>CVE-2026-140234</td>
+        <td>HIGH</td>
+        <td>13.0.1-r1</td>
+        <td>13.2.0-r0</td>
+    </tr>
+    <tr>
+        <td><code>node-gyp</code></td>
+        <td>CVE-2026-140235</td>
+        <td>HIGH</td>
+        <td>13.0.1-r1</td>
+        <td>13.2.0-r0</td>
+    </tr>
+    <tr>
+        <td><code>node-gyp</code></td>
+        <td>CVE-2026-140236</td>
+        <td>HIGH</td>
+        <td>13.0.1-r1</td>
+        <td>13.2.0-r0</td>
+    </tr>
+    <tr>
+        <td><code>node-gyp</code></td>
+        <td>CVE-2026-140238</td>
+        <td>HIGH</td>
+        <td>13.0.1-r1</td>
+        <td>13.2.0-r0</td>
+    </tr>
+    <tr>
+        <td><code>node-gyp</code></td>
+        <td>CVE-2026-140239</td>
+        <td>HIGH</td>
+        <td>13.0.1-r1</td>
+        <td>13.2.0-r0</td>
+    </tr>
+    <tr>
+        <td><code>node-gyp</code></td>
+        <td>CVE-2026-140240</td>
+        <td>HIGH</td>
+        <td>13.0.1-r1</td>
+        <td>13.2.0-r0</td>
+    </tr>
+    <tr>
+        <td><code>node-gyp</code></td>
+        <td>CVE-2026-140241</td>
+        <td>HIGH</td>
+        <td>13.0.1-r1</td>
+        <td>13.2.0-r0</td>
+    </tr>
+    <tr>
+        <td><code>node-gyp</code></td>
         <td>CVE-2026-140242</td>
         <td>HIGH</td>
         <td>13.0.1-r1</td>
         <td>13.1.0-r3</td>
+    </tr>
+    <tr>
+        <td><code>node-gyp</code></td>
+        <td>CVE-2026-140244</td>
+        <td>HIGH</td>
+        <td>13.0.1-r1</td>
+        <td>13.2.0-r0</td>
+    </tr>
+    <tr>
+        <td><code>node-gyp</code></td>
+        <td>CVE-2026-140245</td>
+        <td>HIGH</td>
+        <td>13.0.1-r1</td>
+        <td>13.2.0-r0</td>
+    </tr>
+    <tr>
+        <td><code>node-gyp</code></td>
+        <td>CVE-2026-140246</td>
+        <td>HIGH</td>
+        <td>13.0.1-r1</td>
+        <td>13.2.0-r0</td>
+    </tr>
+    <tr>
+        <td><code>node-gyp</code></td>
+        <td>CVE-2026-140247</td>
+        <td>HIGH</td>
+        <td>13.0.1-r1</td>
+        <td>13.2.0-r0</td>
+    </tr>
+    <tr>
+        <td><code>node-gyp</code></td>
+        <td>CVE-2026-140248</td>
+        <td>HIGH</td>
+        <td>13.0.1-r1</td>
+        <td>13.2.0-r0</td>
+    </tr>
+    <tr>
+        <td><code>node-gyp</code></td>
+        <td>CVE-2026-140249</td>
+        <td>HIGH</td>
+        <td>13.0.1-r1</td>
+        <td>13.2.0-r0</td>
+    </tr>
+    <tr>
+        <td><code>node-gyp</code></td>
+        <td>CVE-2026-140250</td>
+        <td>HIGH</td>
+        <td>13.0.1-r1</td>
+        <td>13.2.0-r0</td>
+    </tr>
+    <tr>
+        <td><code>node-gyp</code></td>
+        <td>CVE-2026-140251</td>
+        <td>HIGH</td>
+        <td>13.0.1-r1</td>
+        <td>13.2.0-r0</td>
+    </tr>
+    <tr>
+        <td><code>node-gyp</code></td>
+        <td>CVE-2026-140252</td>
+        <td>HIGH</td>
+        <td>13.0.1-r1</td>
+        <td>13.2.0-r0</td>
     </tr>
     <tr>
         <td><code>node-gyp</code></td>

@@ -158,9 +158,9 @@
 <h3>Target <code>docker.io/library/memcached:1.6.46-alpine (alpine 3.25.0)</code></h3>
 <h4>No Vulnerabilities found</h4>
 <h4>No Misconfigurations found</h4>
-<h2>Image <code>docker.io/nginx/nginx-unprivileged:1.31.10-alpine3.24</code></h2>
+<h2>Image <code>docker.io/nginx/nginx-unprivileged:1.31.11-alpine3.24</code></h2>
 
-<h3>Target <code>docker.io/nginx/nginx-unprivileged:1.31.10-alpine3.24 (alpine 3.24.4)</code></h3>
+<h3>Target <code>docker.io/nginx/nginx-unprivileged:1.31.11-alpine3.24 (alpine 3.24.4)</code></h3>
 <h4>Vulnerabilities (3)</h4>
 <table>
     <tr>

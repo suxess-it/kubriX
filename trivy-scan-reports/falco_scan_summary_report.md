@@ -2129,7 +2129,7 @@
 </table>
 <h4>No Misconfigurations found</h4>
 <h3>Target <code>app/falcosidekick</code></h3>
-<h4>Vulnerabilities (69)</h4>
+<h4>Vulnerabilities (70)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -2148,6 +2148,13 @@
     <tr>
         <td><code>github.com/apache/thrift</code></td>
         <td>CVE-2026-43871</td>
+        <td>HIGH</td>
+        <td>v0.21.0</td>
+        <td>0.24.0</td>
+    </tr>
+    <tr>
+        <td><code>github.com/apache/thrift</code></td>
+        <td>CVE-2026-48586</td>
         <td>HIGH</td>
         <td>v0.21.0</td>
         <td>0.24.0</td>
