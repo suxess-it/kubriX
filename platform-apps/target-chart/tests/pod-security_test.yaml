@@ -1,0 +1,58 @@
+suite: namespaces enforce restricted pod security unless an application lowers enforce
+templates:
+  - oss/application.yaml
+values:
+  - ../values-kubrix-default.yaml
+  - ../values-kind.yaml
+tests:
+  - it: applications without an exception are restricted
+    documentSelector: {path: metadata.name, value: sx-cert-manager}
+    asserts:
+      - equal:
+          path: spec.syncPolicy.managedNamespaceMetadata.labels
+          value:
+            pod-security.kubernetes.io/enforce: restricted
+            pod-security.kubernetes.io/audit: restricted
+            pod-security.kubernetes.io/warn: restricted
+
+  - it: privileged exceptions keep audit and warn restricted
+    documentSelector: {path: metadata.name, value: sx-falco}
+    asserts:
+      - equal:
+          path: spec.syncPolicy.managedNamespaceMetadata.labels
+          value:
+            pod-security.kubernetes.io/enforce: privileged
+            pod-security.kubernetes.io/audit: restricted
+            pod-security.kubernetes.io/warn: restricted
+
+  - it: baseline exceptions keep audit and warn restricted
+    documentSelector: {path: metadata.name, value: sx-backstage}
+    asserts:
+      - equal:
+          path: spec.syncPolicy.managedNamespaceMetadata.labels
+          value:
+            pod-security.kubernetes.io/enforce: baseline
+            pod-security.kubernetes.io/audit: restricted
+            pod-security.kubernetes.io/warn: restricted
+
+  - it: customer overrides change only the overridden label
+    set:
+      applications:
+        cert-manager:
+          managedNamespaceMetadata:
+            labels:
+              pod-security.kubernetes.io/enforce: baseline
+    documentSelector: {path: metadata.name, value: sx-cert-manager}
+    asserts:
+      - equal:
+          path: spec.syncPolicy.managedNamespaceMetadata.labels
+          value:
+            pod-security.kubernetes.io/enforce: baseline
+            pod-security.kubernetes.io/audit: restricted
+            pod-security.kubernetes.io/warn: restricted
+
+  - it: applications without namespace tracking get no namespace metadata
+    documentSelector: {path: metadata.name, value: sx-team-onboarding}
+    asserts:
+      - notExists:
+          path: spec.syncPolicy.managedNamespaceMetadata
