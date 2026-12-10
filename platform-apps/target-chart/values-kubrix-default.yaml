@@ -61,6 +61,10 @@ applications:
     enabled: false
     annotations:
       argocd.argoproj.io/sync-wave: '-8'
+    managedNamespaceMetadata:
+      labels:
+        # master/volume/filer pods are created by the seaweedfs operator
+        pod-security.kubernetes.io/enforce: baseline
 
   argocd:
     enabled: true
@@ -133,6 +137,9 @@ applications:
       argocd.argoproj.io/compare-options: ServerSideDiff=true
     syncOptions:
     - ServerSideApply=true
+    managedNamespaceMetadata:
+      labels:
+        pod-security.kubernetes.io/enforce: baseline
   team-onboarding:
     enabled: false
     destinationNamespaceOverwrite: argocd
