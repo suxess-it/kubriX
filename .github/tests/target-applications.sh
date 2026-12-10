@@ -91,7 +91,7 @@ YAML
 yq '.applications |= (map({"key": .name, "value": (. | del(.name) | .enabled = true)}) | from_entries) | .applicationMap = true' "$test_dir/waves.yaml" > "$test_dir/waves-map.yaml"
 for format in waves waves-map; do
   target_chart_value_args=( -f "$test_dir/$format.yaml" )
-  eval "$(sed -n '/^base_apps=$(helm template /p' install-platform.sh)"
+  eval "$(sed -n '/^target_apps=$(helm template /,/^base_apps=/p' install-platform.sh)"
   [[ "$base_apps" == "sx-zzz-minus-eleven sx-mmm-minus-two sx-bbb-zero sx-ccc-default sx-ddd-two sx-aaa-ten " ]] || {
     echo "Incorrect installer sync-wave order ($format): $base_apps" >&2
     exit 1
@@ -109,7 +109,7 @@ for profile in "$chart"/values-*.yaml; do
   diff -u "$test_dir/direct.yaml" "$test_dir/$target.yaml"
   # Exercise the actual installer/CI discovery expressions, not a copy of them.
   target_chart_value_args=( -f "$chart/values-kubrix-default.yaml" -f "$profile" )
-  eval "$(sed -n '/^base_apps=$(helm template /p' install-platform.sh)"
+  eval "$(sed -n '/^target_apps=$(helm template /,/^base_apps=/p' install-platform.sh)"
   read -r -a discovered_apps <<< "$base_apps"
   expected_count=$(yq ea '[select(.kind == "Application")] | length' "$test_dir/$target.yaml")
   [[ ${#discovered_apps[@]} == "$expected_count" ]] || {

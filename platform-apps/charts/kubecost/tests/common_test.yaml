@@ -1,0 +1,20 @@
+suite: settings shared by all backends
+templates:
+  - federated-store-es.yaml
+  - seaweedfs-storage.yaml
+values:
+  - ../values-kubrix-default.yaml
+tests:
+  - it: minio is no longer a backend
+    template: seaweedfs-storage.yaml
+    set:
+      storage.backend: minio
+    asserts:
+      - failedTemplate: {errorPattern: 'storage.backend "minio" is not supported'}
+
+  - it: unknown backends fail
+    template: seaweedfs-storage.yaml
+    set:
+      storage.backend: gcs
+    asserts:
+      - failedTemplate: {errorPattern: 'storage.backend "gcs" is not supported'}
