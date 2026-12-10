@@ -16,22 +16,25 @@ class ClusterTestGate(unittest.TestCase):
         jobs = yaml.safe_load(WORKFLOW.read_text())['jobs']
         gate = jobs['cluster-test-gate']
         self.assertIn('always()', gate['if'])
-        self.assertEqual(set(gate['needs']), {'changes', 'create-kubrix-installer-image', 'create-cluster'})
+        self.assertEqual(set(gate['needs']), {'changes', 'create-kubrix-installer-image', 'create-cluster', 'target-chart-helm-unittest'})
         script = gate['steps'][0]['run']
-        for results in itertools.product(['success', 'failure', 'cancelled', 'skipped', ''], repeat=3):
+        for results in itertools.product(['success', 'failure', 'cancelled', 'skipped', ''], repeat=4):
             with self.subTest(results=results):
-                env = dict(os.environ, TEST_REQUIRED='true', CHANGES_RESULT=results[0], BUILD_RESULT=results[1], CLUSTER_RESULT=results[2])
+                env = dict(os.environ, TEST_REQUIRED='true', CHANGES_RESULT=results[0], BUILD_RESULT=results[1], CLUSTER_RESULT=results[2],
+                           TARGET_CHART_UNITTEST_RESULT=results[3])
                 run = subprocess.run(['bash', '-e', '-c', script], env=env, capture_output=True)
-                self.assertEqual(run.returncode == 0, results == ('success',) * 3)
+                # the target chart unittest is skipped when the target chart did not change
+                self.assertEqual(run.returncode == 0, results[:3] == ('success',) * 3 and results[3] in ('success', 'skipped'))
 
     def test_irrelevant_changes_need_no_cluster_run(self):
         gate = yaml.safe_load(WORKFLOW.read_text())['jobs']['cluster-test-gate']
-        for required, changes in itertools.product(['false', 'true', ''], ['success', 'failure', 'skipped']):
-            with self.subTest(required=required, changes=changes):
+        for required, changes, unittest_result in itertools.product(['false', 'true', ''], ['success', 'failure', 'skipped'],
+                                                                     ['success', 'failure', 'skipped']):
+            with self.subTest(required=required, changes=changes, unittest_result=unittest_result):
                 env = dict(os.environ, TEST_REQUIRED=required, CHANGES_RESULT=changes,
-                           BUILD_RESULT='skipped', CLUSTER_RESULT='skipped')
+                           BUILD_RESULT='skipped', CLUSTER_RESULT='skipped', TARGET_CHART_UNITTEST_RESULT=unittest_result)
                 run = subprocess.run(['bash', '-e', '-c', gate['steps'][0]['run']], env=env, capture_output=True)
-                self.assertEqual(run.returncode == 0, required == 'false' and changes == 'success')
+                self.assertEqual(run.returncode == 0, required == 'false' and changes == 'success' and unittest_result != 'failure')
 
     def test_required_paths_match_original_trigger(self):
         workflow = yaml.load(WORKFLOW.read_text(), Loader=yaml.BaseLoader)

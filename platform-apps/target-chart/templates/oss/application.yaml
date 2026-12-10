@@ -79,7 +79,7 @@ spec:
         {{- with $nsMetadata.annotations }}
         {{- toYaml . | nindent 8 }}
         {{- end }}
-      {{- with $nsMetadata.labels }}
+      {{- with merge (default (dict) $nsMetadata.labels) (default (dict) $.Values.default.namespaceLabels) }}
       labels:
         {{- toYaml . | nindent 8 }}
         {{- end }}
