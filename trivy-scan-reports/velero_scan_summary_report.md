@@ -34,7 +34,7 @@
 </table>
 <h4>No Misconfigurations found</h4>
 <h3>Target <code>usr/bin/restic</code></h3>
-<h4>Vulnerabilities (24)</h4>
+<h4>Vulnerabilities (25)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -49,6 +49,13 @@
         <td>HIGH</td>
         <td>v4.1.4</td>
         <td>4.1.6</td>
+    </tr>
+    <tr>
+        <td><code>github.com/klauspost/compress</code></td>
+        <td>CVE-2026-116591</td>
+        <td>HIGH</td>
+        <td>v1.15.14</td>
+        <td>1.20.2</td>
     </tr>
     <tr>
         <td><code>github.com/klauspost/compress</code></td>
@@ -214,7 +221,7 @@
 </table>
 <h4>No Misconfigurations found</h4>
 <h3>Target <code>velero</code></h3>
-<h4>Vulnerabilities (26)</h4>
+<h4>Vulnerabilities (27)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -229,6 +236,13 @@
         <td>HIGH</td>
         <td>v4.1.4</td>
         <td>4.1.6</td>
+    </tr>
+    <tr>
+        <td><code>github.com/klauspost/compress</code></td>
+        <td>CVE-2026-116591</td>
+        <td>HIGH</td>
+        <td>v1.18.2</td>
+        <td>1.20.2</td>
     </tr>
     <tr>
         <td><code>github.com/klauspost/compress</code></td>
@@ -605,7 +619,7 @@
 <h4>No Vulnerabilities found</h4>
 <h4>No Misconfigurations found</h4>
 <h3>Target <code>plugins/kubevirt-velero-plugin</code></h3>
-<h4>Vulnerabilities (40)</h4>
+<h4>Vulnerabilities (41)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -613,6 +627,13 @@
         <th>Severity</th>
         <th>Installed Version</th>
         <th>Fixed Version</th>
+    </tr>
+    <tr>
+        <td><code>github.com/klauspost/compress</code></td>
+        <td>CVE-2026-116591</td>
+        <td>HIGH</td>
+        <td>v1.17.11</td>
+        <td>1.20.2</td>
     </tr>
     <tr>
         <td><code>github.com/klauspost/compress</code></td>

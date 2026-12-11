@@ -987,7 +987,7 @@
 </table>
 <h4>No Misconfigurations found</h4>
 <h3>Target <code>usr/bin/falcoctl</code></h3>
-<h4>Vulnerabilities (65)</h4>
+<h4>Vulnerabilities (66)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -1030,6 +1030,13 @@
         <td>HIGH</td>
         <td>v4.1.3</td>
         <td>4.1.4</td>
+    </tr>
+    <tr>
+        <td><code>github.com/klauspost/compress</code></td>
+        <td>CVE-2026-116591</td>
+        <td>HIGH</td>
+        <td>v1.18.2</td>
+        <td>1.20.2</td>
     </tr>
     <tr>
         <td><code>github.com/klauspost/compress</code></td>
@@ -2129,7 +2136,7 @@
 </table>
 <h4>No Misconfigurations found</h4>
 <h3>Target <code>app/falcosidekick</code></h3>
-<h4>Vulnerabilities (70)</h4>
+<h4>Vulnerabilities (71)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -2186,6 +2193,13 @@
         <td>CRITICAL</td>
         <td>v5.7.6</td>
         <td>5.9.0</td>
+    </tr>
+    <tr>
+        <td><code>github.com/klauspost/compress</code></td>
+        <td>CVE-2026-116591</td>
+        <td>HIGH</td>
+        <td>v1.18.0</td>
+        <td>1.20.2</td>
     </tr>
     <tr>
         <td><code>github.com/klauspost/compress</code></td>

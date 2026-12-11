@@ -1,7 +1,7 @@
 <h2>Image <code>docker.io/dserio83/velero-api:0.3.1</code></h2>
 
 <h3>Target <code>docker.io/dserio83/velero-api:0.3.1 (debian 12.11)</code></h3>
-<h4>Vulnerabilities (256)</h4>
+<h4>Vulnerabilities (255)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -1203,13 +1203,6 @@
     <tr>
         <td><code>libsqlite3-0</code></td>
         <td>CVE-2026-119373</td>
-        <td>HIGH</td>
-        <td>3.40.1-2+deb12u1</td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><code>libsqlite3-0</code></td>
-        <td>CVE-2026-119374</td>
         <td>HIGH</td>
         <td>3.40.1-2+deb12u1</td>
         <td></td>
@@ -3171,7 +3164,7 @@
 <h2>Image <code>docker.io/dserio83/velero-watchdog:0.1.8</code></h2>
 
 <h3>Target <code>docker.io/dserio83/velero-watchdog:0.1.8 (debian 12.10)</code></h3>
-<h4>Vulnerabilities (214)</h4>
+<h4>Vulnerabilities (213)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -4233,13 +4226,6 @@
     <tr>
         <td><code>libsqlite3-0</code></td>
         <td>CVE-2026-119373</td>
-        <td>HIGH</td>
-        <td>3.40.1-2+deb12u1</td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><code>libsqlite3-0</code></td>
-        <td>CVE-2026-119374</td>
         <td>HIGH</td>
         <td>3.40.1-2+deb12u1</td>
         <td></td>
