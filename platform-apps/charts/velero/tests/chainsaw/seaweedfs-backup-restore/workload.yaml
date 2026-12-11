@@ -1,0 +1,18 @@
+# emptyDir instead of a PVC: kind's local-path PVs are hostPath volumes, which velero doesn't back up.
+# emptyDir data goes through the same node-agent/kopia file system backup.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: writer
+spec:
+  terminationGracePeriodSeconds: 0
+  containers:
+    - name: writer
+      image: busybox:1.37
+      command: [sh, -c, 'test -f /data/hello.txt || echo -n kubriX > /data/hello.txt; sleep 3600']
+      volumeMounts:
+        - name: data
+          mountPath: /data
+  volumes:
+    - name: data
+      emptyDir: {}

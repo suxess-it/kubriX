@@ -1,0 +1,84 @@
+suite: seaweedfs watches the namespaces of the enabled consumer apps
+templates:
+  - templates/oss/application.yaml
+values:
+  - ../values-kubrix-default.yaml
+tests:
+  - it: kind-observability watches loki and mimir
+    values:
+      - ../values-kind-observability.yaml
+    documentSelector: {path: metadata.name, value: sx-seaweedfs}
+    asserts:
+      - contains:
+          path: spec.source.helm.parameters
+          content: {name: seaweedfs-operator.watchNamespaces, value: "{seaweedfs,loki,mimir}"}
+
+  - it: kind watches loki and mimir
+    values:
+      - ../values-kind.yaml
+    documentSelector: {path: metadata.name, value: sx-seaweedfs}
+    asserts:
+      - contains:
+          path: spec.source.helm.parameters
+          content: {name: seaweedfs-operator.watchNamespaces, value: "{seaweedfs,loki,mimir}"}
+
+  - it: kind-security watches only velero
+    values:
+      - ../values-kind-security.yaml
+    documentSelector: {path: metadata.name, value: sx-seaweedfs}
+    asserts:
+      - contains:
+          path: spec.source.helm.parameters
+          content: {name: seaweedfs-operator.watchNamespaces, value: "{seaweedfs,velero}"}
+
+  - it: demo-metalstack watches loki, mimir and velero
+    values:
+      - ../values-demo-metalstack.yaml
+    documentSelector: {path: metadata.name, value: sx-seaweedfs}
+    asserts:
+      - contains:
+          path: spec.source.helm.parameters
+          content: {name: seaweedfs-operator.watchNamespaces, value: "{seaweedfs,loki,mimir,velero}"}
+
+  - it: an excluded consumer is not watched
+    values:
+      - ../values-demo-metalstack.yaml
+    set:
+      applications.velero.enabled: false
+    documentSelector: {path: metadata.name, value: sx-seaweedfs}
+    asserts:
+      - contains:
+          path: spec.source.helm.parameters
+          content: {name: seaweedfs-operator.watchNamespaces, value: "{seaweedfs,loki,mimir}"}
+
+  - it: a destination namespace override is watched instead of the app name
+    values:
+      - ../values-kind-security.yaml
+    set:
+      applications.velero.destinationNamespaceOverwrite: backup
+    documentSelector: {path: metadata.name, value: sx-seaweedfs}
+    asserts:
+      - contains:
+          path: spec.source.helm.parameters
+          content: {name: seaweedfs-operator.watchNamespaces, value: "{seaweedfs,backup}"}
+
+  - it: any app can be marked as consumer
+    values:
+      - ../values-kind-security.yaml
+    set:
+      applications.kyverno.seaweedfsConsumer: true
+    documentSelector: {path: metadata.name, value: sx-seaweedfs}
+    asserts:
+      - contains:
+          path: spec.source.helm.parameters
+          content: {name: seaweedfs-operator.watchNamespaces, value: "{seaweedfs,kyverno,velero}"}
+
+  - it: other apps get no extra parameter
+    values:
+      - ../values-kind-security.yaml
+    documentSelector: {path: metadata.name, value: sx-velero}
+    asserts:
+      - notContains:
+          path: spec.source.helm.parameters
+          content: {name: seaweedfs-operator.watchNamespaces, value: "{seaweedfs,velero}"}
+      - lengthEqual: {path: spec.source.helm.parameters, count: 6}

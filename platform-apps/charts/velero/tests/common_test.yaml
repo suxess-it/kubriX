@@ -1,0 +1,65 @@
+suite: settings shared by all backends
+templates:
+  - velero_bsl.yaml
+  - external_secret_velero.yaml
+values:
+  - ../values-kubrix-default.yaml
+tests:
+  - it: the kopia repository password comes from OpenBao (seaweedfs)
+    template: external_secret_velero.yaml
+    documentSelector: {path: metadata.name, value: velero-repo-credentials}
+    asserts:
+      - equal: {path: "spec.data[0].remoteRef.key", value: kubrix-kv/data/velero/kubernetes}
+
+  - it: the kopia repository password comes from OpenBao (external, own secret)
+    template: external_secret_velero.yaml
+    documentSelector: {path: metadata.name, value: velero-repo-credentials}
+    set:
+      backupStorageLocation.backend: external
+      backupStorageLocation.external.credentials.existingSecret: true
+      backupStorageLocation.config: {s3Url: https://s3.example.com, region: eu-central-1, bucket: backups}
+    asserts:
+      - equal: {path: "spec.data[0].remoteRef.key", value: kubrix-kv/data/velero/kubernetes}
+
+  - it: explicit config wins over the backend defaults
+    template: velero_bsl.yaml
+    documentIndex: 0
+    set:
+      backupStorageLocation.config: {s3Url: http://other:8333, bucket: other, prefix: prod, region: eu-west-1}
+    asserts:
+      - equal: {path: spec.config.s3Url, value: http://other:8333}
+      - equal: {path: spec.objectStorage.bucket, value: other}
+      - equal: {path: spec.objectStorage.prefix, value: prod}
+      - equal: {path: spec.config.region, value: eu-west-1}
+
+  - it: the prefix defaults to the cluster name
+    template: velero_bsl.yaml
+    documentIndex: 0
+    set:
+      cluster.name: prod-1
+    asserts:
+      - equal: {path: spec.objectStorage.prefix, value: prod-1}
+
+  - it: the VolumeSnapshotLocation region follows the backend
+    template: velero_bsl.yaml
+    documentIndex: 1
+    set:
+      backupStorageLocation.backend: external
+      backupStorageLocation.config: {s3Url: https://s3.example.com, region: eu-central-1, bucket: backups}
+    asserts:
+      - isKind: {of: VolumeSnapshotLocation}
+      - equal: {path: spec.config.region, value: eu-central-1}
+
+  - it: minio is no longer a backend
+    template: velero_bsl.yaml
+    set:
+      backupStorageLocation.backend: minio
+    asserts:
+      - failedTemplate: {errorPattern: 'backupStorageLocation.backend "minio" is not supported'}
+
+  - it: unknown backends fail
+    template: velero_bsl.yaml
+    set:
+      backupStorageLocation.backend: gcs
+    asserts:
+      - failedTemplate: {errorPattern: 'backupStorageLocation.backend "gcs" is not supported'}

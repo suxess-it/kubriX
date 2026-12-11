@@ -1,0 +1,14 @@
+apiVersion: chainsaw.kyverno.io/v1alpha2
+kind: Configuration
+metadata:
+  name: velero-backup
+spec:
+  timeouts:
+    apply: 30s
+    # the BSL is validated once per minute
+    assert: 3m
+    error: 30s
+    exec: 5m
+  execution:
+    # tests share the velero installation
+    parallel: 1

@@ -1,0 +1,117 @@
+suite: external backend
+templates:
+  - velero_bsl.yaml
+  - external_secret_velero.yaml
+  - seaweedfs-storage.yaml
+values:
+  - ../values-kubrix-default.yaml
+set:
+  backupStorageLocation.backend: external
+  backupStorageLocation.config.s3Url: https://s3.example.com
+  backupStorageLocation.config.region: eu-central-1
+  backupStorageLocation.config.bucket: backups
+tests:
+  - it: the BSL uses the configured endpoint
+    template: velero_bsl.yaml
+    documentIndex: 0
+    asserts:
+      - equal: {path: spec.config.s3Url, value: https://s3.example.com}
+      - equal: {path: spec.config.region, value: eu-central-1}
+      - equal: {path: spec.objectStorage.bucket, value: backups}
+      - equal: {path: spec.objectStorage.prefix, value: kubernetes}
+      - equal: {path: spec.config.insecureSkipTLSVerify, value: "false"}
+      - equal: {path: spec.credential, value: {key: cloud, name: velero-cloud-credentials}}
+
+  - it: no seaweedfs resources
+    template: seaweedfs-storage.yaml
+    asserts:
+      - hasDocuments: {count: 0}
+
+  - it: credentials come from OpenBao by default
+    template: external_secret_velero.yaml
+    documentSelector: {path: metadata.name, value: velero-cloud-credentials}
+    asserts:
+      - equal: {path: spec.secretStoreRef, value: {name: openbao-backend, kind: ClusterSecretStore}}
+      - matchRegex: {path: spec.target.template.data.cloud, pattern: '^\[default\]'}
+      - notExists: {path: spec.target.template.data.caCert}
+      - equal:
+          path: spec.data
+          value:
+            - secretKey: aws_access_key_id
+              remoteRef: {key: kubrix-kv/data/velero/s3, property: access_key_id}
+            - secretKey: aws_secret_access_key
+              remoteRef: {key: kubrix-kv/data/velero/s3, property: secret_access_key}
+
+  - it: the OpenBao path is configurable
+    template: external_secret_velero.yaml
+    documentSelector: {path: metadata.name, value: velero-cloud-credentials}
+    set:
+      backupStorageLocation.external.credentials.openbaoPath: kubrix-kv/data/backup/aws
+    asserts:
+      - equal: {path: "spec.data[0].remoteRef.key", value: kubrix-kv/data/backup/aws}
+      - equal: {path: "spec.data[1].remoteRef.key", value: kubrix-kv/data/backup/aws}
+
+  - it: a CA certificate is read from OpenBao and referenced by the BSL
+    set:
+      backupStorageLocation.config.usecaCert: true
+    asserts:
+      - equal:
+          path: spec.objectStorage.caCertRef
+          value: {name: velero-cloud-credentials, key: caCert}
+        template: velero_bsl.yaml
+        documentIndex: 0
+      - equal:
+          path: spec.target.template.data.caCert
+          value: '{{ .ca_cert }}'
+        template: external_secret_velero.yaml
+        documentSelector: {path: metadata.name, value: velero-cloud-credentials}
+      - contains:
+          path: spec.data
+          content:
+            secretKey: ca_cert
+            remoteRef: {key: kubrix-kv/data/velero/s3, property: ca_cert}
+        template: external_secret_velero.yaml
+        documentSelector: {path: metadata.name, value: velero-cloud-credentials}
+
+  - it: existingSecret skips the ExternalSecret, the BSL still uses velero-cloud-credentials
+    set:
+      backupStorageLocation.external.credentials.existingSecret: true
+    asserts:
+      - hasDocuments: {count: 1}
+        template: external_secret_velero.yaml
+      - equal: {path: metadata.name, value: velero-repo-credentials}
+        template: external_secret_velero.yaml
+      - equal: {path: spec.credential.name, value: velero-cloud-credentials}
+        template: velero_bsl.yaml
+        documentIndex: 0
+
+  - it: TLS and publicUrl settings are passed through
+    template: velero_bsl.yaml
+    documentIndex: 0
+    set:
+      backupStorageLocation.config.insecureSkipTLSVerify: true
+      backupStorageLocation.config.publicUrl: https://s3.public.example.com
+    asserts:
+      - equal: {path: spec.config.insecureSkipTLSVerify, value: "true"}
+      - equal: {path: spec.config.publicUrl, value: https://s3.public.example.com}
+
+  - it: s3Url is required
+    template: velero_bsl.yaml
+    set:
+      backupStorageLocation.config.s3Url: ""
+    asserts:
+      - failedTemplate: {errorPattern: backupStorageLocation.config.s3Url is required}
+
+  - it: region is required
+    template: velero_bsl.yaml
+    set:
+      backupStorageLocation.config.region: ""
+    asserts:
+      - failedTemplate: {errorPattern: backupStorageLocation.config.region is required}
+
+  - it: bucket is required
+    template: velero_bsl.yaml
+    set:
+      backupStorageLocation.config.bucket: ""
+    asserts:
+      - failedTemplate: {errorPattern: backupStorageLocation.config.bucket is required}
