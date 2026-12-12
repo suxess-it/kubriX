@@ -1,7 +1,7 @@
 <h2>Image <code>docker.io/dserio83/velero-api:0.3.1</code></h2>
 
 <h3>Target <code>docker.io/dserio83/velero-api:0.3.1 (debian 12.11)</code></h3>
-<h4>Vulnerabilities (206)</h4>
+<h4>Vulnerabilities (251)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -11,39 +11,18 @@
         <th>Fixed Version</th>
     </tr>
     <tr>
+        <td><code>apt</code></td>
+        <td>CVE-2026-109518</td>
+        <td>HIGH</td>
+        <td>2.6.1</td>
+        <td>2.6.2</td>
+    </tr>
+    <tr>
         <td><code>bsdutils</code></td>
         <td>CVE-2026-53613</td>
         <td>HIGH</td>
         <td>1:2.38.1-5+deb12u3</td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><code>bsdutils</code></td>
-        <td>CVE-2026-76642</td>
-        <td>HIGH</td>
-        <td>1:2.38.1-5+deb12u3</td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><code>bsdutils</code></td>
-        <td>CVE-2026-78408</td>
-        <td>HIGH</td>
-        <td>1:2.38.1-5+deb12u3</td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><code>bsdutils</code></td>
-        <td>CVE-2026-78409</td>
-        <td>HIGH</td>
-        <td>1:2.38.1-5+deb12u3</td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><code>bsdutils</code></td>
-        <td>CVE-2026-78410</td>
-        <td>HIGH</td>
-        <td>1:2.38.1-5+deb12u3</td>
-        <td></td>
+        <td>2.38.1-5+deb12u4</td>
     </tr>
     <tr>
         <td><code>curl</code></td>
@@ -102,6 +81,27 @@
         <td>1:2.39.5-0+deb12u3</td>
     </tr>
     <tr>
+        <td><code>git</code></td>
+        <td>CVE-2026-105437</td>
+        <td>HIGH</td>
+        <td>1:2.39.5-0+deb12u2</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>git</code></td>
+        <td>CVE-2026-111760</td>
+        <td>HIGH</td>
+        <td>1:2.39.5-0+deb12u2</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>git</code></td>
+        <td>CVE-2026-114466</td>
+        <td>HIGH</td>
+        <td>1:2.39.5-0+deb12u2</td>
+        <td></td>
+    </tr>
+    <tr>
         <td><code>git-man</code></td>
         <td>CVE-2025-48384</td>
         <td>HIGH</td>
@@ -114,6 +114,27 @@
         <td>HIGH</td>
         <td>1:2.39.5-0+deb12u2</td>
         <td>1:2.39.5-0+deb12u3</td>
+    </tr>
+    <tr>
+        <td><code>git-man</code></td>
+        <td>CVE-2026-105437</td>
+        <td>HIGH</td>
+        <td>1:2.39.5-0+deb12u2</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>git-man</code></td>
+        <td>CVE-2026-111760</td>
+        <td>HIGH</td>
+        <td>1:2.39.5-0+deb12u2</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>git-man</code></td>
+        <td>CVE-2026-114466</td>
+        <td>HIGH</td>
+        <td>1:2.39.5-0+deb12u2</td>
+        <td></td>
     </tr>
     <tr>
         <td><code>gpgv</code></td>
@@ -137,39 +158,39 @@
         <td></td>
     </tr>
     <tr>
+        <td><code>libapt-pkg6.0</code></td>
+        <td>CVE-2026-109518</td>
+        <td>HIGH</td>
+        <td>2.6.1</td>
+        <td>2.6.2</td>
+    </tr>
+    <tr>
         <td><code>libblkid1</code></td>
         <td>CVE-2026-53613</td>
         <td>HIGH</td>
         <td>2.38.1-5+deb12u3</td>
-        <td></td>
+        <td>2.38.1-5+deb12u4</td>
     </tr>
     <tr>
-        <td><code>libblkid1</code></td>
-        <td>CVE-2026-76642</td>
-        <td>HIGH</td>
-        <td>2.38.1-5+deb12u3</td>
-        <td></td>
+        <td><code>libbrotli1</code></td>
+        <td>CVE-2026-111497</td>
+        <td>CRITICAL</td>
+        <td>1.0.9-2+b6</td>
+        <td>1.0.9-2+deb12u1</td>
     </tr>
     <tr>
-        <td><code>libblkid1</code></td>
-        <td>CVE-2026-78408</td>
+        <td><code>libc-bin</code></td>
+        <td>CVE-2026-136270</td>
         <td>HIGH</td>
-        <td>2.38.1-5+deb12u3</td>
-        <td></td>
+        <td>2.36-9+deb12u10</td>
+        <td>2.36-9+deb12u15</td>
     </tr>
     <tr>
-        <td><code>libblkid1</code></td>
-        <td>CVE-2026-78409</td>
+        <td><code>libc6</code></td>
+        <td>CVE-2026-136270</td>
         <td>HIGH</td>
-        <td>2.38.1-5+deb12u3</td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><code>libblkid1</code></td>
-        <td>CVE-2026-78410</td>
-        <td>HIGH</td>
-        <td>2.38.1-5+deb12u3</td>
-        <td></td>
+        <td>2.36-9+deb12u10</td>
+        <td>2.36-9+deb12u15</td>
     </tr>
     <tr>
         <td><code>libcap2</code></td>
@@ -281,7 +302,42 @@
         <td>CVE-2025-59375</td>
         <td>HIGH</td>
         <td>2.5.0-1+deb12u1</td>
-        <td>2.5.0-1+deb12u4</td>
+        <td>2.5.0-1+deb12u5</td>
+    </tr>
+    <tr>
+        <td><code>libexpat1</code></td>
+        <td>CVE-2026-113351</td>
+        <td>HIGH</td>
+        <td>2.5.0-1+deb12u1</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libexpat1</code></td>
+        <td>CVE-2026-115506</td>
+        <td>HIGH</td>
+        <td>2.5.0-1+deb12u1</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libexpat1</code></td>
+        <td>CVE-2026-117610</td>
+        <td>HIGH</td>
+        <td>2.5.0-1+deb12u1</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libexpat1</code></td>
+        <td>CVE-2026-118370</td>
+        <td>HIGH</td>
+        <td>2.5.0-1+deb12u1</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libexpat1</code></td>
+        <td>CVE-2026-137992</td>
+        <td>HIGH</td>
+        <td>2.5.0-1+deb12u1</td>
+        <td></td>
     </tr>
     <tr>
         <td><code>libexpat1</code></td>
@@ -310,6 +366,13 @@
         <td>HIGH</td>
         <td>2.5.0-1+deb12u1</td>
         <td>2.5.0-1+deb12u3</td>
+    </tr>
+    <tr>
+        <td><code>libexpat1</code></td>
+        <td>CVE-2026-77214</td>
+        <td>HIGH</td>
+        <td>2.5.0-1+deb12u1</td>
+        <td>2.5.0-1+deb12u5</td>
     </tr>
     <tr>
         <td><code>libexpat1</code></td>
@@ -355,6 +418,90 @@
     </tr>
     <tr>
         <td><code>libgssapi-krb5-2</code></td>
+        <td>CVE-2026-107364</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u3</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libgssapi-krb5-2</code></td>
+        <td>CVE-2026-112315</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u3</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libgssapi-krb5-2</code></td>
+        <td>CVE-2026-112316</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u3</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libgssapi-krb5-2</code></td>
+        <td>CVE-2026-112317</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u3</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libgssapi-krb5-2</code></td>
+        <td>CVE-2026-112318</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u3</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libgssapi-krb5-2</code></td>
+        <td>CVE-2026-112319</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u3</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libgssapi-krb5-2</code></td>
+        <td>CVE-2026-112320</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u3</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libgssapi-krb5-2</code></td>
+        <td>CVE-2026-112321</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u3</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libgssapi-krb5-2</code></td>
+        <td>CVE-2026-112322</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u3</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libgssapi-krb5-2</code></td>
+        <td>CVE-2026-112323</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u3</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libgssapi-krb5-2</code></td>
+        <td>CVE-2026-118380</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u3</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libgssapi-krb5-2</code></td>
+        <td>CVE-2026-119079</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u3</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libgssapi-krb5-2</code></td>
         <td>CVE-2026-40355</td>
         <td>HIGH</td>
         <td>1.20.1-2+deb12u3</td>
@@ -368,6 +515,104 @@
         <td>1.20.1-2+deb12u5</td>
     </tr>
     <tr>
+        <td><code>libgssapi-krb5-2</code></td>
+        <td>CVE-2026-71199</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u3</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libgssapi-krb5-2</code></td>
+        <td>CVE-2026-71200</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u3</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libk5crypto3</code></td>
+        <td>CVE-2026-107364</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u3</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libk5crypto3</code></td>
+        <td>CVE-2026-112315</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u3</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libk5crypto3</code></td>
+        <td>CVE-2026-112316</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u3</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libk5crypto3</code></td>
+        <td>CVE-2026-112317</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u3</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libk5crypto3</code></td>
+        <td>CVE-2026-112318</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u3</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libk5crypto3</code></td>
+        <td>CVE-2026-112319</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u3</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libk5crypto3</code></td>
+        <td>CVE-2026-112320</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u3</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libk5crypto3</code></td>
+        <td>CVE-2026-112321</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u3</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libk5crypto3</code></td>
+        <td>CVE-2026-112322</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u3</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libk5crypto3</code></td>
+        <td>CVE-2026-112323</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u3</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libk5crypto3</code></td>
+        <td>CVE-2026-118380</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u3</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libk5crypto3</code></td>
+        <td>CVE-2026-119079</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u3</td>
+        <td></td>
+    </tr>
+    <tr>
         <td><code>libk5crypto3</code></td>
         <td>CVE-2026-40355</td>
         <td>HIGH</td>
@@ -380,6 +625,104 @@
         <td>HIGH</td>
         <td>1.20.1-2+deb12u3</td>
         <td>1.20.1-2+deb12u5</td>
+    </tr>
+    <tr>
+        <td><code>libk5crypto3</code></td>
+        <td>CVE-2026-71199</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u3</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libk5crypto3</code></td>
+        <td>CVE-2026-71200</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u3</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libkrb5-3</code></td>
+        <td>CVE-2026-107364</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u3</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libkrb5-3</code></td>
+        <td>CVE-2026-112315</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u3</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libkrb5-3</code></td>
+        <td>CVE-2026-112316</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u3</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libkrb5-3</code></td>
+        <td>CVE-2026-112317</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u3</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libkrb5-3</code></td>
+        <td>CVE-2026-112318</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u3</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libkrb5-3</code></td>
+        <td>CVE-2026-112319</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u3</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libkrb5-3</code></td>
+        <td>CVE-2026-112320</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u3</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libkrb5-3</code></td>
+        <td>CVE-2026-112321</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u3</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libkrb5-3</code></td>
+        <td>CVE-2026-112322</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u3</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libkrb5-3</code></td>
+        <td>CVE-2026-112323</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u3</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libkrb5-3</code></td>
+        <td>CVE-2026-118380</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u3</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libkrb5-3</code></td>
+        <td>CVE-2026-119079</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u3</td>
+        <td></td>
     </tr>
     <tr>
         <td><code>libkrb5-3</code></td>
@@ -396,6 +739,104 @@
         <td>1.20.1-2+deb12u5</td>
     </tr>
     <tr>
+        <td><code>libkrb5-3</code></td>
+        <td>CVE-2026-71199</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u3</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libkrb5-3</code></td>
+        <td>CVE-2026-71200</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u3</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libkrb5support0</code></td>
+        <td>CVE-2026-107364</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u3</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libkrb5support0</code></td>
+        <td>CVE-2026-112315</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u3</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libkrb5support0</code></td>
+        <td>CVE-2026-112316</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u3</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libkrb5support0</code></td>
+        <td>CVE-2026-112317</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u3</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libkrb5support0</code></td>
+        <td>CVE-2026-112318</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u3</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libkrb5support0</code></td>
+        <td>CVE-2026-112319</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u3</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libkrb5support0</code></td>
+        <td>CVE-2026-112320</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u3</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libkrb5support0</code></td>
+        <td>CVE-2026-112321</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u3</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libkrb5support0</code></td>
+        <td>CVE-2026-112322</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u3</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libkrb5support0</code></td>
+        <td>CVE-2026-112323</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u3</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libkrb5support0</code></td>
+        <td>CVE-2026-118380</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u3</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libkrb5support0</code></td>
+        <td>CVE-2026-119079</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u3</td>
+        <td></td>
+    </tr>
+    <tr>
         <td><code>libkrb5support0</code></td>
         <td>CVE-2026-40355</td>
         <td>HIGH</td>
@@ -408,6 +849,20 @@
         <td>HIGH</td>
         <td>1.20.1-2+deb12u3</td>
         <td>1.20.1-2+deb12u5</td>
+    </tr>
+    <tr>
+        <td><code>libkrb5support0</code></td>
+        <td>CVE-2026-71199</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u3</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libkrb5support0</code></td>
+        <td>CVE-2026-71200</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u3</td>
+        <td></td>
     </tr>
     <tr>
         <td><code>libldap-2.5-0</code></td>
@@ -421,35 +876,7 @@
         <td>CVE-2026-53613</td>
         <td>HIGH</td>
         <td>2.38.1-5+deb12u3</td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><code>libmount1</code></td>
-        <td>CVE-2026-76642</td>
-        <td>HIGH</td>
-        <td>2.38.1-5+deb12u3</td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><code>libmount1</code></td>
-        <td>CVE-2026-78408</td>
-        <td>HIGH</td>
-        <td>2.38.1-5+deb12u3</td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><code>libmount1</code></td>
-        <td>CVE-2026-78409</td>
-        <td>HIGH</td>
-        <td>2.38.1-5+deb12u3</td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><code>libmount1</code></td>
-        <td>CVE-2026-78410</td>
-        <td>HIGH</td>
-        <td>2.38.1-5+deb12u3</td>
-        <td></td>
+        <td>2.38.1-5+deb12u4</td>
     </tr>
     <tr>
         <td><code>libncursesw6</code></td>
@@ -470,28 +897,28 @@
         <td>CVE-2025-6020</td>
         <td>HIGH</td>
         <td>1.5.2-6+deb12u1</td>
-        <td>1.5.2-6+deb12u2</td>
+        <td>1.5.2-6+deb12u3</td>
     </tr>
     <tr>
         <td><code>libpam-modules-bin</code></td>
         <td>CVE-2025-6020</td>
         <td>HIGH</td>
         <td>1.5.2-6+deb12u1</td>
-        <td>1.5.2-6+deb12u2</td>
+        <td>1.5.2-6+deb12u3</td>
     </tr>
     <tr>
         <td><code>libpam-runtime</code></td>
         <td>CVE-2025-6020</td>
         <td>HIGH</td>
         <td>1.5.2-6+deb12u1</td>
-        <td>1.5.2-6+deb12u2</td>
+        <td>1.5.2-6+deb12u3</td>
     </tr>
     <tr>
         <td><code>libpam0g</code></td>
         <td>CVE-2025-6020</td>
         <td>HIGH</td>
         <td>1.5.2-6+deb12u1</td>
-        <td>1.5.2-6+deb12u2</td>
+        <td>1.5.2-6+deb12u3</td>
     </tr>
     <tr>
         <td><code>libpcre2-8-0</code></td>
@@ -526,21 +953,21 @@
         <td>CVE-2026-13221</td>
         <td>CRITICAL</td>
         <td>5.36.0-7+deb12u2</td>
-        <td></td>
+        <td>5.36.0-7+deb12u4</td>
     </tr>
     <tr>
         <td><code>libperl5.36</code></td>
         <td>CVE-2026-42496</td>
         <td>CRITICAL</td>
         <td>5.36.0-7+deb12u2</td>
-        <td></td>
+        <td>5.36.0-7+deb12u4</td>
     </tr>
     <tr>
         <td><code>libperl5.36</code></td>
         <td>CVE-2026-8376</td>
         <td>CRITICAL</td>
         <td>5.36.0-7+deb12u2</td>
-        <td></td>
+        <td>5.36.0-7+deb12u4</td>
     </tr>
     <tr>
         <td><code>libperl5.36</code></td>
@@ -554,28 +981,28 @@
         <td>CVE-2026-42497</td>
         <td>HIGH</td>
         <td>5.36.0-7+deb12u2</td>
-        <td></td>
+        <td>5.36.0-7+deb12u4</td>
     </tr>
     <tr>
         <td><code>libperl5.36</code></td>
         <td>CVE-2026-48962</td>
         <td>HIGH</td>
         <td>5.36.0-7+deb12u2</td>
-        <td></td>
+        <td>5.36.0-7+deb12u4</td>
     </tr>
     <tr>
         <td><code>libperl5.36</code></td>
         <td>CVE-2026-57432</td>
         <td>HIGH</td>
         <td>5.36.0-7+deb12u2</td>
-        <td></td>
+        <td>5.36.0-7+deb12u4</td>
     </tr>
     <tr>
         <td><code>libperl5.36</code></td>
         <td>CVE-2026-57433</td>
         <td>HIGH</td>
         <td>5.36.0-7+deb12u2</td>
-        <td></td>
+        <td>5.36.0-7+deb12u4</td>
     </tr>
     <tr>
         <td><code>libperl5.36</code></td>
@@ -596,35 +1023,35 @@
         <td>CVE-2025-69534</td>
         <td>HIGH</td>
         <td>3.11.2-6+deb12u6</td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><code>libpython3.11-minimal</code></td>
-        <td>CVE-2026-11940</td>
-        <td>HIGH</td>
-        <td>3.11.2-6+deb12u6</td>
-        <td></td>
+        <td>3.11.2-6+deb12u9</td>
     </tr>
     <tr>
         <td><code>libpython3.11-minimal</code></td>
         <td>CVE-2026-15308</td>
         <td>HIGH</td>
         <td>3.11.2-6+deb12u6</td>
-        <td></td>
+        <td>3.11.2-6+deb12u9</td>
+    </tr>
+    <tr>
+        <td><code>libpython3.11-minimal</code></td>
+        <td>CVE-2026-19445</td>
+        <td>HIGH</td>
+        <td>3.11.2-6+deb12u6</td>
+        <td>3.11.2-6+deb12u9</td>
     </tr>
     <tr>
         <td><code>libpython3.11-minimal</code></td>
         <td>CVE-2026-19553</td>
         <td>HIGH</td>
         <td>3.11.2-6+deb12u6</td>
-        <td></td>
+        <td>3.11.2-6+deb12u9</td>
     </tr>
     <tr>
         <td><code>libpython3.11-minimal</code></td>
         <td>CVE-2026-3644</td>
         <td>HIGH</td>
         <td>3.11.2-6+deb12u6</td>
-        <td></td>
+        <td>3.11.2-6+deb12u8</td>
     </tr>
     <tr>
         <td><code>libpython3.11-minimal</code></td>
@@ -652,7 +1079,7 @@
         <td>CVE-2026-8328</td>
         <td>HIGH</td>
         <td>3.11.2-6+deb12u6</td>
-        <td></td>
+        <td>3.11.2-6+deb12u9</td>
     </tr>
     <tr>
         <td><code>libpython3.11-stdlib</code></td>
@@ -666,35 +1093,35 @@
         <td>CVE-2025-69534</td>
         <td>HIGH</td>
         <td>3.11.2-6+deb12u6</td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><code>libpython3.11-stdlib</code></td>
-        <td>CVE-2026-11940</td>
-        <td>HIGH</td>
-        <td>3.11.2-6+deb12u6</td>
-        <td></td>
+        <td>3.11.2-6+deb12u9</td>
     </tr>
     <tr>
         <td><code>libpython3.11-stdlib</code></td>
         <td>CVE-2026-15308</td>
         <td>HIGH</td>
         <td>3.11.2-6+deb12u6</td>
-        <td></td>
+        <td>3.11.2-6+deb12u9</td>
+    </tr>
+    <tr>
+        <td><code>libpython3.11-stdlib</code></td>
+        <td>CVE-2026-19445</td>
+        <td>HIGH</td>
+        <td>3.11.2-6+deb12u6</td>
+        <td>3.11.2-6+deb12u9</td>
     </tr>
     <tr>
         <td><code>libpython3.11-stdlib</code></td>
         <td>CVE-2026-19553</td>
         <td>HIGH</td>
         <td>3.11.2-6+deb12u6</td>
-        <td></td>
+        <td>3.11.2-6+deb12u9</td>
     </tr>
     <tr>
         <td><code>libpython3.11-stdlib</code></td>
         <td>CVE-2026-3644</td>
         <td>HIGH</td>
         <td>3.11.2-6+deb12u6</td>
-        <td></td>
+        <td>3.11.2-6+deb12u8</td>
     </tr>
     <tr>
         <td><code>libpython3.11-stdlib</code></td>
@@ -722,42 +1149,14 @@
         <td>CVE-2026-8328</td>
         <td>HIGH</td>
         <td>3.11.2-6+deb12u6</td>
-        <td></td>
+        <td>3.11.2-6+deb12u9</td>
     </tr>
     <tr>
         <td><code>libsmartcols1</code></td>
         <td>CVE-2026-53613</td>
         <td>HIGH</td>
         <td>2.38.1-5+deb12u3</td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><code>libsmartcols1</code></td>
-        <td>CVE-2026-76642</td>
-        <td>HIGH</td>
-        <td>2.38.1-5+deb12u3</td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><code>libsmartcols1</code></td>
-        <td>CVE-2026-78408</td>
-        <td>HIGH</td>
-        <td>2.38.1-5+deb12u3</td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><code>libsmartcols1</code></td>
-        <td>CVE-2026-78409</td>
-        <td>HIGH</td>
-        <td>2.38.1-5+deb12u3</td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><code>libsmartcols1</code></td>
-        <td>CVE-2026-78410</td>
-        <td>HIGH</td>
-        <td>2.38.1-5+deb12u3</td>
-        <td></td>
+        <td>2.38.1-5+deb12u4</td>
     </tr>
     <tr>
         <td><code>libsqlite3-0</code></td>
@@ -783,6 +1182,20 @@
     <tr>
         <td><code>libsqlite3-0</code></td>
         <td>CVE-2026-11824</td>
+        <td>HIGH</td>
+        <td>3.40.1-2+deb12u1</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libsqlite3-0</code></td>
+        <td>CVE-2026-119373</td>
+        <td>HIGH</td>
+        <td>3.40.1-2+deb12u1</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libsqlite3-0</code></td>
+        <td>CVE-2026-119379</td>
         <td>HIGH</td>
         <td>3.40.1-2+deb12u1</td>
         <td></td>
@@ -862,7 +1275,7 @@
         <td>CVE-2026-84782</td>
         <td>HIGH</td>
         <td>3.0.16-1~deb12u1</td>
-        <td></td>
+        <td>3.0.22-1~deb12u2</td>
     </tr>
     <tr>
         <td><code>libsystemd0</code></td>
@@ -890,70 +1303,21 @@
         <td>CVE-2026-53613</td>
         <td>HIGH</td>
         <td>2.38.1-5+deb12u3</td>
-        <td></td>
+        <td>2.38.1-5+deb12u4</td>
     </tr>
     <tr>
-        <td><code>libuuid1</code></td>
-        <td>CVE-2026-76642</td>
+        <td><code>libzstd1</code></td>
+        <td>CVE-2026-124851</td>
         <td>HIGH</td>
-        <td>2.38.1-5+deb12u3</td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><code>libuuid1</code></td>
-        <td>CVE-2026-78408</td>
-        <td>HIGH</td>
-        <td>2.38.1-5+deb12u3</td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><code>libuuid1</code></td>
-        <td>CVE-2026-78409</td>
-        <td>HIGH</td>
-        <td>2.38.1-5+deb12u3</td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><code>libuuid1</code></td>
-        <td>CVE-2026-78410</td>
-        <td>HIGH</td>
-        <td>2.38.1-5+deb12u3</td>
-        <td></td>
+        <td>1.5.4+dfsg2-5</td>
+        <td>1.5.4+dfsg2-5+deb12u1</td>
     </tr>
     <tr>
         <td><code>mount</code></td>
         <td>CVE-2026-53613</td>
         <td>HIGH</td>
         <td>2.38.1-5+deb12u3</td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><code>mount</code></td>
-        <td>CVE-2026-76642</td>
-        <td>HIGH</td>
-        <td>2.38.1-5+deb12u3</td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><code>mount</code></td>
-        <td>CVE-2026-78408</td>
-        <td>HIGH</td>
-        <td>2.38.1-5+deb12u3</td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><code>mount</code></td>
-        <td>CVE-2026-78409</td>
-        <td>HIGH</td>
-        <td>2.38.1-5+deb12u3</td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><code>mount</code></td>
-        <td>CVE-2026-78410</td>
-        <td>HIGH</td>
-        <td>2.38.1-5+deb12u3</td>
-        <td></td>
+        <td>2.38.1-5+deb12u4</td>
     </tr>
     <tr>
         <td><code>ncurses-base</code></td>
@@ -1030,28 +1394,28 @@
         <td>CVE-2026-84782</td>
         <td>HIGH</td>
         <td>3.0.16-1~deb12u1</td>
-        <td></td>
+        <td>3.0.22-1~deb12u2</td>
     </tr>
     <tr>
         <td><code>perl</code></td>
         <td>CVE-2026-13221</td>
         <td>CRITICAL</td>
         <td>5.36.0-7+deb12u2</td>
-        <td></td>
+        <td>5.36.0-7+deb12u4</td>
     </tr>
     <tr>
         <td><code>perl</code></td>
         <td>CVE-2026-42496</td>
         <td>CRITICAL</td>
         <td>5.36.0-7+deb12u2</td>
-        <td></td>
+        <td>5.36.0-7+deb12u4</td>
     </tr>
     <tr>
         <td><code>perl</code></td>
         <td>CVE-2026-8376</td>
         <td>CRITICAL</td>
         <td>5.36.0-7+deb12u2</td>
-        <td></td>
+        <td>5.36.0-7+deb12u4</td>
     </tr>
     <tr>
         <td><code>perl</code></td>
@@ -1065,28 +1429,28 @@
         <td>CVE-2026-42497</td>
         <td>HIGH</td>
         <td>5.36.0-7+deb12u2</td>
-        <td></td>
+        <td>5.36.0-7+deb12u4</td>
     </tr>
     <tr>
         <td><code>perl</code></td>
         <td>CVE-2026-48962</td>
         <td>HIGH</td>
         <td>5.36.0-7+deb12u2</td>
-        <td></td>
+        <td>5.36.0-7+deb12u4</td>
     </tr>
     <tr>
         <td><code>perl</code></td>
         <td>CVE-2026-57432</td>
         <td>HIGH</td>
         <td>5.36.0-7+deb12u2</td>
-        <td></td>
+        <td>5.36.0-7+deb12u4</td>
     </tr>
     <tr>
         <td><code>perl</code></td>
         <td>CVE-2026-57433</td>
         <td>HIGH</td>
         <td>5.36.0-7+deb12u2</td>
-        <td></td>
+        <td>5.36.0-7+deb12u4</td>
     </tr>
     <tr>
         <td><code>perl</code></td>
@@ -1100,21 +1464,21 @@
         <td>CVE-2026-13221</td>
         <td>CRITICAL</td>
         <td>5.36.0-7+deb12u2</td>
-        <td></td>
+        <td>5.36.0-7+deb12u4</td>
     </tr>
     <tr>
         <td><code>perl-base</code></td>
         <td>CVE-2026-42496</td>
         <td>CRITICAL</td>
         <td>5.36.0-7+deb12u2</td>
-        <td></td>
+        <td>5.36.0-7+deb12u4</td>
     </tr>
     <tr>
         <td><code>perl-base</code></td>
         <td>CVE-2026-8376</td>
         <td>CRITICAL</td>
         <td>5.36.0-7+deb12u2</td>
-        <td></td>
+        <td>5.36.0-7+deb12u4</td>
     </tr>
     <tr>
         <td><code>perl-base</code></td>
@@ -1128,28 +1492,28 @@
         <td>CVE-2026-42497</td>
         <td>HIGH</td>
         <td>5.36.0-7+deb12u2</td>
-        <td></td>
+        <td>5.36.0-7+deb12u4</td>
     </tr>
     <tr>
         <td><code>perl-base</code></td>
         <td>CVE-2026-48962</td>
         <td>HIGH</td>
         <td>5.36.0-7+deb12u2</td>
-        <td></td>
+        <td>5.36.0-7+deb12u4</td>
     </tr>
     <tr>
         <td><code>perl-base</code></td>
         <td>CVE-2026-57432</td>
         <td>HIGH</td>
         <td>5.36.0-7+deb12u2</td>
-        <td></td>
+        <td>5.36.0-7+deb12u4</td>
     </tr>
     <tr>
         <td><code>perl-base</code></td>
         <td>CVE-2026-57433</td>
         <td>HIGH</td>
         <td>5.36.0-7+deb12u2</td>
-        <td></td>
+        <td>5.36.0-7+deb12u4</td>
     </tr>
     <tr>
         <td><code>perl-base</code></td>
@@ -1163,21 +1527,21 @@
         <td>CVE-2026-13221</td>
         <td>CRITICAL</td>
         <td>5.36.0-7+deb12u2</td>
-        <td></td>
+        <td>5.36.0-7+deb12u4</td>
     </tr>
     <tr>
         <td><code>perl-modules-5.36</code></td>
         <td>CVE-2026-42496</td>
         <td>CRITICAL</td>
         <td>5.36.0-7+deb12u2</td>
-        <td></td>
+        <td>5.36.0-7+deb12u4</td>
     </tr>
     <tr>
         <td><code>perl-modules-5.36</code></td>
         <td>CVE-2026-8376</td>
         <td>CRITICAL</td>
         <td>5.36.0-7+deb12u2</td>
-        <td></td>
+        <td>5.36.0-7+deb12u4</td>
     </tr>
     <tr>
         <td><code>perl-modules-5.36</code></td>
@@ -1191,28 +1555,28 @@
         <td>CVE-2026-42497</td>
         <td>HIGH</td>
         <td>5.36.0-7+deb12u2</td>
-        <td></td>
+        <td>5.36.0-7+deb12u4</td>
     </tr>
     <tr>
         <td><code>perl-modules-5.36</code></td>
         <td>CVE-2026-48962</td>
         <td>HIGH</td>
         <td>5.36.0-7+deb12u2</td>
-        <td></td>
+        <td>5.36.0-7+deb12u4</td>
     </tr>
     <tr>
         <td><code>perl-modules-5.36</code></td>
         <td>CVE-2026-57432</td>
         <td>HIGH</td>
         <td>5.36.0-7+deb12u2</td>
-        <td></td>
+        <td>5.36.0-7+deb12u4</td>
     </tr>
     <tr>
         <td><code>perl-modules-5.36</code></td>
         <td>CVE-2026-57433</td>
         <td>HIGH</td>
         <td>5.36.0-7+deb12u2</td>
-        <td></td>
+        <td>5.36.0-7+deb12u4</td>
     </tr>
     <tr>
         <td><code>perl-modules-5.36</code></td>
@@ -1247,35 +1611,35 @@
         <td>CVE-2025-69534</td>
         <td>HIGH</td>
         <td>3.11.2-6+deb12u6</td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><code>python3.11</code></td>
-        <td>CVE-2026-11940</td>
-        <td>HIGH</td>
-        <td>3.11.2-6+deb12u6</td>
-        <td></td>
+        <td>3.11.2-6+deb12u9</td>
     </tr>
     <tr>
         <td><code>python3.11</code></td>
         <td>CVE-2026-15308</td>
         <td>HIGH</td>
         <td>3.11.2-6+deb12u6</td>
-        <td></td>
+        <td>3.11.2-6+deb12u9</td>
+    </tr>
+    <tr>
+        <td><code>python3.11</code></td>
+        <td>CVE-2026-19445</td>
+        <td>HIGH</td>
+        <td>3.11.2-6+deb12u6</td>
+        <td>3.11.2-6+deb12u9</td>
     </tr>
     <tr>
         <td><code>python3.11</code></td>
         <td>CVE-2026-19553</td>
         <td>HIGH</td>
         <td>3.11.2-6+deb12u6</td>
-        <td></td>
+        <td>3.11.2-6+deb12u9</td>
     </tr>
     <tr>
         <td><code>python3.11</code></td>
         <td>CVE-2026-3644</td>
         <td>HIGH</td>
         <td>3.11.2-6+deb12u6</td>
-        <td></td>
+        <td>3.11.2-6+deb12u8</td>
     </tr>
     <tr>
         <td><code>python3.11</code></td>
@@ -1303,7 +1667,7 @@
         <td>CVE-2026-8328</td>
         <td>HIGH</td>
         <td>3.11.2-6+deb12u6</td>
-        <td></td>
+        <td>3.11.2-6+deb12u9</td>
     </tr>
     <tr>
         <td><code>python3.11-minimal</code></td>
@@ -1317,35 +1681,35 @@
         <td>CVE-2025-69534</td>
         <td>HIGH</td>
         <td>3.11.2-6+deb12u6</td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><code>python3.11-minimal</code></td>
-        <td>CVE-2026-11940</td>
-        <td>HIGH</td>
-        <td>3.11.2-6+deb12u6</td>
-        <td></td>
+        <td>3.11.2-6+deb12u9</td>
     </tr>
     <tr>
         <td><code>python3.11-minimal</code></td>
         <td>CVE-2026-15308</td>
         <td>HIGH</td>
         <td>3.11.2-6+deb12u6</td>
-        <td></td>
+        <td>3.11.2-6+deb12u9</td>
+    </tr>
+    <tr>
+        <td><code>python3.11-minimal</code></td>
+        <td>CVE-2026-19445</td>
+        <td>HIGH</td>
+        <td>3.11.2-6+deb12u6</td>
+        <td>3.11.2-6+deb12u9</td>
     </tr>
     <tr>
         <td><code>python3.11-minimal</code></td>
         <td>CVE-2026-19553</td>
         <td>HIGH</td>
         <td>3.11.2-6+deb12u6</td>
-        <td></td>
+        <td>3.11.2-6+deb12u9</td>
     </tr>
     <tr>
         <td><code>python3.11-minimal</code></td>
         <td>CVE-2026-3644</td>
         <td>HIGH</td>
         <td>3.11.2-6+deb12u6</td>
-        <td></td>
+        <td>3.11.2-6+deb12u8</td>
     </tr>
     <tr>
         <td><code>python3.11-minimal</code></td>
@@ -1373,77 +1737,21 @@
         <td>CVE-2026-8328</td>
         <td>HIGH</td>
         <td>3.11.2-6+deb12u6</td>
-        <td></td>
+        <td>3.11.2-6+deb12u9</td>
     </tr>
     <tr>
         <td><code>util-linux</code></td>
         <td>CVE-2026-53613</td>
         <td>HIGH</td>
         <td>2.38.1-5+deb12u3</td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><code>util-linux</code></td>
-        <td>CVE-2026-76642</td>
-        <td>HIGH</td>
-        <td>2.38.1-5+deb12u3</td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><code>util-linux</code></td>
-        <td>CVE-2026-78408</td>
-        <td>HIGH</td>
-        <td>2.38.1-5+deb12u3</td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><code>util-linux</code></td>
-        <td>CVE-2026-78409</td>
-        <td>HIGH</td>
-        <td>2.38.1-5+deb12u3</td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><code>util-linux</code></td>
-        <td>CVE-2026-78410</td>
-        <td>HIGH</td>
-        <td>2.38.1-5+deb12u3</td>
-        <td></td>
+        <td>2.38.1-5+deb12u4</td>
     </tr>
     <tr>
         <td><code>util-linux-extra</code></td>
         <td>CVE-2026-53613</td>
         <td>HIGH</td>
         <td>2.38.1-5+deb12u3</td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><code>util-linux-extra</code></td>
-        <td>CVE-2026-76642</td>
-        <td>HIGH</td>
-        <td>2.38.1-5+deb12u3</td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><code>util-linux-extra</code></td>
-        <td>CVE-2026-78408</td>
-        <td>HIGH</td>
-        <td>2.38.1-5+deb12u3</td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><code>util-linux-extra</code></td>
-        <td>CVE-2026-78409</td>
-        <td>HIGH</td>
-        <td>2.38.1-5+deb12u3</td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><code>util-linux-extra</code></td>
-        <td>CVE-2026-78410</td>
-        <td>HIGH</td>
-        <td>2.38.1-5+deb12u3</td>
-        <td></td>
+        <td>2.38.1-5+deb12u4</td>
     </tr>
     <tr>
         <td><code>zlib1g</code></td>
@@ -1452,10 +1760,17 @@
         <td>1:1.2.13.dfsg-1</td>
         <td></td>
     </tr>
+    <tr>
+        <td><code>zlib1g</code></td>
+        <td>CVE-2026-85091</td>
+        <td>HIGH</td>
+        <td>1:1.2.13.dfsg-1</td>
+        <td>1:1.2.13.dfsg-1+deb12u1</td>
+    </tr>
 </table>
 <h4>No Misconfigurations found</h4>
 <h3>Target <code>Python</code></h3>
-<h4>Vulnerabilities (23)</h4>
+<h4>Vulnerabilities (41)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -1473,6 +1788,83 @@
     </tr>
     <tr>
         <td><code>aiohttp</code></td>
+        <td>CVE-2026-111064</td>
+        <td>HIGH</td>
+        <td>3.12.12</td>
+        <td>3.14.4</td>
+    </tr>
+    <tr>
+        <td><code>aiohttp</code></td>
+        <td>CVE-2026-111066</td>
+        <td>HIGH</td>
+        <td>3.12.12</td>
+        <td>3.14.4</td>
+    </tr>
+    <tr>
+        <td><code>aiohttp</code></td>
+        <td>CVE-2026-123817</td>
+        <td>HIGH</td>
+        <td>3.12.12</td>
+        <td>3.14.4</td>
+    </tr>
+    <tr>
+        <td><code>aiohttp</code></td>
+        <td>CVE-2026-128124</td>
+        <td>HIGH</td>
+        <td>3.12.12</td>
+        <td>3.14.4</td>
+    </tr>
+    <tr>
+        <td><code>aiohttp</code></td>
+        <td>CVE-2026-128126</td>
+        <td>HIGH</td>
+        <td>3.12.12</td>
+        <td>3.14.4</td>
+    </tr>
+    <tr>
+        <td><code>aiohttp</code></td>
+        <td>CVE-2026-128127</td>
+        <td>HIGH</td>
+        <td>3.12.12</td>
+        <td>3.14.4</td>
+    </tr>
+    <tr>
+        <td><code>aiohttp</code></td>
+        <td>CVE-2026-128128</td>
+        <td>HIGH</td>
+        <td>3.12.12</td>
+        <td>3.14.4</td>
+    </tr>
+    <tr>
+        <td><code>aiohttp</code></td>
+        <td>CVE-2026-128129</td>
+        <td>HIGH</td>
+        <td>3.12.12</td>
+        <td>3.14.4</td>
+    </tr>
+    <tr>
+        <td><code>aiohttp</code></td>
+        <td>CVE-2026-128130</td>
+        <td>HIGH</td>
+        <td>3.12.12</td>
+        <td>3.14.4</td>
+    </tr>
+    <tr>
+        <td><code>aiohttp</code></td>
+        <td>CVE-2026-128131</td>
+        <td>HIGH</td>
+        <td>3.12.12</td>
+        <td>3.14.4</td>
+    </tr>
+    <tr>
+        <td><code>aiohttp</code></td>
+        <td>CVE-2026-128132</td>
+        <td>HIGH</td>
+        <td>3.12.12</td>
+        <td>3.14.4</td>
+    </tr>
+    <tr>
+        <td><code>aiohttp</code></td>
         <td>CVE-2026-69244</td>
         <td>HIGH</td>
         <td>3.12.12</td>
@@ -1486,11 +1878,53 @@
         <td>4.14.2</td>
     </tr>
     <tr>
+        <td><code>certifi</code></td>
+        <td>CVE-2026-144304</td>
+        <td>CRITICAL</td>
+        <td>2025.1.31</td>
+        <td>2026.10.18</td>
+    </tr>
+    <tr>
         <td><code>ecdsa</code></td>
         <td>CVE-2024-23342</td>
         <td>HIGH</td>
         <td>0.19.0</td>
         <td></td>
+    </tr>
+    <tr>
+        <td><code>oauthlib</code></td>
+        <td>CVE-2026-118669</td>
+        <td>HIGH</td>
+        <td>3.2.2</td>
+        <td>4.0.0</td>
+    </tr>
+    <tr>
+        <td><code>pyasn1</code></td>
+        <td>CVE-2026-119194</td>
+        <td>HIGH</td>
+        <td>0.4.6</td>
+        <td>0.6.5</td>
+    </tr>
+    <tr>
+        <td><code>pyasn1</code></td>
+        <td>CVE-2026-119195</td>
+        <td>HIGH</td>
+        <td>0.4.6</td>
+        <td>0.6.5</td>
+    </tr>
+    <tr>
+        <td><code>pyasn1</code></td>
+        <td>CVE-2026-119196</td>
+        <td>HIGH</td>
+        <td>0.4.6</td>
+        <td>0.6.5</td>
+    </tr>
+    <tr>
+        <td><code>pyasn1</code></td>
+        <td>CVE-2026-119197</td>
+        <td>HIGH</td>
+        <td>0.4.6</td>
+        <td>0.6.5</td>
     </tr>
     <tr>
         <td><code>pyasn1</code></td>
@@ -1519,6 +1953,13 @@
         <td>HIGH</td>
         <td>0.4.6</td>
         <td>0.6.4</td>
+    </tr>
+    <tr>
+        <td><code>python-jose</code></td>
+        <td>CVE-2026-85394</td>
+        <td>CRITICAL</td>
+        <td>3.4.0</td>
+        <td></td>
     </tr>
     <tr>
         <td><code>python-multipart</code></td>
@@ -1628,7 +2069,7 @@
 </table>
 <h4>No Misconfigurations found</h4>
 <h3>Target <code>usr/local/bin/kubectl</code></h3>
-<h4>Vulnerabilities (32)</h4>
+<h4>Vulnerabilities (39)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -1677,7 +2118,7 @@
         <td>CVE-2026-39821</td>
         <td>HIGH</td>
         <td>v0.26.0</td>
-        <td>0.55.0</td>
+        <td>0.57.0</td>
     </tr>
     <tr>
         <td><code>golang.org/x/net</code></td>
@@ -1687,11 +2128,32 @@
         <td>0.56.0</td>
     </tr>
     <tr>
+        <td><code>golang.org/x/net</code></td>
+        <td>CVE-2026-78661</td>
+        <td>HIGH</td>
+        <td>v0.26.0</td>
+        <td>0.62.0</td>
+    </tr>
+    <tr>
+        <td><code>golang.org/x/net</code></td>
+        <td>CVE-2026-78669</td>
+        <td>HIGH</td>
+        <td>v0.26.0</td>
+        <td>0.60.0</td>
+    </tr>
+    <tr>
         <td><code>golang.org/x/oauth2</code></td>
         <td>CVE-2025-22868</td>
         <td>HIGH</td>
         <td>v0.21.0</td>
         <td>0.27.0</td>
+    </tr>
+    <tr>
+        <td><code>golang.org/x/text</code></td>
+        <td>CVE-2026-56851</td>
+        <td>HIGH</td>
+        <td>v0.16.0</td>
+        <td>0.41.0</td>
     </tr>
     <tr>
         <td><code>golang.org/x/text</code></td>
@@ -1727,6 +2189,13 @@
         <td>HIGH</td>
         <td>v1.22.5</td>
         <td>1.24.11, 1.25.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-111943</td>
+        <td>HIGH</td>
+        <td>v1.22.5</td>
+        <td>1.26.10, 1.27.3</td>
     </tr>
     <tr>
         <td><code>stdlib</code></td>
@@ -1861,6 +2330,27 @@
         <td>v1.22.5</td>
         <td>1.25.13, 1.26.6, 1.27.0-rc.3</td>
     </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-78667</td>
+        <td>HIGH</td>
+        <td>v1.22.5</td>
+        <td>1.26.9, 1.27.2</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-78669</td>
+        <td>HIGH</td>
+        <td>v1.22.5</td>
+        <td>1.26.9, 1.27.2</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97031</td>
+        <td>HIGH</td>
+        <td>v1.22.5</td>
+        <td>1.26.9, 1.27.2</td>
+    </tr>
 </table>
 <h4>No Misconfigurations found</h4>
 <h2>Image <code>docker.io/dserio83/velero-ui:0.3.1</code></h2>
@@ -1920,7 +2410,7 @@
 </table>
 <h4>No Misconfigurations found</h4>
 <h3>Target <code>Node.js</code></h3>
-<h4>Vulnerabilities (56)</h4>
+<h4>Vulnerabilities (74)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -1980,10 +2470,24 @@
     </tr>
     <tr>
         <td><code>cross-spawn</code></td>
+        <td>CVE-2026-137199</td>
+        <td>CRITICAL</td>
+        <td>7.0.3</td>
+        <td>7.1.0, 6.0.7</td>
+    </tr>
+    <tr>
+        <td><code>cross-spawn</code></td>
         <td>CVE-2024-21538</td>
         <td>HIGH</td>
         <td>7.0.3</td>
         <td>7.0.5, 6.0.6</td>
+    </tr>
+    <tr>
+        <td><code>cross-spawn</code></td>
+        <td>CVE-2026-137197</td>
+        <td>HIGH</td>
+        <td>7.0.3</td>
+        <td>7.1.1, 6.0.8</td>
     </tr>
     <tr>
         <td><code>fast-uri</code></td>
@@ -2047,13 +2551,6 @@
         <td>HIGH</td>
         <td>10.3.10</td>
         <td>11.1.0, 10.5.0</td>
-    </tr>
-    <tr>
-        <td><code>http-cache-semantics</code></td>
-        <td>CVE-2026-93748</td>
-        <td>HIGH</td>
-        <td>4.1.1</td>
-        <td></td>
     </tr>
     <tr>
         <td><code>ip</code></td>
@@ -2120,6 +2617,13 @@
     </tr>
     <tr>
         <td><code>next</code></td>
+        <td>GHSA-2464-fhr4-w9xw</td>
+        <td>CRITICAL</td>
+        <td>15.2.3</td>
+        <td>15.5.28, 16.4.1</td>
+    </tr>
+    <tr>
+        <td><code>next</code></td>
         <td>GHSA-2xp9-vwfh-vxw4</td>
         <td>CRITICAL</td>
         <td>15.2.3</td>
@@ -2180,6 +2684,13 @@
         <td>HIGH</td>
         <td>15.2.3</td>
         <td>15.5.21, 16.2.11</td>
+    </tr>
+    <tr>
+        <td><code>next</code></td>
+        <td>CVE-2026-94482</td>
+        <td>HIGH</td>
+        <td>15.2.3</td>
+        <td>15.5.28, 16.4.1</td>
     </tr>
     <tr>
         <td><code>next</code></td>
@@ -2252,6 +2763,13 @@
         <td>0.35.4</td>
     </tr>
     <tr>
+        <td><code>sharp</code></td>
+        <td>GHSA-wq5f-xc86-pv6w</td>
+        <td>HIGH</td>
+        <td>0.33.5</td>
+        <td>0.35.5</td>
+    </tr>
+    <tr>
         <td><code>sigstore</code></td>
         <td>CVE-2026-48815</td>
         <td>HIGH</td>
@@ -2259,11 +2777,109 @@
         <td>4.1.1</td>
     </tr>
     <tr>
+        <td><code>source-map-js</code></td>
+        <td>CVE-2026-93749</td>
+        <td>HIGH</td>
+        <td>1.2.1</td>
+        <td>1.2.2</td>
+    </tr>
+    <tr>
         <td><code>tar</code></td>
         <td>CVE-2026-59873</td>
         <td>CRITICAL</td>
         <td>6.2.0</td>
         <td>7.5.19</td>
+    </tr>
+    <tr>
+        <td><code>tar</code></td>
+        <td>CVE-2026-140118</td>
+        <td>HIGH</td>
+        <td>6.2.0</td>
+        <td>8.0.0</td>
+    </tr>
+    <tr>
+        <td><code>tar</code></td>
+        <td>CVE-2026-140119</td>
+        <td>HIGH</td>
+        <td>6.2.0</td>
+        <td>8.0.0</td>
+    </tr>
+    <tr>
+        <td><code>tar</code></td>
+        <td>CVE-2026-140229</td>
+        <td>HIGH</td>
+        <td>6.2.0</td>
+        <td>8.0.0</td>
+    </tr>
+    <tr>
+        <td><code>tar</code></td>
+        <td>CVE-2026-140230</td>
+        <td>HIGH</td>
+        <td>6.2.0</td>
+        <td>8.0.0</td>
+    </tr>
+    <tr>
+        <td><code>tar</code></td>
+        <td>CVE-2026-140231</td>
+        <td>HIGH</td>
+        <td>6.2.0</td>
+        <td>8.0.0</td>
+    </tr>
+    <tr>
+        <td><code>tar</code></td>
+        <td>CVE-2026-140234</td>
+        <td>HIGH</td>
+        <td>6.2.0</td>
+        <td>8.0.0</td>
+    </tr>
+    <tr>
+        <td><code>tar</code></td>
+        <td>CVE-2026-140236</td>
+        <td>HIGH</td>
+        <td>6.2.0</td>
+        <td>8.0.0</td>
+    </tr>
+    <tr>
+        <td><code>tar</code></td>
+        <td>CVE-2026-140238</td>
+        <td>HIGH</td>
+        <td>6.2.0</td>
+        <td>8.0.0</td>
+    </tr>
+    <tr>
+        <td><code>tar</code></td>
+        <td>CVE-2026-140239</td>
+        <td>HIGH</td>
+        <td>6.2.0</td>
+        <td>8.0.0</td>
+    </tr>
+    <tr>
+        <td><code>tar</code></td>
+        <td>CVE-2026-140240</td>
+        <td>HIGH</td>
+        <td>6.2.0</td>
+        <td>8.0.2</td>
+    </tr>
+    <tr>
+        <td><code>tar</code></td>
+        <td>CVE-2026-140244</td>
+        <td>HIGH</td>
+        <td>6.2.0</td>
+        <td>8.0.0</td>
+    </tr>
+    <tr>
+        <td><code>tar</code></td>
+        <td>CVE-2026-140246</td>
+        <td>HIGH</td>
+        <td>6.2.0</td>
+        <td>8.0.0</td>
+    </tr>
+    <tr>
+        <td><code>tar</code></td>
+        <td>CVE-2026-140247</td>
+        <td>HIGH</td>
+        <td>6.2.0</td>
+        <td>8.0.0</td>
     </tr>
     <tr>
         <td><code>tar</code></td>
@@ -2324,7 +2940,7 @@
 </table>
 <h4>No Misconfigurations found</h4>
 <h3>Target <code>app/node_modules/@esbuild/linux-x64/bin/esbuild</code></h3>
-<h4>Vulnerabilities (22)</h4>
+<h4>Vulnerabilities (26)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -2353,6 +2969,13 @@
         <td>HIGH</td>
         <td>v1.23.7</td>
         <td>1.24.11, 1.25.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-111943</td>
+        <td>HIGH</td>
+        <td>v1.23.7</td>
+        <td>1.26.10, 1.27.3</td>
     </tr>
     <tr>
         <td><code>stdlib</code></td>
@@ -2487,12 +3110,33 @@
         <td>v1.23.7</td>
         <td>1.25.13, 1.26.6, 1.27.0-rc.3</td>
     </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-78667</td>
+        <td>HIGH</td>
+        <td>v1.23.7</td>
+        <td>1.26.9, 1.27.2</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-78669</td>
+        <td>HIGH</td>
+        <td>v1.23.7</td>
+        <td>1.26.9, 1.27.2</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97031</td>
+        <td>HIGH</td>
+        <td>v1.23.7</td>
+        <td>1.26.9, 1.27.2</td>
+    </tr>
 </table>
 <h4>No Misconfigurations found</h4>
 <h2>Image <code>docker.io/dserio83/velero-watchdog:0.1.8</code></h2>
 
 <h3>Target <code>docker.io/dserio83/velero-watchdog:0.1.8 (debian 12.10)</code></h3>
-<h4>Vulnerabilities (168)</h4>
+<h4>Vulnerabilities (213)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -2502,39 +3146,18 @@
         <th>Fixed Version</th>
     </tr>
     <tr>
+        <td><code>apt</code></td>
+        <td>CVE-2026-109518</td>
+        <td>HIGH</td>
+        <td>2.6.1</td>
+        <td>2.6.2</td>
+    </tr>
+    <tr>
         <td><code>bsdutils</code></td>
         <td>CVE-2026-53613</td>
         <td>HIGH</td>
         <td>1:2.38.1-5+deb12u3</td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><code>bsdutils</code></td>
-        <td>CVE-2026-76642</td>
-        <td>HIGH</td>
-        <td>1:2.38.1-5+deb12u3</td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><code>bsdutils</code></td>
-        <td>CVE-2026-78408</td>
-        <td>HIGH</td>
-        <td>1:2.38.1-5+deb12u3</td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><code>bsdutils</code></td>
-        <td>CVE-2026-78409</td>
-        <td>HIGH</td>
-        <td>1:2.38.1-5+deb12u3</td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><code>bsdutils</code></td>
-        <td>CVE-2026-78410</td>
-        <td>HIGH</td>
-        <td>1:2.38.1-5+deb12u3</td>
-        <td></td>
+        <td>2.38.1-5+deb12u4</td>
     </tr>
     <tr>
         <td><code>curl</code></td>
@@ -2593,6 +3216,27 @@
         <td>1:2.39.5-0+deb12u3</td>
     </tr>
     <tr>
+        <td><code>git</code></td>
+        <td>CVE-2026-105437</td>
+        <td>HIGH</td>
+        <td>1:2.39.5-0+deb12u2</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>git</code></td>
+        <td>CVE-2026-111760</td>
+        <td>HIGH</td>
+        <td>1:2.39.5-0+deb12u2</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>git</code></td>
+        <td>CVE-2026-114466</td>
+        <td>HIGH</td>
+        <td>1:2.39.5-0+deb12u2</td>
+        <td></td>
+    </tr>
+    <tr>
         <td><code>git-man</code></td>
         <td>CVE-2025-48384</td>
         <td>HIGH</td>
@@ -2605,6 +3249,27 @@
         <td>HIGH</td>
         <td>1:2.39.5-0+deb12u2</td>
         <td>1:2.39.5-0+deb12u3</td>
+    </tr>
+    <tr>
+        <td><code>git-man</code></td>
+        <td>CVE-2026-105437</td>
+        <td>HIGH</td>
+        <td>1:2.39.5-0+deb12u2</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>git-man</code></td>
+        <td>CVE-2026-111760</td>
+        <td>HIGH</td>
+        <td>1:2.39.5-0+deb12u2</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>git-man</code></td>
+        <td>CVE-2026-114466</td>
+        <td>HIGH</td>
+        <td>1:2.39.5-0+deb12u2</td>
+        <td></td>
     </tr>
     <tr>
         <td><code>gpgv</code></td>
@@ -2628,39 +3293,39 @@
         <td></td>
     </tr>
     <tr>
+        <td><code>libapt-pkg6.0</code></td>
+        <td>CVE-2026-109518</td>
+        <td>HIGH</td>
+        <td>2.6.1</td>
+        <td>2.6.2</td>
+    </tr>
+    <tr>
         <td><code>libblkid1</code></td>
         <td>CVE-2026-53613</td>
         <td>HIGH</td>
         <td>2.38.1-5+deb12u3</td>
-        <td></td>
+        <td>2.38.1-5+deb12u4</td>
     </tr>
     <tr>
-        <td><code>libblkid1</code></td>
-        <td>CVE-2026-76642</td>
-        <td>HIGH</td>
-        <td>2.38.1-5+deb12u3</td>
-        <td></td>
+        <td><code>libbrotli1</code></td>
+        <td>CVE-2026-111497</td>
+        <td>CRITICAL</td>
+        <td>1.0.9-2+b6</td>
+        <td>1.0.9-2+deb12u1</td>
     </tr>
     <tr>
-        <td><code>libblkid1</code></td>
-        <td>CVE-2026-78408</td>
+        <td><code>libc-bin</code></td>
+        <td>CVE-2026-136270</td>
         <td>HIGH</td>
-        <td>2.38.1-5+deb12u3</td>
-        <td></td>
+        <td>2.36-9+deb12u10</td>
+        <td>2.36-9+deb12u15</td>
     </tr>
     <tr>
-        <td><code>libblkid1</code></td>
-        <td>CVE-2026-78409</td>
+        <td><code>libc6</code></td>
+        <td>CVE-2026-136270</td>
         <td>HIGH</td>
-        <td>2.38.1-5+deb12u3</td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><code>libblkid1</code></td>
-        <td>CVE-2026-78410</td>
-        <td>HIGH</td>
-        <td>2.38.1-5+deb12u3</td>
-        <td></td>
+        <td>2.36-9+deb12u10</td>
+        <td>2.36-9+deb12u15</td>
     </tr>
     <tr>
         <td><code>libcap2</code></td>
@@ -2772,7 +3437,42 @@
         <td>CVE-2025-59375</td>
         <td>HIGH</td>
         <td>2.5.0-1+deb12u1</td>
-        <td>2.5.0-1+deb12u4</td>
+        <td>2.5.0-1+deb12u5</td>
+    </tr>
+    <tr>
+        <td><code>libexpat1</code></td>
+        <td>CVE-2026-113351</td>
+        <td>HIGH</td>
+        <td>2.5.0-1+deb12u1</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libexpat1</code></td>
+        <td>CVE-2026-115506</td>
+        <td>HIGH</td>
+        <td>2.5.0-1+deb12u1</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libexpat1</code></td>
+        <td>CVE-2026-117610</td>
+        <td>HIGH</td>
+        <td>2.5.0-1+deb12u1</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libexpat1</code></td>
+        <td>CVE-2026-118370</td>
+        <td>HIGH</td>
+        <td>2.5.0-1+deb12u1</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libexpat1</code></td>
+        <td>CVE-2026-137992</td>
+        <td>HIGH</td>
+        <td>2.5.0-1+deb12u1</td>
+        <td></td>
     </tr>
     <tr>
         <td><code>libexpat1</code></td>
@@ -2801,6 +3501,13 @@
         <td>HIGH</td>
         <td>2.5.0-1+deb12u1</td>
         <td>2.5.0-1+deb12u3</td>
+    </tr>
+    <tr>
+        <td><code>libexpat1</code></td>
+        <td>CVE-2026-77214</td>
+        <td>HIGH</td>
+        <td>2.5.0-1+deb12u1</td>
+        <td>2.5.0-1+deb12u5</td>
     </tr>
     <tr>
         <td><code>libexpat1</code></td>
@@ -2860,6 +3567,90 @@
     </tr>
     <tr>
         <td><code>libgssapi-krb5-2</code></td>
+        <td>CVE-2026-107364</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u2</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libgssapi-krb5-2</code></td>
+        <td>CVE-2026-112315</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u2</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libgssapi-krb5-2</code></td>
+        <td>CVE-2026-112316</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u2</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libgssapi-krb5-2</code></td>
+        <td>CVE-2026-112317</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u2</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libgssapi-krb5-2</code></td>
+        <td>CVE-2026-112318</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u2</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libgssapi-krb5-2</code></td>
+        <td>CVE-2026-112319</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u2</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libgssapi-krb5-2</code></td>
+        <td>CVE-2026-112320</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u2</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libgssapi-krb5-2</code></td>
+        <td>CVE-2026-112321</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u2</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libgssapi-krb5-2</code></td>
+        <td>CVE-2026-112322</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u2</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libgssapi-krb5-2</code></td>
+        <td>CVE-2026-112323</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u2</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libgssapi-krb5-2</code></td>
+        <td>CVE-2026-118380</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u2</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libgssapi-krb5-2</code></td>
+        <td>CVE-2026-119079</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u2</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libgssapi-krb5-2</code></td>
         <td>CVE-2026-40355</td>
         <td>HIGH</td>
         <td>1.20.1-2+deb12u2</td>
@@ -2873,6 +3664,104 @@
         <td>1.20.1-2+deb12u5</td>
     </tr>
     <tr>
+        <td><code>libgssapi-krb5-2</code></td>
+        <td>CVE-2026-71199</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u2</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libgssapi-krb5-2</code></td>
+        <td>CVE-2026-71200</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u2</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libk5crypto3</code></td>
+        <td>CVE-2026-107364</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u2</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libk5crypto3</code></td>
+        <td>CVE-2026-112315</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u2</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libk5crypto3</code></td>
+        <td>CVE-2026-112316</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u2</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libk5crypto3</code></td>
+        <td>CVE-2026-112317</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u2</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libk5crypto3</code></td>
+        <td>CVE-2026-112318</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u2</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libk5crypto3</code></td>
+        <td>CVE-2026-112319</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u2</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libk5crypto3</code></td>
+        <td>CVE-2026-112320</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u2</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libk5crypto3</code></td>
+        <td>CVE-2026-112321</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u2</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libk5crypto3</code></td>
+        <td>CVE-2026-112322</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u2</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libk5crypto3</code></td>
+        <td>CVE-2026-112323</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u2</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libk5crypto3</code></td>
+        <td>CVE-2026-118380</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u2</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libk5crypto3</code></td>
+        <td>CVE-2026-119079</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u2</td>
+        <td></td>
+    </tr>
+    <tr>
         <td><code>libk5crypto3</code></td>
         <td>CVE-2026-40355</td>
         <td>HIGH</td>
@@ -2885,6 +3774,104 @@
         <td>HIGH</td>
         <td>1.20.1-2+deb12u2</td>
         <td>1.20.1-2+deb12u5</td>
+    </tr>
+    <tr>
+        <td><code>libk5crypto3</code></td>
+        <td>CVE-2026-71199</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u2</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libk5crypto3</code></td>
+        <td>CVE-2026-71200</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u2</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libkrb5-3</code></td>
+        <td>CVE-2026-107364</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u2</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libkrb5-3</code></td>
+        <td>CVE-2026-112315</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u2</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libkrb5-3</code></td>
+        <td>CVE-2026-112316</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u2</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libkrb5-3</code></td>
+        <td>CVE-2026-112317</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u2</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libkrb5-3</code></td>
+        <td>CVE-2026-112318</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u2</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libkrb5-3</code></td>
+        <td>CVE-2026-112319</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u2</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libkrb5-3</code></td>
+        <td>CVE-2026-112320</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u2</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libkrb5-3</code></td>
+        <td>CVE-2026-112321</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u2</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libkrb5-3</code></td>
+        <td>CVE-2026-112322</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u2</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libkrb5-3</code></td>
+        <td>CVE-2026-112323</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u2</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libkrb5-3</code></td>
+        <td>CVE-2026-118380</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u2</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libkrb5-3</code></td>
+        <td>CVE-2026-119079</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u2</td>
+        <td></td>
     </tr>
     <tr>
         <td><code>libkrb5-3</code></td>
@@ -2901,6 +3888,104 @@
         <td>1.20.1-2+deb12u5</td>
     </tr>
     <tr>
+        <td><code>libkrb5-3</code></td>
+        <td>CVE-2026-71199</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u2</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libkrb5-3</code></td>
+        <td>CVE-2026-71200</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u2</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libkrb5support0</code></td>
+        <td>CVE-2026-107364</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u2</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libkrb5support0</code></td>
+        <td>CVE-2026-112315</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u2</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libkrb5support0</code></td>
+        <td>CVE-2026-112316</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u2</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libkrb5support0</code></td>
+        <td>CVE-2026-112317</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u2</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libkrb5support0</code></td>
+        <td>CVE-2026-112318</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u2</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libkrb5support0</code></td>
+        <td>CVE-2026-112319</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u2</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libkrb5support0</code></td>
+        <td>CVE-2026-112320</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u2</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libkrb5support0</code></td>
+        <td>CVE-2026-112321</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u2</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libkrb5support0</code></td>
+        <td>CVE-2026-112322</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u2</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libkrb5support0</code></td>
+        <td>CVE-2026-112323</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u2</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libkrb5support0</code></td>
+        <td>CVE-2026-118380</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u2</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libkrb5support0</code></td>
+        <td>CVE-2026-119079</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u2</td>
+        <td></td>
+    </tr>
+    <tr>
         <td><code>libkrb5support0</code></td>
         <td>CVE-2026-40355</td>
         <td>HIGH</td>
@@ -2913,6 +3998,20 @@
         <td>HIGH</td>
         <td>1.20.1-2+deb12u2</td>
         <td>1.20.1-2+deb12u5</td>
+    </tr>
+    <tr>
+        <td><code>libkrb5support0</code></td>
+        <td>CVE-2026-71199</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u2</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libkrb5support0</code></td>
+        <td>CVE-2026-71200</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u2</td>
+        <td></td>
     </tr>
     <tr>
         <td><code>libldap-2.5-0</code></td>
@@ -2926,35 +4025,7 @@
         <td>CVE-2026-53613</td>
         <td>HIGH</td>
         <td>2.38.1-5+deb12u3</td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><code>libmount1</code></td>
-        <td>CVE-2026-76642</td>
-        <td>HIGH</td>
-        <td>2.38.1-5+deb12u3</td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><code>libmount1</code></td>
-        <td>CVE-2026-78408</td>
-        <td>HIGH</td>
-        <td>2.38.1-5+deb12u3</td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><code>libmount1</code></td>
-        <td>CVE-2026-78409</td>
-        <td>HIGH</td>
-        <td>2.38.1-5+deb12u3</td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><code>libmount1</code></td>
-        <td>CVE-2026-78410</td>
-        <td>HIGH</td>
-        <td>2.38.1-5+deb12u3</td>
-        <td></td>
+        <td>2.38.1-5+deb12u4</td>
     </tr>
     <tr>
         <td><code>libncursesw6</code></td>
@@ -2975,28 +4046,28 @@
         <td>CVE-2025-6020</td>
         <td>HIGH</td>
         <td>1.5.2-6+deb12u1</td>
-        <td>1.5.2-6+deb12u2</td>
+        <td>1.5.2-6+deb12u3</td>
     </tr>
     <tr>
         <td><code>libpam-modules-bin</code></td>
         <td>CVE-2025-6020</td>
         <td>HIGH</td>
         <td>1.5.2-6+deb12u1</td>
-        <td>1.5.2-6+deb12u2</td>
+        <td>1.5.2-6+deb12u3</td>
     </tr>
     <tr>
         <td><code>libpam-runtime</code></td>
         <td>CVE-2025-6020</td>
         <td>HIGH</td>
         <td>1.5.2-6+deb12u1</td>
-        <td>1.5.2-6+deb12u2</td>
+        <td>1.5.2-6+deb12u3</td>
     </tr>
     <tr>
         <td><code>libpam0g</code></td>
         <td>CVE-2025-6020</td>
         <td>HIGH</td>
         <td>1.5.2-6+deb12u1</td>
-        <td>1.5.2-6+deb12u2</td>
+        <td>1.5.2-6+deb12u3</td>
     </tr>
     <tr>
         <td><code>libpcre2-8-0</code></td>
@@ -3031,21 +4102,21 @@
         <td>CVE-2026-13221</td>
         <td>CRITICAL</td>
         <td>5.36.0-7+deb12u2</td>
-        <td></td>
+        <td>5.36.0-7+deb12u4</td>
     </tr>
     <tr>
         <td><code>libperl5.36</code></td>
         <td>CVE-2026-42496</td>
         <td>CRITICAL</td>
         <td>5.36.0-7+deb12u2</td>
-        <td></td>
+        <td>5.36.0-7+deb12u4</td>
     </tr>
     <tr>
         <td><code>libperl5.36</code></td>
         <td>CVE-2026-8376</td>
         <td>CRITICAL</td>
         <td>5.36.0-7+deb12u2</td>
-        <td></td>
+        <td>5.36.0-7+deb12u4</td>
     </tr>
     <tr>
         <td><code>libperl5.36</code></td>
@@ -3059,28 +4130,28 @@
         <td>CVE-2026-42497</td>
         <td>HIGH</td>
         <td>5.36.0-7+deb12u2</td>
-        <td></td>
+        <td>5.36.0-7+deb12u4</td>
     </tr>
     <tr>
         <td><code>libperl5.36</code></td>
         <td>CVE-2026-48962</td>
         <td>HIGH</td>
         <td>5.36.0-7+deb12u2</td>
-        <td></td>
+        <td>5.36.0-7+deb12u4</td>
     </tr>
     <tr>
         <td><code>libperl5.36</code></td>
         <td>CVE-2026-57432</td>
         <td>HIGH</td>
         <td>5.36.0-7+deb12u2</td>
-        <td></td>
+        <td>5.36.0-7+deb12u4</td>
     </tr>
     <tr>
         <td><code>libperl5.36</code></td>
         <td>CVE-2026-57433</td>
         <td>HIGH</td>
         <td>5.36.0-7+deb12u2</td>
-        <td></td>
+        <td>5.36.0-7+deb12u4</td>
     </tr>
     <tr>
         <td><code>libperl5.36</code></td>
@@ -3094,35 +4165,7 @@
         <td>CVE-2026-53613</td>
         <td>HIGH</td>
         <td>2.38.1-5+deb12u3</td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><code>libsmartcols1</code></td>
-        <td>CVE-2026-76642</td>
-        <td>HIGH</td>
-        <td>2.38.1-5+deb12u3</td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><code>libsmartcols1</code></td>
-        <td>CVE-2026-78408</td>
-        <td>HIGH</td>
-        <td>2.38.1-5+deb12u3</td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><code>libsmartcols1</code></td>
-        <td>CVE-2026-78409</td>
-        <td>HIGH</td>
-        <td>2.38.1-5+deb12u3</td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><code>libsmartcols1</code></td>
-        <td>CVE-2026-78410</td>
-        <td>HIGH</td>
-        <td>2.38.1-5+deb12u3</td>
-        <td></td>
+        <td>2.38.1-5+deb12u4</td>
     </tr>
     <tr>
         <td><code>libsqlite3-0</code></td>
@@ -3148,6 +4191,20 @@
     <tr>
         <td><code>libsqlite3-0</code></td>
         <td>CVE-2026-11824</td>
+        <td>HIGH</td>
+        <td>3.40.1-2+deb12u1</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libsqlite3-0</code></td>
+        <td>CVE-2026-119373</td>
+        <td>HIGH</td>
+        <td>3.40.1-2+deb12u1</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libsqlite3-0</code></td>
+        <td>CVE-2026-119379</td>
         <td>HIGH</td>
         <td>3.40.1-2+deb12u1</td>
         <td></td>
@@ -3227,7 +4284,7 @@
         <td>CVE-2026-84782</td>
         <td>HIGH</td>
         <td>3.0.15-1~deb12u1</td>
-        <td></td>
+        <td>3.0.22-1~deb12u2</td>
     </tr>
     <tr>
         <td><code>libsystemd0</code></td>
@@ -3255,70 +4312,21 @@
         <td>CVE-2026-53613</td>
         <td>HIGH</td>
         <td>2.38.1-5+deb12u3</td>
-        <td></td>
+        <td>2.38.1-5+deb12u4</td>
     </tr>
     <tr>
-        <td><code>libuuid1</code></td>
-        <td>CVE-2026-76642</td>
+        <td><code>libzstd1</code></td>
+        <td>CVE-2026-124851</td>
         <td>HIGH</td>
-        <td>2.38.1-5+deb12u3</td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><code>libuuid1</code></td>
-        <td>CVE-2026-78408</td>
-        <td>HIGH</td>
-        <td>2.38.1-5+deb12u3</td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><code>libuuid1</code></td>
-        <td>CVE-2026-78409</td>
-        <td>HIGH</td>
-        <td>2.38.1-5+deb12u3</td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><code>libuuid1</code></td>
-        <td>CVE-2026-78410</td>
-        <td>HIGH</td>
-        <td>2.38.1-5+deb12u3</td>
-        <td></td>
+        <td>1.5.4+dfsg2-5</td>
+        <td>1.5.4+dfsg2-5+deb12u1</td>
     </tr>
     <tr>
         <td><code>mount</code></td>
         <td>CVE-2026-53613</td>
         <td>HIGH</td>
         <td>2.38.1-5+deb12u3</td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><code>mount</code></td>
-        <td>CVE-2026-76642</td>
-        <td>HIGH</td>
-        <td>2.38.1-5+deb12u3</td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><code>mount</code></td>
-        <td>CVE-2026-78408</td>
-        <td>HIGH</td>
-        <td>2.38.1-5+deb12u3</td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><code>mount</code></td>
-        <td>CVE-2026-78409</td>
-        <td>HIGH</td>
-        <td>2.38.1-5+deb12u3</td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><code>mount</code></td>
-        <td>CVE-2026-78410</td>
-        <td>HIGH</td>
-        <td>2.38.1-5+deb12u3</td>
-        <td></td>
+        <td>2.38.1-5+deb12u4</td>
     </tr>
     <tr>
         <td><code>ncurses-base</code></td>
@@ -3395,28 +4403,28 @@
         <td>CVE-2026-84782</td>
         <td>HIGH</td>
         <td>3.0.15-1~deb12u1</td>
-        <td></td>
+        <td>3.0.22-1~deb12u2</td>
     </tr>
     <tr>
         <td><code>perl</code></td>
         <td>CVE-2026-13221</td>
         <td>CRITICAL</td>
         <td>5.36.0-7+deb12u2</td>
-        <td></td>
+        <td>5.36.0-7+deb12u4</td>
     </tr>
     <tr>
         <td><code>perl</code></td>
         <td>CVE-2026-42496</td>
         <td>CRITICAL</td>
         <td>5.36.0-7+deb12u2</td>
-        <td></td>
+        <td>5.36.0-7+deb12u4</td>
     </tr>
     <tr>
         <td><code>perl</code></td>
         <td>CVE-2026-8376</td>
         <td>CRITICAL</td>
         <td>5.36.0-7+deb12u2</td>
-        <td></td>
+        <td>5.36.0-7+deb12u4</td>
     </tr>
     <tr>
         <td><code>perl</code></td>
@@ -3430,28 +4438,28 @@
         <td>CVE-2026-42497</td>
         <td>HIGH</td>
         <td>5.36.0-7+deb12u2</td>
-        <td></td>
+        <td>5.36.0-7+deb12u4</td>
     </tr>
     <tr>
         <td><code>perl</code></td>
         <td>CVE-2026-48962</td>
         <td>HIGH</td>
         <td>5.36.0-7+deb12u2</td>
-        <td></td>
+        <td>5.36.0-7+deb12u4</td>
     </tr>
     <tr>
         <td><code>perl</code></td>
         <td>CVE-2026-57432</td>
         <td>HIGH</td>
         <td>5.36.0-7+deb12u2</td>
-        <td></td>
+        <td>5.36.0-7+deb12u4</td>
     </tr>
     <tr>
         <td><code>perl</code></td>
         <td>CVE-2026-57433</td>
         <td>HIGH</td>
         <td>5.36.0-7+deb12u2</td>
-        <td></td>
+        <td>5.36.0-7+deb12u4</td>
     </tr>
     <tr>
         <td><code>perl</code></td>
@@ -3465,21 +4473,21 @@
         <td>CVE-2026-13221</td>
         <td>CRITICAL</td>
         <td>5.36.0-7+deb12u2</td>
-        <td></td>
+        <td>5.36.0-7+deb12u4</td>
     </tr>
     <tr>
         <td><code>perl-base</code></td>
         <td>CVE-2026-42496</td>
         <td>CRITICAL</td>
         <td>5.36.0-7+deb12u2</td>
-        <td></td>
+        <td>5.36.0-7+deb12u4</td>
     </tr>
     <tr>
         <td><code>perl-base</code></td>
         <td>CVE-2026-8376</td>
         <td>CRITICAL</td>
         <td>5.36.0-7+deb12u2</td>
-        <td></td>
+        <td>5.36.0-7+deb12u4</td>
     </tr>
     <tr>
         <td><code>perl-base</code></td>
@@ -3493,28 +4501,28 @@
         <td>CVE-2026-42497</td>
         <td>HIGH</td>
         <td>5.36.0-7+deb12u2</td>
-        <td></td>
+        <td>5.36.0-7+deb12u4</td>
     </tr>
     <tr>
         <td><code>perl-base</code></td>
         <td>CVE-2026-48962</td>
         <td>HIGH</td>
         <td>5.36.0-7+deb12u2</td>
-        <td></td>
+        <td>5.36.0-7+deb12u4</td>
     </tr>
     <tr>
         <td><code>perl-base</code></td>
         <td>CVE-2026-57432</td>
         <td>HIGH</td>
         <td>5.36.0-7+deb12u2</td>
-        <td></td>
+        <td>5.36.0-7+deb12u4</td>
     </tr>
     <tr>
         <td><code>perl-base</code></td>
         <td>CVE-2026-57433</td>
         <td>HIGH</td>
         <td>5.36.0-7+deb12u2</td>
-        <td></td>
+        <td>5.36.0-7+deb12u4</td>
     </tr>
     <tr>
         <td><code>perl-base</code></td>
@@ -3528,21 +4536,21 @@
         <td>CVE-2026-13221</td>
         <td>CRITICAL</td>
         <td>5.36.0-7+deb12u2</td>
-        <td></td>
+        <td>5.36.0-7+deb12u4</td>
     </tr>
     <tr>
         <td><code>perl-modules-5.36</code></td>
         <td>CVE-2026-42496</td>
         <td>CRITICAL</td>
         <td>5.36.0-7+deb12u2</td>
-        <td></td>
+        <td>5.36.0-7+deb12u4</td>
     </tr>
     <tr>
         <td><code>perl-modules-5.36</code></td>
         <td>CVE-2026-8376</td>
         <td>CRITICAL</td>
         <td>5.36.0-7+deb12u2</td>
-        <td></td>
+        <td>5.36.0-7+deb12u4</td>
     </tr>
     <tr>
         <td><code>perl-modules-5.36</code></td>
@@ -3556,28 +4564,28 @@
         <td>CVE-2026-42497</td>
         <td>HIGH</td>
         <td>5.36.0-7+deb12u2</td>
-        <td></td>
+        <td>5.36.0-7+deb12u4</td>
     </tr>
     <tr>
         <td><code>perl-modules-5.36</code></td>
         <td>CVE-2026-48962</td>
         <td>HIGH</td>
         <td>5.36.0-7+deb12u2</td>
-        <td></td>
+        <td>5.36.0-7+deb12u4</td>
     </tr>
     <tr>
         <td><code>perl-modules-5.36</code></td>
         <td>CVE-2026-57432</td>
         <td>HIGH</td>
         <td>5.36.0-7+deb12u2</td>
-        <td></td>
+        <td>5.36.0-7+deb12u4</td>
     </tr>
     <tr>
         <td><code>perl-modules-5.36</code></td>
         <td>CVE-2026-57433</td>
         <td>HIGH</td>
         <td>5.36.0-7+deb12u2</td>
-        <td></td>
+        <td>5.36.0-7+deb12u4</td>
     </tr>
     <tr>
         <td><code>perl-modules-5.36</code></td>
@@ -3591,70 +4599,14 @@
         <td>CVE-2026-53613</td>
         <td>HIGH</td>
         <td>2.38.1-5+deb12u3</td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><code>util-linux</code></td>
-        <td>CVE-2026-76642</td>
-        <td>HIGH</td>
-        <td>2.38.1-5+deb12u3</td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><code>util-linux</code></td>
-        <td>CVE-2026-78408</td>
-        <td>HIGH</td>
-        <td>2.38.1-5+deb12u3</td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><code>util-linux</code></td>
-        <td>CVE-2026-78409</td>
-        <td>HIGH</td>
-        <td>2.38.1-5+deb12u3</td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><code>util-linux</code></td>
-        <td>CVE-2026-78410</td>
-        <td>HIGH</td>
-        <td>2.38.1-5+deb12u3</td>
-        <td></td>
+        <td>2.38.1-5+deb12u4</td>
     </tr>
     <tr>
         <td><code>util-linux-extra</code></td>
         <td>CVE-2026-53613</td>
         <td>HIGH</td>
         <td>2.38.1-5+deb12u3</td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><code>util-linux-extra</code></td>
-        <td>CVE-2026-76642</td>
-        <td>HIGH</td>
-        <td>2.38.1-5+deb12u3</td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><code>util-linux-extra</code></td>
-        <td>CVE-2026-78408</td>
-        <td>HIGH</td>
-        <td>2.38.1-5+deb12u3</td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><code>util-linux-extra</code></td>
-        <td>CVE-2026-78409</td>
-        <td>HIGH</td>
-        <td>2.38.1-5+deb12u3</td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><code>util-linux-extra</code></td>
-        <td>CVE-2026-78410</td>
-        <td>HIGH</td>
-        <td>2.38.1-5+deb12u3</td>
-        <td></td>
+        <td>2.38.1-5+deb12u4</td>
     </tr>
     <tr>
         <td><code>wget</code></td>
@@ -3677,10 +4629,17 @@
         <td>1:1.2.13.dfsg-1</td>
         <td></td>
     </tr>
+    <tr>
+        <td><code>zlib1g</code></td>
+        <td>CVE-2026-85091</td>
+        <td>HIGH</td>
+        <td>1:1.2.13.dfsg-1</td>
+        <td>1:1.2.13.dfsg-1+deb12u1</td>
+    </tr>
 </table>
 <h4>No Misconfigurations found</h4>
 <h3>Target <code>Python</code></h3>
-<h4>Vulnerabilities (19)</h4>
+<h4>Vulnerabilities (25)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -3697,11 +4656,53 @@
         <td>4.14.2</td>
     </tr>
     <tr>
+        <td><code>certifi</code></td>
+        <td>CVE-2026-144304</td>
+        <td>CRITICAL</td>
+        <td>2025.1.31</td>
+        <td>2026.10.18</td>
+    </tr>
+    <tr>
         <td><code>h11</code></td>
         <td>CVE-2025-43859</td>
         <td>CRITICAL</td>
         <td>0.14.0</td>
         <td>0.16.0</td>
+    </tr>
+    <tr>
+        <td><code>oauthlib</code></td>
+        <td>CVE-2026-118669</td>
+        <td>HIGH</td>
+        <td>3.2.2</td>
+        <td>4.0.0</td>
+    </tr>
+    <tr>
+        <td><code>pyasn1</code></td>
+        <td>CVE-2026-119194</td>
+        <td>HIGH</td>
+        <td>0.6.1</td>
+        <td>0.6.5</td>
+    </tr>
+    <tr>
+        <td><code>pyasn1</code></td>
+        <td>CVE-2026-119195</td>
+        <td>HIGH</td>
+        <td>0.6.1</td>
+        <td>0.6.5</td>
+    </tr>
+    <tr>
+        <td><code>pyasn1</code></td>
+        <td>CVE-2026-119196</td>
+        <td>HIGH</td>
+        <td>0.6.1</td>
+        <td>0.6.5</td>
+    </tr>
+    <tr>
+        <td><code>pyasn1</code></td>
+        <td>CVE-2026-119197</td>
+        <td>HIGH</td>
+        <td>0.6.1</td>
+        <td>0.6.5</td>
     </tr>
     <tr>
         <td><code>pyasn1</code></td>
