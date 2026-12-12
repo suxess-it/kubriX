@@ -987,7 +987,7 @@
 </table>
 <h4>No Misconfigurations found</h4>
 <h3>Target <code>usr/bin/falcoctl</code></h3>
-<h4>Vulnerabilities (66)</h4>
+<h4>Vulnerabilities (67)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -1030,6 +1030,13 @@
         <td>HIGH</td>
         <td>v4.1.3</td>
         <td>4.1.4</td>
+    </tr>
+    <tr>
+        <td><code>github.com/go-openapi/swag/yamlutils</code></td>
+        <td>CVE-2026-85280</td>
+        <td>HIGH</td>
+        <td>v0.25.4</td>
+        <td>0.27.1</td>
     </tr>
     <tr>
         <td><code>github.com/klauspost/compress</code></td>

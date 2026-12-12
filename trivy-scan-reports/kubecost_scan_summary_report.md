@@ -160,7 +160,7 @@
 </table>
 <h4>No Misconfigurations found</h4>
 <h3>Target <code>go/bin/app</code></h3>
-<h4>Vulnerabilities (26)</h4>
+<h4>Vulnerabilities (27)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -175,6 +175,13 @@
         <td>HIGH</td>
         <td>v4.1.4</td>
         <td>4.1.6</td>
+    </tr>
+    <tr>
+        <td><code>github.com/go-openapi/swag/yamlutils</code></td>
+        <td>CVE-2026-85280</td>
+        <td>HIGH</td>
+        <td>v0.25.5</td>
+        <td>0.27.1</td>
     </tr>
     <tr>
         <td><code>github.com/klauspost/compress</code></td>
@@ -2879,7 +2886,7 @@
 <h2>Image <code>quay.io/prometheus/prometheus:v3.9.1</code></h2>
 
 <h3>Target <code>bin/prometheus</code></h3>
-<h4>Vulnerabilities (55)</h4>
+<h4>Vulnerabilities (56)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -2901,6 +2908,13 @@
         <td>HIGH</td>
         <td>v28.5.2+incompatible</td>
         <td></td>
+    </tr>
+    <tr>
+        <td><code>github.com/go-openapi/swag/yamlutils</code></td>
+        <td>CVE-2026-85280</td>
+        <td>HIGH</td>
+        <td>v0.25.4</td>
+        <td>0.27.1</td>
     </tr>
     <tr>
         <td><code>github.com/klauspost/compress</code></td>
@@ -3276,7 +3290,7 @@
 </table>
 <h4>No Misconfigurations found</h4>
 <h3>Target <code>bin/promtool</code></h3>
-<h4>Vulnerabilities (53)</h4>
+<h4>Vulnerabilities (54)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -3298,6 +3312,13 @@
         <td>HIGH</td>
         <td>v28.5.2+incompatible</td>
         <td></td>
+    </tr>
+    <tr>
+        <td><code>github.com/go-openapi/swag/yamlutils</code></td>
+        <td>CVE-2026-85280</td>
+        <td>HIGH</td>
+        <td>v0.25.4</td>
+        <td>0.27.1</td>
     </tr>
     <tr>
         <td><code>github.com/klauspost/compress</code></td>

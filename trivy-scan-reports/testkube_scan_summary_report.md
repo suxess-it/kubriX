@@ -1029,7 +1029,7 @@
 </table>
 <h4>No Misconfigurations found</h4>
 <h3>Target <code>opt/bitnami/common/bin/minio</code></h3>
-<h4>Vulnerabilities (7)</h4>
+<h4>Vulnerabilities (8)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -1037,6 +1037,13 @@
         <th>Severity</th>
         <th>Installed Version</th>
         <th>Fixed Version</th>
+    </tr>
+    <tr>
+        <td><code>github.com/go-openapi/swag/yamlutils</code></td>
+        <td>CVE-2026-85280</td>
+        <td>HIGH</td>
+        <td>v0.25.4</td>
+        <td>0.27.1</td>
     </tr>
     <tr>
         <td><code>github.com/klauspost/compress</code></td>
