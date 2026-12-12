@@ -58,6 +58,7 @@ jobs:
       clusterTestRequired: ${{ steps.filter.outputs.clusterTestRequired }}
       requested: ${{ steps.request.outputs.requested }}
       kyvernoChanges: ${{ steps.filter.outputs.kyvernoChanges }}
+      automated: ${{ steps.request.outputs.automated }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -154,6 +155,7 @@ jobs:
               current.head.ref.startsWith('sync-upstream-pr-') &&
               labels.includes('upstream-sync') && labels.includes('automerge');
             const automated = current.user.login === 'renovate[bot]' || syncBot;
+            core.setOutput('automated', String(automated));
             // A label request re-runs the existing pull_request run. Its original event
             // payload is unchanged, so read current labels and the new run attempt.
             const requested = labels.includes('run-cluster-tests') &&
@@ -1096,30 +1098,77 @@ jobs:
       - name: Run chainsaw tests
         run: chainsaw test --config platform-apps/charts/kyverno/tests/chainsaw/.chainsaw.yaml platform-apps/charts/kyverno/tests/chainsaw
 
+  # Reports the required "Cluster Test Gate" as a commit status, so that a PR without a
+  # requested cluster test shows as pending (still blocking) instead of failed.
+  # Fork PRs get a read-only token and cannot report statuses, so there this job
+  # itself is the "Cluster Test Gate" check and passes only on success.
   cluster-test-gate:
-    name: Cluster Test Gate
+    name: ${{ github.event.pull_request.head.repo.full_name != github.repository && 'Cluster Test Gate' || 'Cluster Test Decision' }}
     if: ${{ always() && github.event_name == 'pull_request' }}
     needs: [changes, create-kubrix-installer-image, create-cluster]
     runs-on: ubuntu-latest
-    permissions: {}
+    permissions:
+      statuses: write
+      pull-requests: write
+    env:
+      FORK: ${{ github.event.pull_request.head.repo.full_name != github.repository }}
     steps:
-      - name: Require a successful cluster-test decision
+      - id: decide
+        name: Decide the cluster-test state
         env:
           TEST_REQUIRED: ${{ needs.changes.outputs.clusterTestRequired }}
+          REQUESTED: ${{ needs.changes.outputs.requested }}
           CHANGES_RESULT: ${{ needs.changes.result }}
           BUILD_RESULT: ${{ needs.create-kubrix-installer-image.result }}
           CLUSTER_RESULT: ${{ needs.create-cluster.result }}
         run: |
           if [[ "$CHANGES_RESULT" != "success" ]]; then
-            echo "::error::Could not determine whether cluster tests are required."
-            exit 1
+            state=failure description="Could not determine whether cluster tests are required."
+          elif [[ "$TEST_REQUIRED" == "false" ]]; then
+            state=success description="No cluster-test-relevant files changed."
+          elif [[ "$TEST_REQUIRED" == "true" && "$BUILD_RESULT" == "success" && "$CLUSTER_RESULT" == "success" ]]; then
+            state=success description="All configured cluster tests succeeded for this PR revision."
+          elif [[ "$TEST_REQUIRED" == "true" && "$REQUESTED" != "true" ]]; then
+            state=pending description="Waiting for cluster tests. Add the run-cluster-tests label to request a run."
+          else
+            state=failure description="Cluster tests have not succeeded for this PR revision. Add run-cluster-tests to retry."
           fi
-          if [[ "$TEST_REQUIRED" == "false" ]]; then
-            echo "No cluster-test-relevant files changed."
+          echo "$description"
+          echo "state=$state" >> "$GITHUB_OUTPUT"
+          echo "description=$description" >> "$GITHUB_OUTPUT"
+
+      - name: Report the Cluster Test Gate status
+        if: ${{ env.FORK != 'true' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+          STATE: ${{ steps.decide.outputs.state }}
+          DESCRIPTION: ${{ steps.decide.outputs.description }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$SHA" -f context="Cluster Test Gate" \
+            -f state="$STATE" -f description="$DESCRIPTION" \
+            -f target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+
+      # A new request is then just adding the label again. Automated PRs keep it as opt-in for retests.
+      - name: Remove the run-cluster-tests label after a requested run
+        if: ${{ always() && needs.changes.outputs.requested == 'true' && needs.changes.outputs.automated != 'true' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          # A newer revision has its own request; do not consume a label re-added for it.
+          if [[ "$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR" --jq .head.sha)" != "$SHA" ]]; then
+            echo "PR head moved on; keeping the run-cluster-tests label."
             exit 0
           fi
-          if [[ "$TEST_REQUIRED" != "true" || "$BUILD_RESULT" != "success" || "$CLUSTER_RESULT" != "success" ]]; then
-            echo "::error::Cluster tests have not succeeded for this PR revision. Add run-cluster-tests (remove it first if present) to request a run."
-            exit 1
-          fi
-          echo "All configured cluster tests succeeded for this PR revision."
+          gh api -X DELETE "repos/$GITHUB_REPOSITORY/issues/$PR/labels/run-cluster-tests" > /dev/null \
+            || echo "run-cluster-tests label was already removed."
+
+      - name: Fail on failed cluster tests
+        if: ${{ steps.decide.outputs.state == 'failure' || (env.FORK == 'true' && steps.decide.outputs.state == 'pending') }}
+        env:
+          DESCRIPTION: ${{ steps.decide.outputs.description }}
+        run: |
+          echo "::error::$DESCRIPTION"
+          exit 1
