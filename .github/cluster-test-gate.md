@@ -13,22 +13,33 @@ For relevant changes, ordinary PR cluster tests start only when the
 changes. Installation and Testkube steps are unchanged.
 
 Opening, reopening, or pushing commits to an ordinary PR with relevant changes
-runs change detection and a failing `Cluster Test Gate` check without starting
-cluster tests or installer builds.
-Add the label when the PR is ready to test. If it is already present, remove it
-and add it again. A new commit requires a new explicit test request.
+runs change detection and a pending `Cluster Test Gate` status without starting
+cluster tests or installer builds. Pending blocks merging like a failure, but
+shows that tests were not requested rather than that they failed.
+Add the label when the PR is ready to test. After a requested run, the label is
+removed automatically, so adding it again requests the next run. A new commit
+requires a new explicit test request.
 PRs authored by `renovate[bot]` with `run-cluster-tests` already present also
 start required tests automatically when opened, reopened, or updated (including
-rebases). Irrelevant changes still skip cluster tests.
+rebases), and keep the label after the run. Irrelevant changes still skip cluster tests.
 This uses the PR author, not the event actor, so a maintainer-triggered rebase of
 a Renovate PR is covered. Renovate PRs without the label remain manual. The future
 Renovate configuration decides which updates receive the label (for example,
 patch automerge PRs); this workflow does not infer update types or enable automerge.
 Unrelated labels neither satisfy the gate nor cancel running tests.
+The `Cluster Test Decision` job reports `Cluster Test Gate` as a commit status on
+the PR head: `success`, `pending` (required tests not requested), or `failure`.
 The gate requires successful change detection, installer build job, and cluster
 matrix when tests are required. Missing configuration, an empty matrix,
-cancellation, failure, or skipped required tests cannot satisfy it. A workflow_dispatch run is for diagnostics and does not
+cancellation, failure, or skipped required tests cannot satisfy it; the job
+itself fails only when the status is `failure`. A workflow_dispatch run is for diagnostics and does not
 satisfy the PR gate; use the label for required PR validation.
+The label is only removed while the PR head still matches the run's revision, so
+a request for a newer commit is not consumed by a finishing older run.
+
+Fork PRs get a read-only token and cannot report commit statuses. There the job
+itself is named `Cluster Test Gate` and passes only on `success`: changes without
+cluster-test-relevant files can merge, all others stay blocked (no `pending`).
 
 ## One-time repository setup
 
@@ -38,8 +49,8 @@ satisfy the PR gate; use the label for required PR validation.
    cluster run and a successful `Cluster Test Gate` check.
 3. Open **Settings → Rules → Rulesets → protect-main → Edit**.
 4. Enable **Require status checks to pass** and add the exact check name
-   **Cluster Test Gate**. Select **GitHub Actions** as the expected source if
-   offered. Keep the ruleset **Active**, targeting the default branch.
+   **Cluster Test Gate** (a commit status, not the `Cluster Test Decision` job).
+   Select **GitHub Actions** as the expected source if offered. Keep the ruleset **Active**, targeting the default branch.
 5. Keep the bypass list empty if tests must be mandatory even for administrators.
    The independent review ruleset may retain its admin review bypass.
 6. For validation against the latest base branch, enable **Require branches to be
@@ -68,9 +79,9 @@ git diff --check
 The regression tests verify path-list parity, the request policy, irrelevant-change
 handling, and the gate's actual shell for all combinations of
 successful, failed, cancelled, skipped, and missing dependency results.
-Live acceptance: confirm an unrequested PR is blocked, a requested successful
-matrix releases the gate, and a subsequent commit blocks it without starting
-cluster tests. Also confirm unrelated labels cannot release or cancel the gate.
+Live acceptance: confirm an unrequested PR is blocked with a pending status, a
+requested successful matrix releases the gate and removes the label, and a
+subsequent commit blocks it without starting cluster tests. Also confirm unrelated labels cannot release or cancel the gate.
 
 Also verify a documentation-only PR passes the gate without a label or cluster run.
 
