@@ -1,5 +1,6 @@
 {{- $cluster := .Values.cluster | default dict -}}
 {{- $clusterName := $cluster.name | default "kubernetes" -}}
+{{- $storage := include "velero.storage" . | fromJson -}}
 apiVersion: velero.io/v1
 kind: BackupStorageLocation
 metadata:
@@ -8,8 +9,8 @@ metadata:
 spec:
   provider: {{ .Values.backupStorageLocation.provider | default "aws" }}
   objectStorage:
-    bucket: {{ .Values.backupStorageLocation.config.bucket | default "dummy" }}
-    prefix: {{ .Values.backupStorageLocation.config.prefix | default $clusterName }}
+    bucket: {{ $storage.bucket }}
+    prefix: {{ $storage.prefix | default $clusterName }}
 {{- if .Values.backupStorageLocation.config.usecaCert }}
     caCertRef:
       name: {{ .Values.backupStorageLocation.config.caCertSecretName | default "velero-cloud-credentials" }}
@@ -17,12 +18,12 @@ spec:
 {{- end }}
   accessMode: {{ .Values.backupStorageLocation.accessMode | default "ReadWrite" }}
   config:
-    region: {{ .Values.backupStorageLocation.config.region | default "us-east-1" }}
-    s3Url: {{ .Values.backupStorageLocation.config.s3Url }}
-{{- if .Values.backupStorageLocation.config.publicUrl }}
-    publicUrl: {{ .Values.backupStorageLocation.config.publicUrl }}
+    region: {{ $storage.region }}
+    s3Url: {{ $storage.s3Url }}
+{{- if $storage.publicUrl }}
+    publicUrl: {{ $storage.publicUrl }}
 {{- end }}
-    insecureSkipTLSVerify: {{ .Values.backupStorageLocation.config.insecureSkipTLSVerify | default "false" | quote }}
+    insecureSkipTLSVerify: {{ $storage.insecureSkipTLSVerify | default "false" | quote }}
     checksumAlgorithm: "" # required for netapp
     s3ForcePathStyle: "true"
   credential:
@@ -39,5 +40,5 @@ metadata:
 spec:
   config:
     incremental: "true"
-    region: {{ .Values.backupStorageLocation.config.region | default "us-east-1" }}
+    region: {{ $storage.region }}
   provider: aws

@@ -1,12 +1,21 @@
 grafanaFolder: "kubriX"
 
 backupStorageLocation:
+  # seaweedfs | external, see README.md
+  backend: seaweedfs
+  # explicit values (s3Url, region, bucket, prefix, publicUrl, insecureSkipTLSVerify) win over the backend defaults
   config:
-    s3Url: https://sx-minio.minio.svc.cluster.local:9000
-    bucket: velero
-    region: minio
-    insecureSkipTLSVerify: true
-    # prefix
+    usecaCert: false
+  seaweedfs:
+    cluster:
+      name: seaweedfs
+      namespace: seaweedfs
+  external:
+    credentials:
+      # true: no ExternalSecret, provide the secret velero-cloud-credentials (key "cloud") yourself
+      existingSecret: false
+      # OpenBao path with the properties access_key_id, secret_access_key and optionally ca_cert
+      openbaoPath: kubrix-kv/data/velero/s3
 velero:
   nameOverride: velero #https://github.com/vmware-tanzu/velero/issues/9023
   fullnameOverride: velero
@@ -48,6 +57,3 @@ velero:
       name: velero
   snapshotsEnabled: false
   deployNodeAgent: true
-backupStorageLocation:
-  config:
-    usecaCert: false

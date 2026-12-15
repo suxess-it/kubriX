@@ -11,6 +11,18 @@
 {{- end }}
 {{- end }}
 {{- end }}
+{{- /*
+# namespaces of the enabled apps that store data in seaweedfs (seaweedfsConsumer: true),
+#   passed to the app that sets consumerNamespacesParameter (seaweedfs)
+*/}}
+{{- $consumerNamespaces := list }}
+{{- if .Values.applicationMap }}
+{{- range $applications }}
+{{- if .seaweedfsConsumer }}
+{{- $consumerNamespaces = append $consumerNamespaces (.destinationNamespaceOverwrite | default .name) }}
+{{- end }}
+{{- end }}
+{{- end }}
 {{- range $applications }}
 apiVersion: argoproj.io/v1alpha1
 kind: Application
@@ -52,6 +64,11 @@ spec:
           value: {{ $.Values.default.repoURL }}
         - name: global.targetRevision
           value: {{ $.Values.default.targetRevision }}
+        {{- if and $.Values.applicationMap .consumerNamespacesParameter }}
+        # a helm list ({a,b}) replaces the whole list from the values files
+        - name: {{ .consumerNamespacesParameter }}
+          value: {{ printf "{%s}" (prepend (sortAlpha $consumerNamespaces) (.destinationNamespaceOverwrite | default .name) | join ",") | quote }}
+        {{- end }}
   destination:
     {{- if .destinationNamespaceOverwrite }}
     namespace: {{ .destinationNamespaceOverwrite }}
