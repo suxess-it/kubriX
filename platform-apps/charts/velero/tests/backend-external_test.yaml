@@ -102,12 +102,13 @@ tests:
     asserts:
       - failedTemplate: {errorPattern: backupStorageLocation.config.s3Url is required}
 
-  - it: region is required
+  - it: region defaults to us-east-1
     template: velero_bsl.yaml
     set:
       backupStorageLocation.config.region: ""
+    documentIndex: 0
     asserts:
-      - failedTemplate: {errorPattern: backupStorageLocation.config.region is required}
+      - equal: {path: spec.config.region, value: us-east-1}
 
   - it: bucket is required
     template: velero_bsl.yaml

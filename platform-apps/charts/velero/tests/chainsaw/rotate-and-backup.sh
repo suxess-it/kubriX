@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Rotates the seaweedfs S3 keys of velero (recreates the S3Credentials), waits until ESO has
-# templated the new key into velero-cloud-credentials, runs a file system backup and checks
-# that neither velero nor node-agent restarted.
+# Rotates the seaweedfs S3 keys of velero (deletes velero-s3-credentials, the operator recreates it
+# with new keys), waits until ESO has templated the new key into velero-cloud-credentials, runs a
+# file system backup and checks that neither velero nor node-agent restarted.
 # usage: rotate-and-backup.sh <backup-name>
 set -euo pipefail
 backup="$1"
@@ -14,10 +14,7 @@ pods() {
 before="$(pods)"
 old="$(kubectl -n velero get s3credentials velero -o jsonpath='{.status.accessKey}')"
 
-manifest="$(kubectl -n velero get s3credentials velero -o json \
-  | jq 'del(.metadata.uid, .metadata.resourceVersion, .metadata.creationTimestamp, .metadata.generation, .metadata.managedFields, .status)')"
-kubectl -n velero delete s3credentials velero --wait
-kubectl apply -f - <<<"$manifest"
+kubectl -n velero delete secret velero-s3-credentials
 
 for _ in $(seq 90); do
   new="$(kubectl -n velero get s3credentials velero -o jsonpath='{.status.accessKey}')"
