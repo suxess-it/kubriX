@@ -28,6 +28,20 @@ tests:
       - equal: {path: spec.config.s3Url, value: http://seaweedfs-filer.seaweedfs.svc:8333}
       - notExists: {path: spec.config.publicUrl}
 
+  - it: endpoint settings meant for another S3 fail with the seaweedfs backend
+    template: velero_bsl.yaml
+    set:
+      backupStorageLocation.config.s3Url: https://s3.example.com
+    asserts:
+      - failedTemplate: {errorPattern: backupStorageLocation.config.s3Url is set, but backend is seaweedfs}
+
+  - it: a bucket fails with the seaweedfs backend
+    template: velero_bsl.yaml
+    set:
+      backupStorageLocation.config.bucket: backups
+    asserts:
+      - failedTemplate: {errorPattern: backupStorageLocation.config.bucket is set, but backend is seaweedfs}
+
   - it: a custom seaweedfs cluster ref changes the filer URL
     template: velero_bsl.yaml
     set:
