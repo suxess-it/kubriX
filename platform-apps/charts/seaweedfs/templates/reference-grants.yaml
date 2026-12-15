@@ -1,4 +1,5 @@
-{{- range $namespace, $_ := .Values.consumers }}
+{{- /* the target chart passes the namespaces of all enabled consumer apps as watchNamespaces */}}
+{{- range $namespace := without (index .Values "seaweedfs-operator" "watchNamespaces" | default list) .Release.Namespace "seaweedfs" }}
 ---
 apiVersion: seaweed.seaweedfs.com/v1
 kind: ResourceReferenceGrant
