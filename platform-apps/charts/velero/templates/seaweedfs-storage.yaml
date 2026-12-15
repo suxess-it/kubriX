@@ -75,7 +75,7 @@ spec:
 ---
 # The operator writes the S3 keys as two plain fields. Velero expects an AWS credentials
 # file and re-reads it on every use, so ESO templates one from the operator secret.
-# Rotated keys (recreated S3Credentials) reach velero within the refresh interval, no restart needed.
+# Rotated keys (deleted velero-s3-credentials) reach velero within the refresh interval, no restart needed.
 apiVersion: v1
 kind: ServiceAccount
 metadata:

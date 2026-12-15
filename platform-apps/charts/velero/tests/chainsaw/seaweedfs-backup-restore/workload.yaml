@@ -9,7 +9,8 @@ spec:
   containers:
     - name: writer
       image: busybox:1.37
-      command: [sh, -c, 'test -f /data/hello.txt || echo -n kubriX > /data/hello.txt; sleep 3600']
+      # only sleeps: the test writes hello.txt, so the restored pod has it only if velero restored the volume
+      command: [sleep, '3600']
       volumeMounts:
         - name: data
           mountPath: /data

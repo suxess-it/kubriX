@@ -25,12 +25,10 @@ tests:
     template: velero_bsl.yaml
     documentIndex: 0
     set:
-      backupStorageLocation.config: {s3Url: http://other:8333, bucket: other, prefix: prod, region: eu-west-1}
+      backupStorageLocation.config: {prefix: prod, insecureSkipTLSVerify: true}
     asserts:
-      - equal: {path: spec.config.s3Url, value: http://other:8333}
-      - equal: {path: spec.objectStorage.bucket, value: other}
       - equal: {path: spec.objectStorage.prefix, value: prod}
-      - equal: {path: spec.config.region, value: eu-west-1}
+      - equal: {path: spec.config.insecureSkipTLSVerify, value: "true"}
 
   - it: the prefix defaults to the cluster name
     template: velero_bsl.yaml

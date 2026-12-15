@@ -56,6 +56,8 @@ spec:
             name: writer
           status:
             phase: Running
+    - script:
+        content: kubectl -n velero-e2e exec writer -c writer -- sh -c 'echo -n kubriX > /data/hello.txt'
 
   - name: file system backup
     try:
