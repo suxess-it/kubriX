@@ -153,9 +153,9 @@
     </tr>
 </table>
 <h4>No Misconfigurations found</h4>
-<h2>Image <code>docker.io/library/memcached:1.6.46-alpine</code></h2>
+<h2>Image <code>docker.io/library/memcached:1.6.47-alpine</code></h2>
 
-<h3>Target <code>docker.io/library/memcached:1.6.46-alpine (alpine 3.25.0)</code></h3>
+<h3>Target <code>docker.io/library/memcached:1.6.47-alpine (alpine 3.25.0)</code></h3>
 <h4>No Vulnerabilities found</h4>
 <h4>No Misconfigurations found</h4>
 <h2>Image <code>docker.io/nginx/nginx-unprivileged:1.31.11-alpine3.24</code></h2>
@@ -214,9 +214,9 @@
     </tr>
 </table>
 <h4>No Misconfigurations found</h4>
-<h2>Image <code>ghcr.io/jkroepke/access-log-exporter:1.0.4</code></h2>
+<h2>Image <code>ghcr.io/jkroepke/access-log-exporter:1.0.5</code></h2>
 
-<h3>Target <code>ghcr.io/jkroepke/access-log-exporter:1.0.4 (debian 13.8)</code></h3>
+<h3>Target <code>ghcr.io/jkroepke/access-log-exporter:1.0.5 (debian 13.8)</code></h3>
 <h4>No Vulnerabilities found</h4>
 <h4>No Misconfigurations found</h4>
 <h3>Target <code>access-log-exporter</code></h3>
