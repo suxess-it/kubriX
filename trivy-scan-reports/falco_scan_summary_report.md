@@ -240,7 +240,7 @@
 </table>
 <h4>No Misconfigurations found</h4>
 <h3>Target <code>usr/bin/falco-exporter</code></h3>
-<h4>Vulnerabilities (67)</h4>
+<h4>Vulnerabilities (74)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -318,6 +318,20 @@
         <td>HIGH</td>
         <td>v0.7.0</td>
         <td>0.60.0</td>
+    </tr>
+    <tr>
+        <td><code>golang.org/x/net</code></td>
+        <td>CVE-2026-97044</td>
+        <td>HIGH</td>
+        <td>v0.7.0</td>
+        <td>0.64.0</td>
+    </tr>
+    <tr>
+        <td><code>golang.org/x/net</code></td>
+        <td>CVE-2026-97047</td>
+        <td>HIGH</td>
+        <td>v0.7.0</td>
+        <td>0.64.0</td>
     </tr>
     <tr>
         <td><code>golang.org/x/text</code></td>
@@ -718,6 +732,41 @@
         <td>v1.17.13</td>
         <td>1.26.9, 1.27.2</td>
     </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97044</td>
+        <td>HIGH</td>
+        <td>v1.17.13</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97047</td>
+        <td>HIGH</td>
+        <td>v1.17.13</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97048</td>
+        <td>HIGH</td>
+        <td>v1.17.13</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97049</td>
+        <td>HIGH</td>
+        <td>v1.17.13</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97053</td>
+        <td>HIGH</td>
+        <td>v1.17.13</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
 </table>
 <h4>No Misconfigurations found</h4>
 <h2>Image <code>docker.io/falcosecurity/falco:0.43.1</code></h2>
@@ -987,7 +1036,7 @@
 </table>
 <h4>No Misconfigurations found</h4>
 <h3>Target <code>usr/bin/falcoctl</code></h3>
-<h4>Vulnerabilities (67)</h4>
+<h4>Vulnerabilities (74)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -1235,6 +1284,20 @@
         <td>0.60.0</td>
     </tr>
     <tr>
+        <td><code>golang.org/x/net</code></td>
+        <td>CVE-2026-97044</td>
+        <td>HIGH</td>
+        <td>v0.48.0</td>
+        <td>0.64.0</td>
+    </tr>
+    <tr>
+        <td><code>golang.org/x/net</code></td>
+        <td>CVE-2026-97047</td>
+        <td>HIGH</td>
+        <td>v0.48.0</td>
+        <td>0.64.0</td>
+    </tr>
+    <tr>
         <td><code>golang.org/x/text</code></td>
         <td>CVE-2026-56851</td>
         <td>HIGH</td>
@@ -1465,6 +1528,41 @@
         <td>v1.25.6</td>
         <td>1.26.9, 1.27.2</td>
     </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97044</td>
+        <td>HIGH</td>
+        <td>v1.25.6</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97047</td>
+        <td>HIGH</td>
+        <td>v1.25.6</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97048</td>
+        <td>HIGH</td>
+        <td>v1.25.6</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97049</td>
+        <td>HIGH</td>
+        <td>v1.25.6</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97053</td>
+        <td>HIGH</td>
+        <td>v1.25.6</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
 </table>
 <h4>No Misconfigurations found</h4>
 <h2>Image <code>docker.io/falcosecurity/falcosidekick-ui:2.2.0</code></h2>
@@ -1473,7 +1571,7 @@
 <h4>No Vulnerabilities found</h4>
 <h4>No Misconfigurations found</h4>
 <h3>Target <code>app/falcosidekick-ui</code></h3>
-<h4>Vulnerabilities (61)</h4>
+<h4>Vulnerabilities (68)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -1677,6 +1775,20 @@
         <td>HIGH</td>
         <td>v0.14.0</td>
         <td>0.60.0</td>
+    </tr>
+    <tr>
+        <td><code>golang.org/x/net</code></td>
+        <td>CVE-2026-97044</td>
+        <td>HIGH</td>
+        <td>v0.14.0</td>
+        <td>0.64.0</td>
+    </tr>
+    <tr>
+        <td><code>golang.org/x/net</code></td>
+        <td>CVE-2026-97047</td>
+        <td>HIGH</td>
+        <td>v0.14.0</td>
+        <td>0.64.0</td>
     </tr>
     <tr>
         <td><code>golang.org/x/text</code></td>
@@ -1908,6 +2020,41 @@
         <td>HIGH</td>
         <td>v1.20.8</td>
         <td>1.26.9, 1.27.2</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97044</td>
+        <td>HIGH</td>
+        <td>v1.20.8</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97047</td>
+        <td>HIGH</td>
+        <td>v1.20.8</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97048</td>
+        <td>HIGH</td>
+        <td>v1.20.8</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97049</td>
+        <td>HIGH</td>
+        <td>v1.20.8</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97053</td>
+        <td>HIGH</td>
+        <td>v1.20.8</td>
+        <td>1.26.12, 1.27.5</td>
     </tr>
 </table>
 <h4>No Misconfigurations found</h4>
@@ -2143,7 +2290,7 @@
 </table>
 <h4>No Misconfigurations found</h4>
 <h3>Target <code>app/falcosidekick</code></h3>
-<h4>Vulnerabilities (71)</h4>
+<h4>Vulnerabilities (78)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -2426,6 +2573,20 @@
         <td>0.60.0</td>
     </tr>
     <tr>
+        <td><code>golang.org/x/net</code></td>
+        <td>CVE-2026-97044</td>
+        <td>HIGH</td>
+        <td>v0.43.0</td>
+        <td>0.64.0</td>
+    </tr>
+    <tr>
+        <td><code>golang.org/x/net</code></td>
+        <td>CVE-2026-97047</td>
+        <td>HIGH</td>
+        <td>v0.43.0</td>
+        <td>0.64.0</td>
+    </tr>
+    <tr>
         <td><code>golang.org/x/text</code></td>
         <td>CVE-2026-56851</td>
         <td>HIGH</td>
@@ -2649,6 +2810,41 @@
         <td>v1.25.1</td>
         <td>1.26.9, 1.27.2</td>
     </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97044</td>
+        <td>HIGH</td>
+        <td>v1.25.1</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97047</td>
+        <td>HIGH</td>
+        <td>v1.25.1</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97048</td>
+        <td>HIGH</td>
+        <td>v1.25.1</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97049</td>
+        <td>HIGH</td>
+        <td>v1.25.1</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97053</td>
+        <td>HIGH</td>
+        <td>v1.25.1</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
 </table>
 <h4>No Misconfigurations found</h4>
 <h2>Image <code>docker.io/falcosecurity/k8s-metacollector:0.1.6</code></h2>
@@ -2657,7 +2853,65 @@
 <h4>No Vulnerabilities found</h4>
 <h4>No Misconfigurations found</h4>
 <h3>Target <code>meta-collector</code></h3>
-<h4>No Vulnerabilities found</h4>
+<h4>Vulnerabilities (7)</h4>
+<table>
+    <tr>
+        <th>Package</th>
+        <th>ID</th>
+        <th>Severity</th>
+        <th>Installed Version</th>
+        <th>Fixed Version</th>
+    </tr>
+    <tr>
+        <td><code>golang.org/x/net</code></td>
+        <td>CVE-2026-97044</td>
+        <td>HIGH</td>
+        <td>v0.62.0</td>
+        <td>0.64.0</td>
+    </tr>
+    <tr>
+        <td><code>golang.org/x/net</code></td>
+        <td>CVE-2026-97047</td>
+        <td>HIGH</td>
+        <td>v0.62.0</td>
+        <td>0.64.0</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97044</td>
+        <td>HIGH</td>
+        <td>v1.27.4</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97047</td>
+        <td>HIGH</td>
+        <td>v1.27.4</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97048</td>
+        <td>HIGH</td>
+        <td>v1.27.4</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97049</td>
+        <td>HIGH</td>
+        <td>v1.27.4</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97053</td>
+        <td>HIGH</td>
+        <td>v1.27.4</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+</table>
 <h4>No Misconfigurations found</h4>
 <h2>Image <code>docker.io/redis/redis-stack:7.2.0-v11</code></h2>
 

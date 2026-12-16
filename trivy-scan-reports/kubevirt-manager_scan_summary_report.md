@@ -296,7 +296,7 @@
 <h4>No Vulnerabilities found</h4>
 <h4>No Misconfigurations found</h4>
 <h3>Target <code>usr/local/bin/kubectl</code></h3>
-<h4>Vulnerabilities (38)</h4>
+<h4>Vulnerabilities (45)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -367,6 +367,20 @@
         <td>HIGH</td>
         <td>v0.30.0</td>
         <td>0.60.0</td>
+    </tr>
+    <tr>
+        <td><code>golang.org/x/net</code></td>
+        <td>CVE-2026-97044</td>
+        <td>HIGH</td>
+        <td>v0.30.0</td>
+        <td>0.64.0</td>
+    </tr>
+    <tr>
+        <td><code>golang.org/x/net</code></td>
+        <td>CVE-2026-97047</td>
+        <td>HIGH</td>
+        <td>v0.30.0</td>
+        <td>0.64.0</td>
     </tr>
     <tr>
         <td><code>golang.org/x/oauth2</code></td>
@@ -570,6 +584,41 @@
         <td>HIGH</td>
         <td>v1.23.3</td>
         <td>1.26.9, 1.27.2</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97044</td>
+        <td>HIGH</td>
+        <td>v1.23.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97047</td>
+        <td>HIGH</td>
+        <td>v1.23.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97048</td>
+        <td>HIGH</td>
+        <td>v1.23.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97049</td>
+        <td>HIGH</td>
+        <td>v1.23.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97053</td>
+        <td>HIGH</td>
+        <td>v1.23.3</td>
+        <td>1.26.12, 1.27.5</td>
     </tr>
 </table>
 <h4>No Misconfigurations found</h4>

@@ -34,10 +34,54 @@
 </table>
 <h4>No Misconfigurations found</h4>
 <h3>Target <code>opt/bitnami/common/bin/render-template</code></h3>
-<h4>No Vulnerabilities found</h4>
+<h4>Vulnerabilities (5)</h4>
+<table>
+    <tr>
+        <th>Package</th>
+        <th>ID</th>
+        <th>Severity</th>
+        <th>Installed Version</th>
+        <th>Fixed Version</th>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97044</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97047</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97048</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97049</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97053</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+</table>
 <h4>No Misconfigurations found</h4>
 <h3>Target <code>opt/bitnami/mongodb/bin/bsondump</code></h3>
-<h4>Vulnerabilities (1)</h4>
+<h4>Vulnerabilities (8)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -52,11 +96,60 @@
         <td>HIGH</td>
         <td>v1.18.7</td>
         <td>1.20.2</td>
+    </tr>
+    <tr>
+        <td><code>golang.org/x/net</code></td>
+        <td>CVE-2026-97044</td>
+        <td>HIGH</td>
+        <td>v0.62.0</td>
+        <td>0.64.0</td>
+    </tr>
+    <tr>
+        <td><code>golang.org/x/net</code></td>
+        <td>CVE-2026-97047</td>
+        <td>HIGH</td>
+        <td>v0.62.0</td>
+        <td>0.64.0</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97044</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97047</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97048</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97049</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97053</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
     </tr>
 </table>
 <h4>No Misconfigurations found</h4>
 <h3>Target <code>opt/bitnami/mongodb/bin/mongodump</code></h3>
-<h4>Vulnerabilities (1)</h4>
+<h4>Vulnerabilities (8)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -71,11 +164,60 @@
         <td>HIGH</td>
         <td>v1.18.7</td>
         <td>1.20.2</td>
+    </tr>
+    <tr>
+        <td><code>golang.org/x/net</code></td>
+        <td>CVE-2026-97044</td>
+        <td>HIGH</td>
+        <td>v0.62.0</td>
+        <td>0.64.0</td>
+    </tr>
+    <tr>
+        <td><code>golang.org/x/net</code></td>
+        <td>CVE-2026-97047</td>
+        <td>HIGH</td>
+        <td>v0.62.0</td>
+        <td>0.64.0</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97044</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97047</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97048</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97049</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97053</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
     </tr>
 </table>
 <h4>No Misconfigurations found</h4>
 <h3>Target <code>opt/bitnami/mongodb/bin/mongoexport</code></h3>
-<h4>Vulnerabilities (1)</h4>
+<h4>Vulnerabilities (8)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -90,11 +232,60 @@
         <td>HIGH</td>
         <td>v1.18.7</td>
         <td>1.20.2</td>
+    </tr>
+    <tr>
+        <td><code>golang.org/x/net</code></td>
+        <td>CVE-2026-97044</td>
+        <td>HIGH</td>
+        <td>v0.62.0</td>
+        <td>0.64.0</td>
+    </tr>
+    <tr>
+        <td><code>golang.org/x/net</code></td>
+        <td>CVE-2026-97047</td>
+        <td>HIGH</td>
+        <td>v0.62.0</td>
+        <td>0.64.0</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97044</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97047</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97048</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97049</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97053</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
     </tr>
 </table>
 <h4>No Misconfigurations found</h4>
 <h3>Target <code>opt/bitnami/mongodb/bin/mongofiles</code></h3>
-<h4>Vulnerabilities (1)</h4>
+<h4>Vulnerabilities (8)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -109,11 +300,60 @@
         <td>HIGH</td>
         <td>v1.18.7</td>
         <td>1.20.2</td>
+    </tr>
+    <tr>
+        <td><code>golang.org/x/net</code></td>
+        <td>CVE-2026-97044</td>
+        <td>HIGH</td>
+        <td>v0.62.0</td>
+        <td>0.64.0</td>
+    </tr>
+    <tr>
+        <td><code>golang.org/x/net</code></td>
+        <td>CVE-2026-97047</td>
+        <td>HIGH</td>
+        <td>v0.62.0</td>
+        <td>0.64.0</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97044</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97047</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97048</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97049</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97053</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
     </tr>
 </table>
 <h4>No Misconfigurations found</h4>
 <h3>Target <code>opt/bitnami/mongodb/bin/mongoimport</code></h3>
-<h4>Vulnerabilities (1)</h4>
+<h4>Vulnerabilities (8)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -128,11 +368,60 @@
         <td>HIGH</td>
         <td>v1.18.7</td>
         <td>1.20.2</td>
+    </tr>
+    <tr>
+        <td><code>golang.org/x/net</code></td>
+        <td>CVE-2026-97044</td>
+        <td>HIGH</td>
+        <td>v0.62.0</td>
+        <td>0.64.0</td>
+    </tr>
+    <tr>
+        <td><code>golang.org/x/net</code></td>
+        <td>CVE-2026-97047</td>
+        <td>HIGH</td>
+        <td>v0.62.0</td>
+        <td>0.64.0</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97044</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97047</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97048</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97049</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97053</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
     </tr>
 </table>
 <h4>No Misconfigurations found</h4>
 <h3>Target <code>opt/bitnami/mongodb/bin/mongorestore</code></h3>
-<h4>Vulnerabilities (1)</h4>
+<h4>Vulnerabilities (8)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -147,11 +436,60 @@
         <td>HIGH</td>
         <td>v1.18.7</td>
         <td>1.20.2</td>
+    </tr>
+    <tr>
+        <td><code>golang.org/x/net</code></td>
+        <td>CVE-2026-97044</td>
+        <td>HIGH</td>
+        <td>v0.62.0</td>
+        <td>0.64.0</td>
+    </tr>
+    <tr>
+        <td><code>golang.org/x/net</code></td>
+        <td>CVE-2026-97047</td>
+        <td>HIGH</td>
+        <td>v0.62.0</td>
+        <td>0.64.0</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97044</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97047</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97048</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97049</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97053</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
     </tr>
 </table>
 <h4>No Misconfigurations found</h4>
 <h3>Target <code>opt/bitnami/mongodb/bin/mongostat</code></h3>
-<h4>Vulnerabilities (1)</h4>
+<h4>Vulnerabilities (8)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -166,11 +504,60 @@
         <td>HIGH</td>
         <td>v1.18.7</td>
         <td>1.20.2</td>
+    </tr>
+    <tr>
+        <td><code>golang.org/x/net</code></td>
+        <td>CVE-2026-97044</td>
+        <td>HIGH</td>
+        <td>v0.62.0</td>
+        <td>0.64.0</td>
+    </tr>
+    <tr>
+        <td><code>golang.org/x/net</code></td>
+        <td>CVE-2026-97047</td>
+        <td>HIGH</td>
+        <td>v0.62.0</td>
+        <td>0.64.0</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97044</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97047</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97048</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97049</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97053</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
     </tr>
 </table>
 <h4>No Misconfigurations found</h4>
 <h3>Target <code>opt/bitnami/mongodb/bin/mongotop</code></h3>
-<h4>Vulnerabilities (1)</h4>
+<h4>Vulnerabilities (8)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -185,11 +572,60 @@
         <td>HIGH</td>
         <td>v1.18.7</td>
         <td>1.20.2</td>
+    </tr>
+    <tr>
+        <td><code>golang.org/x/net</code></td>
+        <td>CVE-2026-97044</td>
+        <td>HIGH</td>
+        <td>v0.62.0</td>
+        <td>0.64.0</td>
+    </tr>
+    <tr>
+        <td><code>golang.org/x/net</code></td>
+        <td>CVE-2026-97047</td>
+        <td>HIGH</td>
+        <td>v0.62.0</td>
+        <td>0.64.0</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97044</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97047</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97048</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97049</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97053</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
     </tr>
 </table>
 <h4>No Misconfigurations found</h4>
 <h3>Target <code>usr/bin/bsondump</code></h3>
-<h4>Vulnerabilities (1)</h4>
+<h4>Vulnerabilities (8)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -204,11 +640,60 @@
         <td>HIGH</td>
         <td>v1.18.7</td>
         <td>1.20.2</td>
+    </tr>
+    <tr>
+        <td><code>golang.org/x/net</code></td>
+        <td>CVE-2026-97044</td>
+        <td>HIGH</td>
+        <td>v0.62.0</td>
+        <td>0.64.0</td>
+    </tr>
+    <tr>
+        <td><code>golang.org/x/net</code></td>
+        <td>CVE-2026-97047</td>
+        <td>HIGH</td>
+        <td>v0.62.0</td>
+        <td>0.64.0</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97044</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97047</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97048</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97049</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97053</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
     </tr>
 </table>
 <h4>No Misconfigurations found</h4>
 <h3>Target <code>usr/bin/mongodump</code></h3>
-<h4>Vulnerabilities (1)</h4>
+<h4>Vulnerabilities (8)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -223,11 +708,60 @@
         <td>HIGH</td>
         <td>v1.18.7</td>
         <td>1.20.2</td>
+    </tr>
+    <tr>
+        <td><code>golang.org/x/net</code></td>
+        <td>CVE-2026-97044</td>
+        <td>HIGH</td>
+        <td>v0.62.0</td>
+        <td>0.64.0</td>
+    </tr>
+    <tr>
+        <td><code>golang.org/x/net</code></td>
+        <td>CVE-2026-97047</td>
+        <td>HIGH</td>
+        <td>v0.62.0</td>
+        <td>0.64.0</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97044</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97047</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97048</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97049</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97053</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
     </tr>
 </table>
 <h4>No Misconfigurations found</h4>
 <h3>Target <code>usr/bin/mongoexport</code></h3>
-<h4>Vulnerabilities (1)</h4>
+<h4>Vulnerabilities (8)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -242,11 +776,60 @@
         <td>HIGH</td>
         <td>v1.18.7</td>
         <td>1.20.2</td>
+    </tr>
+    <tr>
+        <td><code>golang.org/x/net</code></td>
+        <td>CVE-2026-97044</td>
+        <td>HIGH</td>
+        <td>v0.62.0</td>
+        <td>0.64.0</td>
+    </tr>
+    <tr>
+        <td><code>golang.org/x/net</code></td>
+        <td>CVE-2026-97047</td>
+        <td>HIGH</td>
+        <td>v0.62.0</td>
+        <td>0.64.0</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97044</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97047</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97048</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97049</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97053</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
     </tr>
 </table>
 <h4>No Misconfigurations found</h4>
 <h3>Target <code>usr/bin/mongofiles</code></h3>
-<h4>Vulnerabilities (1)</h4>
+<h4>Vulnerabilities (8)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -261,11 +844,60 @@
         <td>HIGH</td>
         <td>v1.18.7</td>
         <td>1.20.2</td>
+    </tr>
+    <tr>
+        <td><code>golang.org/x/net</code></td>
+        <td>CVE-2026-97044</td>
+        <td>HIGH</td>
+        <td>v0.62.0</td>
+        <td>0.64.0</td>
+    </tr>
+    <tr>
+        <td><code>golang.org/x/net</code></td>
+        <td>CVE-2026-97047</td>
+        <td>HIGH</td>
+        <td>v0.62.0</td>
+        <td>0.64.0</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97044</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97047</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97048</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97049</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97053</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
     </tr>
 </table>
 <h4>No Misconfigurations found</h4>
 <h3>Target <code>usr/bin/mongoimport</code></h3>
-<h4>Vulnerabilities (1)</h4>
+<h4>Vulnerabilities (8)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -280,11 +912,60 @@
         <td>HIGH</td>
         <td>v1.18.7</td>
         <td>1.20.2</td>
+    </tr>
+    <tr>
+        <td><code>golang.org/x/net</code></td>
+        <td>CVE-2026-97044</td>
+        <td>HIGH</td>
+        <td>v0.62.0</td>
+        <td>0.64.0</td>
+    </tr>
+    <tr>
+        <td><code>golang.org/x/net</code></td>
+        <td>CVE-2026-97047</td>
+        <td>HIGH</td>
+        <td>v0.62.0</td>
+        <td>0.64.0</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97044</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97047</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97048</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97049</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97053</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
     </tr>
 </table>
 <h4>No Misconfigurations found</h4>
 <h3>Target <code>usr/bin/mongorestore</code></h3>
-<h4>Vulnerabilities (1)</h4>
+<h4>Vulnerabilities (8)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -299,11 +980,60 @@
         <td>HIGH</td>
         <td>v1.18.7</td>
         <td>1.20.2</td>
+    </tr>
+    <tr>
+        <td><code>golang.org/x/net</code></td>
+        <td>CVE-2026-97044</td>
+        <td>HIGH</td>
+        <td>v0.62.0</td>
+        <td>0.64.0</td>
+    </tr>
+    <tr>
+        <td><code>golang.org/x/net</code></td>
+        <td>CVE-2026-97047</td>
+        <td>HIGH</td>
+        <td>v0.62.0</td>
+        <td>0.64.0</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97044</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97047</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97048</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97049</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97053</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
     </tr>
 </table>
 <h4>No Misconfigurations found</h4>
 <h3>Target <code>usr/bin/mongostat</code></h3>
-<h4>Vulnerabilities (1)</h4>
+<h4>Vulnerabilities (8)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -318,11 +1048,60 @@
         <td>HIGH</td>
         <td>v1.18.7</td>
         <td>1.20.2</td>
+    </tr>
+    <tr>
+        <td><code>golang.org/x/net</code></td>
+        <td>CVE-2026-97044</td>
+        <td>HIGH</td>
+        <td>v0.62.0</td>
+        <td>0.64.0</td>
+    </tr>
+    <tr>
+        <td><code>golang.org/x/net</code></td>
+        <td>CVE-2026-97047</td>
+        <td>HIGH</td>
+        <td>v0.62.0</td>
+        <td>0.64.0</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97044</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97047</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97048</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97049</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97053</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
     </tr>
 </table>
 <h4>No Misconfigurations found</h4>
 <h3>Target <code>usr/bin/mongotop</code></h3>
-<h4>Vulnerabilities (1)</h4>
+<h4>Vulnerabilities (8)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -338,14 +1117,107 @@
         <td>v1.18.7</td>
         <td>1.20.2</td>
     </tr>
+    <tr>
+        <td><code>golang.org/x/net</code></td>
+        <td>CVE-2026-97044</td>
+        <td>HIGH</td>
+        <td>v0.62.0</td>
+        <td>0.64.0</td>
+    </tr>
+    <tr>
+        <td><code>golang.org/x/net</code></td>
+        <td>CVE-2026-97047</td>
+        <td>HIGH</td>
+        <td>v0.62.0</td>
+        <td>0.64.0</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97044</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97047</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97048</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97049</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97053</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
 </table>
 <h4>No Misconfigurations found</h4>
 <h3>Target <code>usr/bin/pebble</code></h3>
-<h4>No Vulnerabilities found</h4>
+<h4>Vulnerabilities (5)</h4>
+<table>
+    <tr>
+        <th>Package</th>
+        <th>ID</th>
+        <th>Severity</th>
+        <th>Installed Version</th>
+        <th>Fixed Version</th>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97044</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97047</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97048</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97049</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97053</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+</table>
 <h4>No Misconfigurations found</h4>
-<h2>Image <code>docker.io/kubeshop/testkube-api-server:2.16.0</code></h2>
+<h2>Image <code>docker.io/kubeshop/testkube-api-server:2.17.0</code></h2>
 
-<h3>Target <code>docker.io/kubeshop/testkube-api-server:2.16.0 (alpine 3.24.4)</code></h3>
+<h3>Target <code>docker.io/kubeshop/testkube-api-server:2.17.0 (alpine 3.24.4)</code></h3>
 <h4>Vulnerabilities (7)</h4>
 <table>
     <tr>
@@ -407,7 +1279,65 @@
 </table>
 <h4>No Misconfigurations found</h4>
 <h3>Target <code>bin/app</code></h3>
-<h4>No Vulnerabilities found</h4>
+<h4>Vulnerabilities (7)</h4>
+<table>
+    <tr>
+        <th>Package</th>
+        <th>ID</th>
+        <th>Severity</th>
+        <th>Installed Version</th>
+        <th>Fixed Version</th>
+    </tr>
+    <tr>
+        <td><code>golang.org/x/net</code></td>
+        <td>CVE-2026-97044</td>
+        <td>HIGH</td>
+        <td>v0.62.0</td>
+        <td>0.64.0</td>
+    </tr>
+    <tr>
+        <td><code>golang.org/x/net</code></td>
+        <td>CVE-2026-97047</td>
+        <td>HIGH</td>
+        <td>v0.62.0</td>
+        <td>0.64.0</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97044</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97047</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97048</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97049</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97053</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+</table>
 <h4>No Misconfigurations found</h4>
 <h2>Image <code>docker.io/kubeshop/testkube-kubectl:1.37.1</code></h2>
 
@@ -515,7 +1445,7 @@
 </table>
 <h4>No Misconfigurations found</h4>
 <h3>Target <code>usr/local/bin/kubectl</code></h3>
-<h4>Vulnerabilities (7)</h4>
+<h4>Vulnerabilities (14)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -537,6 +1467,20 @@
         <td>HIGH</td>
         <td>v0.57.0</td>
         <td>0.60.0</td>
+    </tr>
+    <tr>
+        <td><code>golang.org/x/net</code></td>
+        <td>CVE-2026-97044</td>
+        <td>HIGH</td>
+        <td>v0.57.0</td>
+        <td>0.64.0</td>
+    </tr>
+    <tr>
+        <td><code>golang.org/x/net</code></td>
+        <td>CVE-2026-97047</td>
+        <td>HIGH</td>
+        <td>v0.57.0</td>
+        <td>0.64.0</td>
     </tr>
     <tr>
         <td><code>golang.org/x/text</code></td>
@@ -573,12 +1517,47 @@
         <td>v1.26.8</td>
         <td>1.26.9, 1.27.2</td>
     </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97044</td>
+        <td>HIGH</td>
+        <td>v1.26.8</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97047</td>
+        <td>HIGH</td>
+        <td>v1.26.8</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97048</td>
+        <td>HIGH</td>
+        <td>v1.26.8</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97049</td>
+        <td>HIGH</td>
+        <td>v1.26.8</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97053</td>
+        <td>HIGH</td>
+        <td>v1.26.8</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
 </table>
 <h4>No Misconfigurations found</h4>
 <h2>Image <code>docker.io/kubeshop/testkube-minio:2025.10-2</code></h2>
 
 <h3>Target <code>docker.io/kubeshop/testkube-minio:2025.10-2 (debian 13.8)</code></h3>
-<h4>Vulnerabilities (60)</h4>
+<h4>Vulnerabilities (64)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -627,6 +1606,13 @@
         <td>CVE-2026-8458</td>
         <td>HIGH</td>
         <td>8.14.1-2+deb13u7</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>dpkg</code></td>
+        <td>CVE-2026-91094</td>
+        <td>HIGH</td>
+        <td>1.22.22</td>
         <td></td>
     </tr>
     <tr>
@@ -805,6 +1791,13 @@
         <td></td>
     </tr>
     <tr>
+        <td><code>libsqlite3-0</code></td>
+        <td>CVE-2026-119586</td>
+        <td>HIGH</td>
+        <td>3.46.1-7+deb13u2</td>
+        <td></td>
+    </tr>
+    <tr>
         <td><code>libssl3t64</code></td>
         <td>CVE-2026-107494</td>
         <td>HIGH</td>
@@ -903,6 +1896,13 @@
         <td></td>
     </tr>
     <tr>
+        <td><code>login.defs</code></td>
+        <td>CVE-2026-150246</td>
+        <td>HIGH</td>
+        <td>1:4.17.4-2</td>
+        <td>1:4.17.5-0+deb13u1</td>
+    </tr>
+    <tr>
         <td><code>mount</code></td>
         <td>CVE-2026-76642</td>
         <td>HIGH</td>
@@ -973,6 +1973,13 @@
         <td>3.5.10-1~deb13u1</td>
     </tr>
     <tr>
+        <td><code>passwd</code></td>
+        <td>CVE-2026-150246</td>
+        <td>HIGH</td>
+        <td>1:4.17.4-2</td>
+        <td>1:4.17.5-0+deb13u1</td>
+    </tr>
+    <tr>
         <td><code>perl-base</code></td>
         <td>CVE-2026-9538</td>
         <td>HIGH</td>
@@ -1010,7 +2017,7 @@
 </table>
 <h4>No Misconfigurations found</h4>
 <h3>Target <code>opt/bitnami/common/bin/mc</code></h3>
-<h4>Vulnerabilities (1)</h4>
+<h4>Vulnerabilities (8)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -1026,10 +2033,59 @@
         <td>v1.18.7</td>
         <td>1.20.2</td>
     </tr>
+    <tr>
+        <td><code>golang.org/x/net</code></td>
+        <td>CVE-2026-97044</td>
+        <td>HIGH</td>
+        <td>v0.62.0</td>
+        <td>0.64.0</td>
+    </tr>
+    <tr>
+        <td><code>golang.org/x/net</code></td>
+        <td>CVE-2026-97047</td>
+        <td>HIGH</td>
+        <td>v0.62.0</td>
+        <td>0.64.0</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97044</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97047</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97048</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97049</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97053</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
 </table>
 <h4>No Misconfigurations found</h4>
 <h3>Target <code>opt/bitnami/common/bin/minio</code></h3>
-<h4>Vulnerabilities (8)</h4>
+<h4>Vulnerabilities (15)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -1094,10 +2150,103 @@
         <td>v0.0.0-20251015172955-9e49d5e7a648+dirty</td>
         <td></td>
     </tr>
+    <tr>
+        <td><code>golang.org/x/net</code></td>
+        <td>CVE-2026-97044</td>
+        <td>HIGH</td>
+        <td>v0.62.0</td>
+        <td>0.64.0</td>
+    </tr>
+    <tr>
+        <td><code>golang.org/x/net</code></td>
+        <td>CVE-2026-97047</td>
+        <td>HIGH</td>
+        <td>v0.62.0</td>
+        <td>0.64.0</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97044</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97047</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97048</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97049</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97053</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
 </table>
 <h4>No Misconfigurations found</h4>
 <h3>Target <code>usr/local/bin/wait-for-port</code></h3>
-<h4>No Vulnerabilities found</h4>
+<h4>Vulnerabilities (5)</h4>
+<table>
+    <tr>
+        <th>Package</th>
+        <th>ID</th>
+        <th>Severity</th>
+        <th>Installed Version</th>
+        <th>Fixed Version</th>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97044</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97047</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97048</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97049</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97053</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+</table>
 <h4>No Misconfigurations found</h4>
 <h2>Image <code>nats:2.15.2-alpine</code></h2>
 
@@ -1163,7 +2312,51 @@
 </table>
 <h4>No Misconfigurations found</h4>
 <h3>Target <code>usr/local/bin/nats-server</code></h3>
-<h4>No Vulnerabilities found</h4>
+<h4>Vulnerabilities (5)</h4>
+<table>
+    <tr>
+        <th>Package</th>
+        <th>ID</th>
+        <th>Severity</th>
+        <th>Installed Version</th>
+        <th>Fixed Version</th>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97044</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97047</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97048</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97049</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97053</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+</table>
 <h4>No Misconfigurations found</h4>
 <h2>Image <code>natsio/nats-server-config-reloader:0.25.0</code></h2>
 
@@ -1250,5 +2443,49 @@
 </table>
 <h4>No Misconfigurations found</h4>
 <h3>Target <code>usr/local/bin/nats-server-config-reloader</code></h3>
-<h4>No Vulnerabilities found</h4>
+<h4>Vulnerabilities (5)</h4>
+<table>
+    <tr>
+        <th>Package</th>
+        <th>ID</th>
+        <th>Severity</th>
+        <th>Installed Version</th>
+        <th>Fixed Version</th>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97044</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97047</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97048</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97049</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97053</td>
+        <td>HIGH</td>
+        <td>v1.27.3</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+</table>
 <h4>No Misconfigurations found</h4>

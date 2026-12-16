@@ -412,7 +412,7 @@
 </table>
 <h4>No Misconfigurations found</h4>
 <h3>Target <code>usr/local/bin/helm-operator</code></h3>
-<h4>Vulnerabilities (27)</h4>
+<h4>Vulnerabilities (34)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -462,6 +462,20 @@
         <td>HIGH</td>
         <td>v0.56.0</td>
         <td>0.60.0</td>
+    </tr>
+    <tr>
+        <td><code>golang.org/x/net</code></td>
+        <td>CVE-2026-97044</td>
+        <td>HIGH</td>
+        <td>v0.56.0</td>
+        <td>0.64.0</td>
+    </tr>
+    <tr>
+        <td><code>golang.org/x/net</code></td>
+        <td>CVE-2026-97047</td>
+        <td>HIGH</td>
+        <td>v0.56.0</td>
+        <td>0.64.0</td>
     </tr>
     <tr>
         <td><code>golang.org/x/text</code></td>
@@ -610,12 +624,105 @@
         <td>v1.26.4</td>
         <td>1.26.9, 1.27.2</td>
     </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97044</td>
+        <td>HIGH</td>
+        <td>v1.26.4</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97047</td>
+        <td>HIGH</td>
+        <td>v1.26.4</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97048</td>
+        <td>HIGH</td>
+        <td>v1.26.4</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97049</td>
+        <td>HIGH</td>
+        <td>v1.26.4</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97053</td>
+        <td>HIGH</td>
+        <td>v1.26.4</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
 </table>
 <h4>No Misconfigurations found</h4>
 <h2>Image <code>quay.io/prometheus/node-exporter:v1.13.1</code></h2>
 
 <h3>Target <code>bin/node_exporter</code></h3>
-<h4>No Vulnerabilities found</h4>
+<h4>Vulnerabilities (7)</h4>
+<table>
+    <tr>
+        <th>Package</th>
+        <th>ID</th>
+        <th>Severity</th>
+        <th>Installed Version</th>
+        <th>Fixed Version</th>
+    </tr>
+    <tr>
+        <td><code>golang.org/x/net</code></td>
+        <td>CVE-2026-97044</td>
+        <td>HIGH</td>
+        <td>v0.62.0</td>
+        <td>0.64.0</td>
+    </tr>
+    <tr>
+        <td><code>golang.org/x/net</code></td>
+        <td>CVE-2026-97047</td>
+        <td>HIGH</td>
+        <td>v0.62.0</td>
+        <td>0.64.0</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97044</td>
+        <td>HIGH</td>
+        <td>v1.27.4</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97047</td>
+        <td>HIGH</td>
+        <td>v1.27.4</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97048</td>
+        <td>HIGH</td>
+        <td>v1.27.4</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97049</td>
+        <td>HIGH</td>
+        <td>v1.27.4</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97053</td>
+        <td>HIGH</td>
+        <td>v1.27.4</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+</table>
 <h4>No Misconfigurations found</h4>
 <h2>Image <code>registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.20.0</code></h2>
 
@@ -623,7 +730,7 @@
 <h4>No Vulnerabilities found</h4>
 <h4>No Misconfigurations found</h4>
 <h3>Target <code>kube-state-metrics</code></h3>
-<h4>Vulnerabilities (11)</h4>
+<h4>Vulnerabilities (18)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -652,6 +759,20 @@
         <td>HIGH</td>
         <td>v0.57.0</td>
         <td>0.60.0</td>
+    </tr>
+    <tr>
+        <td><code>golang.org/x/net</code></td>
+        <td>CVE-2026-97044</td>
+        <td>HIGH</td>
+        <td>v0.57.0</td>
+        <td>0.64.0</td>
+    </tr>
+    <tr>
+        <td><code>golang.org/x/net</code></td>
+        <td>CVE-2026-97047</td>
+        <td>HIGH</td>
+        <td>v0.57.0</td>
+        <td>0.64.0</td>
     </tr>
     <tr>
         <td><code>golang.org/x/text</code></td>
@@ -709,6 +830,41 @@
         <td>v1.26.6</td>
         <td>1.26.9, 1.27.2</td>
     </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97044</td>
+        <td>HIGH</td>
+        <td>v1.26.6</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97047</td>
+        <td>HIGH</td>
+        <td>v1.26.6</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97048</td>
+        <td>HIGH</td>
+        <td>v1.26.6</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97049</td>
+        <td>HIGH</td>
+        <td>v1.26.6</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97053</td>
+        <td>HIGH</td>
+        <td>v1.26.6</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
 </table>
 <h4>No Misconfigurations found</h4>
 <h2>Image <code>registry.k8s.io/kubectl:v1.34.13</code></h2>
@@ -717,7 +873,7 @@
 <h4>No Vulnerabilities found</h4>
 <h4>No Misconfigurations found</h4>
 <h3>Target <code>bin/kubectl</code></h3>
-<h4>Vulnerabilities (4)</h4>
+<h4>Vulnerabilities (11)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -748,14 +904,107 @@
         <td>0.60.0</td>
     </tr>
     <tr>
+        <td><code>golang.org/x/net</code></td>
+        <td>CVE-2026-97044</td>
+        <td>HIGH</td>
+        <td>v0.56.0</td>
+        <td>0.64.0</td>
+    </tr>
+    <tr>
+        <td><code>golang.org/x/net</code></td>
+        <td>CVE-2026-97047</td>
+        <td>HIGH</td>
+        <td>v0.56.0</td>
+        <td>0.64.0</td>
+    </tr>
+    <tr>
         <td><code>golang.org/x/text</code></td>
         <td>CVE-2026-56851</td>
         <td>HIGH</td>
         <td>v0.39.0</td>
         <td>0.41.0</td>
     </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97044</td>
+        <td>HIGH</td>
+        <td>v1.26.10</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97047</td>
+        <td>HIGH</td>
+        <td>v1.26.10</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97048</td>
+        <td>HIGH</td>
+        <td>v1.26.10</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97049</td>
+        <td>HIGH</td>
+        <td>v1.26.10</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97053</td>
+        <td>HIGH</td>
+        <td>v1.26.10</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
 </table>
 <h4>No Misconfigurations found</h4>
 <h3>Target <code>go-runner</code></h3>
-<h4>No Vulnerabilities found</h4>
+<h4>Vulnerabilities (5)</h4>
+<table>
+    <tr>
+        <th>Package</th>
+        <th>ID</th>
+        <th>Severity</th>
+        <th>Installed Version</th>
+        <th>Fixed Version</th>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97044</td>
+        <td>HIGH</td>
+        <td>v1.26.10</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97047</td>
+        <td>HIGH</td>
+        <td>v1.26.10</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97048</td>
+        <td>HIGH</td>
+        <td>v1.26.10</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97049</td>
+        <td>HIGH</td>
+        <td>v1.26.10</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97053</td>
+        <td>HIGH</td>
+        <td>v1.26.10</td>
+        <td>1.26.12, 1.27.5</td>
+    </tr>
+</table>
 <h4>No Misconfigurations found</h4>
