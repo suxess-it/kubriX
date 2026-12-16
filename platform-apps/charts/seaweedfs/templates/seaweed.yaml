@@ -10,6 +10,10 @@ spec:
   master:
     replicas: {{ .Values.seaweed.master.replicas }}
     volumeSizeLimitMB: 1024
+    {{- with .Values.seaweed.master.persistence }}
+    persistence:
+      {{- toYaml . | nindent 6 }}
+    {{- end }}
   volume:
     replicas: {{ .Values.seaweed.volume.replicas }}
     requests:
@@ -23,11 +27,10 @@ spec:
     ingress:
       {{- toYaml . | nindent 6 }}
     {{- end }}
+    {{- with .Values.seaweed.filer.persistence }}
     persistence:
-      enabled: true
-      resources:
-        requests:
-          storage: 1Gi
+      {{- toYaml . | nindent 6 }}
+    {{- end }}
     config: |
       [leveldb2]
       enabled = true
