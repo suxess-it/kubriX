@@ -40,7 +40,7 @@ Application fields such as `annotations`, `syncOptions`, `helmOptions`,
 Maps merge recursively; lists such as `syncOptions` replace the inherited list.
 
 Applications that store data in SeaweedFS set `seaweedfsConsumer: true`
-(`loki`, `mimir` and `velero` in `values-kubrix-default.yaml`). The `seaweedfs`
+(`loki`, `mimir`, `velero` and `kubecost` in `values-kubrix-default.yaml`). The `seaweedfs`
 application sets `consumerNamespacesParameter`, so its Application gets that helm
 parameter with its own namespace plus the namespaces of all enabled consumers, for
 example `{seaweedfs,loki,mimir,velero}`. Disabled or excluded applications are left

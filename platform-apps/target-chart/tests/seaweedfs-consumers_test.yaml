@@ -13,14 +13,14 @@ tests:
           path: spec.source.helm.parameters
           content: {name: seaweedfs-operator.watchNamespaces, value: "{seaweedfs,loki,mimir}"}
 
-  - it: kind watches loki and mimir
+  - it: kind watches kubecost, loki and mimir
     values:
       - ../values-kind.yaml
     documentSelector: {path: metadata.name, value: sx-seaweedfs}
     asserts:
       - contains:
           path: spec.source.helm.parameters
-          content: {name: seaweedfs-operator.watchNamespaces, value: "{seaweedfs,loki,mimir}"}
+          content: {name: seaweedfs-operator.watchNamespaces, value: "{seaweedfs,kubecost,loki,mimir}"}
 
   - it: kind-security watches only velero
     values:
