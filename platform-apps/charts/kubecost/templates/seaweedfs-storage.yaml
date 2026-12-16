@@ -1,0 +1,168 @@
+{{- if eq (include "kubecost.backend" .) "seaweedfs" }}
+{{- $storage := .Values.storage | default dict }}
+{{- $cluster := dig "seaweedfs" "cluster" (dict "name" "seaweedfs" "namespace" "seaweedfs") $storage }}
+{{- $bucket := $storage.bucket | default "kubecost" }}
+apiVersion: seaweed.seaweedfs.com/v1
+kind: S3Identity
+metadata:
+  name: kubecost
+  namespace: kubecost
+  annotations:
+    argocd.argoproj.io/sync-options: SkipDryRunOnMissingResource=true
+spec:
+  name: kubecost
+  seaweedRef:
+    {{- toYaml $cluster | nindent 4 }}
+---
+apiVersion: seaweed.seaweedfs.com/v1
+kind: S3Credentials
+metadata:
+  name: kubecost
+  namespace: kubecost
+  annotations:
+    argocd.argoproj.io/sync-options: SkipDryRunOnMissingResource=true
+spec:
+  identityRef:
+    name: kubecost
+  seaweedRef:
+    {{- toYaml $cluster | nindent 4 }}
+  secretRef:
+    name: kubecost-s3-credentials
+    accessKeyField: accessKey
+    secretKeyField: secretKey
+---
+apiVersion: seaweed.seaweedfs.com/v1
+kind: S3Policy
+metadata:
+  name: kubecost-rw
+  namespace: kubecost
+  annotations:
+    argocd.argoproj.io/sync-options: SkipDryRunOnMissingResource=true
+spec:
+  seaweedRef:
+    {{- toYaml $cluster | nindent 4 }}
+  statements:
+    - effect: Allow
+      actions: ["s3:ListBucket", "s3:ListBucketMultipartUploads", "s3:GetBucketLocation"]
+      resources: [{{ $bucket | quote }}]
+    - effect: Allow
+      actions: ["s3:GetObject", "s3:PutObject", "s3:DeleteObject",
+                "s3:AbortMultipartUpload", "s3:ListMultipartUploadParts"]
+      resources: [{{ printf "%s/*" $bucket | quote }}]
+---
+apiVersion: seaweed.seaweedfs.com/v1
+kind: S3PolicyBinding
+metadata:
+  name: kubecost-rw
+  namespace: kubecost
+  annotations:
+    argocd.argoproj.io/sync-options: SkipDryRunOnMissingResource=true
+spec:
+  seaweedRef:
+    {{- toYaml $cluster | nindent 4 }}
+  policyRef:
+    name: kubecost-rw
+  subjects:
+    - kind: S3Identity
+      name: kubecost
+---
+apiVersion: seaweed.seaweedfs.com/v1
+kind: Bucket
+metadata:
+  name: {{ $bucket }}
+  namespace: kubecost
+  annotations:
+    argocd.argoproj.io/sync-options: SkipDryRunOnMissingResource=true
+spec:
+  name: {{ $bucket }}
+  clusterRef:
+    {{- toYaml $cluster | nindent 4 }}
+  # keep the cost data when kubecost is removed
+  reclaimPolicy: Retain
+---
+# The operator writes the S3 keys as two plain fields; ESO templates the objstore config
+# kubecost expects from them. Kubecost reads it at startup, so rotated keys need a restart.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: kubecost-secret-reader
+  namespace: kubecost
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: kubecost-secret-reader
+  namespace: kubecost
+rules:
+  - apiGroups: [""]
+    resources: [secrets]
+    resourceNames: [kubecost-s3-credentials]
+    verbs: [get]
+  # needed by ESO to validate the store
+  - apiGroups: [authorization.k8s.io]
+    resources: [selfsubjectrulesreviews]
+    verbs: [create]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: kubecost-secret-reader
+  namespace: kubecost
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: kubecost-secret-reader
+subjects:
+  - kind: ServiceAccount
+    name: kubecost-secret-reader
+    namespace: kubecost
+---
+apiVersion: external-secrets.io/v1
+kind: SecretStore
+metadata:
+  name: kubecost-local
+  namespace: kubecost
+  annotations:
+    argocd.argoproj.io/sync-options: SkipDryRunOnMissingResource=true
+spec:
+  provider:
+    kubernetes:
+      remoteNamespace: kubecost
+      server:
+        url: https://kubernetes.default.svc
+        caProvider:
+          type: ConfigMap
+          name: kube-root-ca.crt
+          key: ca.crt
+      auth:
+        serviceAccount:
+          name: kubecost-secret-reader
+---
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: federated-store-es
+  namespace: kubecost
+  annotations:
+    argocd.argoproj.io/sync-options: SkipDryRunOnMissingResource=true
+spec:
+  refreshInterval: "15s"
+  secretStoreRef:
+    name: kubecost-local
+    kind: SecretStore
+  target:
+    name: federated-store
+    template:
+      data:
+        federated-store.yaml: |-
+          {{- include "kubecost.federatedStore" (dict "bucket" $bucket "endpoint" (printf "%s-filer.%s.svc:8333" $cluster.name $cluster.namespace) "region" "us-east-1" "insecure" true) | nindent 10 }}
+  data:
+  - secretKey: aws_access_key_id
+    remoteRef:
+      key: kubecost-s3-credentials
+      property: accessKey
+  - secretKey: aws_secret_access_key
+    remoteRef:
+      key: kubecost-s3-credentials
+      property: secretKey
+{{- end }}

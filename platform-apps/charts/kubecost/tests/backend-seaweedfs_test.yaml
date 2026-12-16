@@ -1,0 +1,107 @@
+suite: seaweedfs backend (default)
+templates:
+  - federated-store-es.yaml
+  - seaweedfs-storage.yaml
+values:
+  - ../values-kubrix-default.yaml
+tests:
+  - it: kubecost gets its own retained bucket, identity and bucket-scoped policy
+    template: seaweedfs-storage.yaml
+    asserts:
+      - containsDocument: {kind: S3Identity, apiVersion: seaweed.seaweedfs.com/v1, name: kubecost, any: true}
+      - equal:
+          path: spec
+          value:
+            name: kubecost
+            clusterRef: {name: seaweedfs, namespace: seaweedfs}
+            reclaimPolicy: Retain
+        documentSelector: {path: kind, value: Bucket}
+      - equal:
+          path: spec.secretRef
+          value: {name: kubecost-s3-credentials, accessKeyField: accessKey, secretKeyField: secretKey}
+        documentSelector: {path: kind, value: S3Credentials}
+      - equal:
+          path: "spec.statements[0].resources"
+          value: [kubecost]
+        documentSelector: {path: kind, value: S3Policy}
+      - equal:
+          path: "spec.statements[1].resources"
+          value: [kubecost/*]
+        documentSelector: {path: kind, value: S3Policy}
+      - equal:
+          path: spec.subjects
+          value: [{kind: S3Identity, name: kubecost}]
+        documentSelector: {path: kind, value: S3PolicyBinding}
+
+  - it: a namespaced store can read only the operator-generated secret
+    template: seaweedfs-storage.yaml
+    asserts:
+      - equal:
+          path: spec.provider.kubernetes
+          value:
+            remoteNamespace: kubecost
+            server:
+              url: https://kubernetes.default.svc
+              caProvider: {type: ConfigMap, name: kube-root-ca.crt, key: ca.crt}
+            auth:
+              serviceAccount: {name: kubecost-secret-reader}
+        documentSelector: {path: kind, value: SecretStore}
+      - equal:
+          path: rules
+          value:
+            - apiGroups: [""]
+              resources: [secrets]
+              resourceNames: [kubecost-s3-credentials]
+              verbs: [get]
+            - apiGroups: [authorization.k8s.io]
+              resources: [selfsubjectrulesreviews]
+              verbs: [create]
+        documentSelector: {path: kind, value: Role}
+      - equal:
+          path: subjects
+          value: [{kind: ServiceAccount, name: kubecost-secret-reader, namespace: kubecost}]
+        documentSelector: {path: kind, value: RoleBinding}
+
+  - it: federated-store is templated from the operator secret, not OpenBao
+    template: seaweedfs-storage.yaml
+    documentSelector: {path: kind, value: ExternalSecret}
+    asserts:
+      - equal: {path: spec.secretStoreRef, value: {name: kubecost-local, kind: SecretStore}}
+      - equal: {path: spec.target.name, value: federated-store}
+      - equal:
+          path: spec.target.template.data["federated-store.yaml"]
+          value: |-
+            type: S3
+            config:
+              bucket: kubecost
+              endpoint: seaweedfs-filer.seaweedfs.svc:8333
+              region: us-east-1
+              insecure: true
+              access_key: "{{ .aws_access_key_id }}"
+              secret_key: "{{ .aws_secret_access_key }}"
+      - equal:
+          path: spec.data
+          value:
+            - secretKey: aws_access_key_id
+              remoteRef: {key: kubecost-s3-credentials, property: accessKey}
+            - secretKey: aws_secret_access_key
+              remoteRef: {key: kubecost-s3-credentials, property: secretKey}
+
+  - it: a custom seaweedfs cluster ref changes the filer endpoint
+    template: seaweedfs-storage.yaml
+    documentSelector: {path: kind, value: ExternalSecret}
+    set:
+      storage.seaweedfs.cluster: {name: s3, namespace: storage}
+    asserts:
+      - matchRegex:
+          path: spec.target.template.data["federated-store.yaml"]
+          pattern: 'endpoint: s3-filer\.storage\.svc:8333'
+
+  - it: no OpenBao ExternalSecret for seaweedfs
+    template: federated-store-es.yaml
+    asserts:
+      - hasDocuments: {count: 0}
+
+  - it: nothing references minio
+    asserts:
+      - notMatchRegexRaw: {pattern: "(?i)minio"}
