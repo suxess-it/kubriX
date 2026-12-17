@@ -1,3 +1,15 @@
+{{- $storage := .Values.storage | default dict }}
+{{- $external := $storage.external | default dict }}
+{{- $credentials := $external.credentials | default dict }}
+{{- if and (eq (include "kubecost.backend" .) "external") (not $credentials.existingSecret) }}
+{{- $path := $credentials.openbaoPath | default "kubrix-kv/data/kubecost/s3" }}
+{{- $config := dict
+  "bucket" ($storage.bucket | default "kubecost")
+  "endpoint" (required "storage.external.endpoint is required for the external backend" $external.endpoint)
+  "region" (required "storage.external.region is required for the external backend" $external.region)
+  "insecure" $external.insecure
+  "caFile" $external.caFile }}
+# S3 credentials for the external backend, stored in OpenBao.
 apiVersion: external-secrets.io/v1
 kind: ExternalSecret
 metadata:
@@ -13,21 +25,14 @@ spec:
     template:
       data:
         federated-store.yaml: |-
-          type: S3
-          config:
-            bucket: kubecost
-            endpoint: sx-minio.minio.svc.cluster.local:9000
-            region: minio
-            access_key: "{{ `{{ .aws_access_key_id }}` }}"
-            secret_key: "{{ `{{ .aws_secret_access_key }}` }}"
-            http_config:
-              insecure_skip_verify: true # demo only
+          {{- include "kubecost.federatedStore" $config | nindent 10 }}
   data:
   - secretKey: aws_access_key_id
     remoteRef:
-      key: kubrix-kv/data/minio/base
-      property: username
+      key: {{ $path }}
+      property: access_key_id
   - secretKey: aws_secret_access_key
     remoteRef:
-      key: kubrix-kv/data/minio/base
-      property: password
+      key: {{ $path }}
+      property: secret_access_key
+{{- end }}

@@ -1,4 +1,27 @@
-cost-analyzer:  
+# federated storage (mandatory for kubecost 2.9), see README.md
+storage:
+  # seaweedfs | external
+  backend: seaweedfs
+  bucket: kubecost
+  seaweedfs:
+    cluster:
+      name: seaweedfs
+      namespace: seaweedfs
+  external:
+    # objstore format: host[:port], no scheme
+    endpoint: ""
+    region: ""
+    # true for plain HTTP
+    insecure: false
+    # CA file path inside the kubecost pods (mount it via cost-analyzer values)
+    caFile: ""
+    credentials:
+      # true: no ExternalSecret, provide the secret federated-store (key federated-store.yaml) yourself
+      existingSecret: false
+      # OpenBao path with the properties access_key_id and secret_access_key
+      openbaoPath: kubrix-kv/data/kubecost/s3
+
+cost-analyzer:
   global:
     clusterId: "kubrix"
     federatedStorage:

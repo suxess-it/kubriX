@@ -1264,10 +1264,14 @@ while IFS= read -r value_file; do
   fi
 done <<< "$bootstrap_value_files"
 # Order status output by numeric sync wave (missing annotation means wave 0), then name.
-base_apps=$(helm template platform-apps/target-chart "${target_chart_value_args[@]}" | yq --no-doc -r 'select(.kind == "Application") | [(.metadata.annotations."argocd.argoproj.io/sync-wave" // "0"), .metadata.name] | @tsv' | LC_ALL=C sort -k1,1n -k2,2 | cut -f2 | tr '\n' ' ')
+target_apps=$(helm template platform-apps/target-chart "${target_chart_value_args[@]}")
+base_apps=$(yq --no-doc -r 'select(.kind == "Application") | [(.metadata.annotations."argocd.argoproj.io/sync-wave" // "0"), .metadata.name] | @tsv' <<< "$target_apps" | LC_ALL=C sort -k1,1n -k2,2 | cut -f2 | tr '\n' ' ')
 # SeaweedFS installs namespaced RBAC for its S3 consumers before their apps sync.
+#   The target chart passes the consumer namespaces as a parameter; older target charts don't, they use loki and mimir.
 if [[ " ${base_apps} " == *" sx-seaweedfs "* ]]; then
-  for namespace in loki mimir; do
+  seaweedfs_namespaces=$(yq --no-doc -r 'select(.kind == "Application" and .metadata.name == "sx-seaweedfs") | .spec.source.helm.parameters[] | select(.name == "seaweedfs-operator.watchNamespaces") | .value | sub("[{}]"; "") | split(",") | .[]' <<< "$target_apps")
+  for namespace in ${seaweedfs_namespaces:-loki mimir}; do
+    [[ "$namespace" == seaweedfs ]] && continue
     kubectl get ns "$namespace" >/dev/null 2>&1 || kubectl create ns "$namespace"
   done
 fi

@@ -1,0 +1,83 @@
+suite: external backend
+templates:
+  - federated-store-es.yaml
+  - seaweedfs-storage.yaml
+values:
+  - ../values-kubrix-default.yaml
+set:
+  storage.backend: external
+  storage.external.endpoint: s3.example.com
+  storage.external.region: eu-central-1
+tests:
+  - it: no seaweedfs resources
+    template: seaweedfs-storage.yaml
+    asserts:
+      - hasDocuments: {count: 0}
+
+  - it: credentials come from OpenBao by default
+    template: federated-store-es.yaml
+    asserts:
+      - equal: {path: spec.secretStoreRef, value: {name: openbao-backend, kind: ClusterSecretStore}}
+      - equal: {path: spec.target.name, value: federated-store}
+      - equal:
+          path: spec.target.template.data["federated-store.yaml"]
+          value: |-
+            type: S3
+            config:
+              bucket: kubecost
+              endpoint: s3.example.com
+              region: eu-central-1
+              access_key: "{{ .aws_access_key_id }}"
+              secret_key: "{{ .aws_secret_access_key }}"
+      - equal:
+          path: spec.data
+          value:
+            - secretKey: aws_access_key_id
+              remoteRef: {key: kubrix-kv/data/kubecost/s3, property: access_key_id}
+            - secretKey: aws_secret_access_key
+              remoteRef: {key: kubrix-kv/data/kubecost/s3, property: secret_access_key}
+
+  - it: the OpenBao path and bucket are configurable
+    template: federated-store-es.yaml
+    set:
+      storage.bucket: cost-data
+      storage.external.credentials.openbaoPath: kubrix-kv/data/cost/aws
+    asserts:
+      - equal: {path: "spec.data[0].remoteRef.key", value: kubrix-kv/data/cost/aws}
+      - matchRegex:
+          path: spec.target.template.data["federated-store.yaml"]
+          pattern: 'bucket: cost-data'
+
+  - it: plain HTTP and a custom CA are passed to the objstore config
+    template: federated-store-es.yaml
+    set:
+      storage.external.insecure: true
+      storage.external.caFile: /etc/ssl/custom/ca.crt
+    asserts:
+      - matchRegex:
+          path: spec.target.template.data["federated-store.yaml"]
+          pattern: "insecure: true\n"
+      - matchRegex:
+          path: spec.target.template.data["federated-store.yaml"]
+          pattern: "http_config:\n    tls_config:\n      ca_file: /etc/ssl/custom/ca.crt"
+
+  - it: existingSecret skips the ExternalSecret
+    template: federated-store-es.yaml
+    set:
+      storage.external.credentials.existingSecret: true
+    asserts:
+      - hasDocuments: {count: 0}
+
+  - it: endpoint is required
+    template: federated-store-es.yaml
+    set:
+      storage.external.endpoint: ""
+    asserts:
+      - failedTemplate: {errorPattern: storage.external.endpoint is required}
+
+  - it: region is required
+    template: federated-store-es.yaml
+    set:
+      storage.external.region: ""
+    asserts:
+      - failedTemplate: {errorPattern: storage.external.region is required}
