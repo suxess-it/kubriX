@@ -1,7 +1,7 @@
 <h2>Image <code>ghcr.io/grafana/alloy-operator:1.16.0</code></h2>
 
 <h3>Target <code>ghcr.io/grafana/alloy-operator:1.16.0 (redhat 9.8)</code></h3>
-<h4>Vulnerabilities (57)</h4>
+<h4>Vulnerabilities (59)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -163,6 +163,13 @@
         <td>HIGH</td>
         <td>1.21.1-10.el9_8</td>
         <td>1.21.1-10.el9_9.2</td>
+    </tr>
+    <tr>
+        <td><code>krb5-libs</code></td>
+        <td>CVE-2026-137717</td>
+        <td>HIGH</td>
+        <td>1.21.1-10.el9_8</td>
+        <td></td>
     </tr>
     <tr>
         <td><code>krb5-libs</code></td>
@@ -373,6 +380,13 @@
         <td>HIGH</td>
         <td>10.40-6.el9</td>
         <td>10.40-7.el9_8</td>
+    </tr>
+    <tr>
+        <td><code>shadow-utils</code></td>
+        <td>CVE-2026-150246</td>
+        <td>HIGH</td>
+        <td>2:4.9-16.el9</td>
+        <td></td>
     </tr>
     <tr>
         <td><code>sqlite-libs</code></td>
@@ -664,7 +678,7 @@
 <h2>Image <code>quay.io/prometheus/node-exporter:v1.13.1</code></h2>
 
 <h3>Target <code>bin/node_exporter</code></h3>
-<h4>Vulnerabilities (7)</h4>
+<h4>Vulnerabilities (8)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -714,6 +728,13 @@
         <td>HIGH</td>
         <td>v1.27.4</td>
         <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97050</td>
+        <td>HIGH</td>
+        <td>v1.27.4</td>
+        <td>1.27.5</td>
     </tr>
     <tr>
         <td><code>stdlib</code></td>

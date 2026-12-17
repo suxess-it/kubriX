@@ -1,7 +1,7 @@
 <h2>Image <code>docker.io/dserio83/velero-api:0.3.1</code></h2>
 
 <h3>Target <code>docker.io/dserio83/velero-api:0.3.1 (debian 12.11)</code></h3>
-<h4>Vulnerabilities (255)</h4>
+<h4>Vulnerabilities (259)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -509,6 +509,13 @@
     </tr>
     <tr>
         <td><code>libgssapi-krb5-2</code></td>
+        <td>CVE-2026-137717</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u3</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libgssapi-krb5-2</code></td>
         <td>CVE-2026-40355</td>
         <td>HIGH</td>
         <td>1.20.1-2+deb12u3</td>
@@ -621,6 +628,13 @@
     </tr>
     <tr>
         <td><code>libk5crypto3</code></td>
+        <td>CVE-2026-137717</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u3</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libk5crypto3</code></td>
         <td>CVE-2026-40355</td>
         <td>HIGH</td>
         <td>1.20.1-2+deb12u3</td>
@@ -733,6 +747,13 @@
     </tr>
     <tr>
         <td><code>libkrb5-3</code></td>
+        <td>CVE-2026-137717</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u3</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libkrb5-3</code></td>
         <td>CVE-2026-40355</td>
         <td>HIGH</td>
         <td>1.20.1-2+deb12u3</td>
@@ -839,6 +860,13 @@
     <tr>
         <td><code>libkrb5support0</code></td>
         <td>CVE-2026-119079</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u3</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libkrb5support0</code></td>
+        <td>CVE-2026-137717</td>
         <td>HIGH</td>
         <td>1.20.1-2+deb12u3</td>
         <td></td>
@@ -3248,7 +3276,7 @@
 <h2>Image <code>docker.io/dserio83/velero-watchdog:0.1.8</code></h2>
 
 <h3>Target <code>docker.io/dserio83/velero-watchdog:0.1.8 (debian 12.10)</code></h3>
-<h4>Vulnerabilities (217)</h4>
+<h4>Vulnerabilities (221)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -3770,6 +3798,13 @@
     </tr>
     <tr>
         <td><code>libgssapi-krb5-2</code></td>
+        <td>CVE-2026-137717</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u2</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libgssapi-krb5-2</code></td>
         <td>CVE-2026-40355</td>
         <td>HIGH</td>
         <td>1.20.1-2+deb12u2</td>
@@ -3882,6 +3917,13 @@
     </tr>
     <tr>
         <td><code>libk5crypto3</code></td>
+        <td>CVE-2026-137717</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u2</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libk5crypto3</code></td>
         <td>CVE-2026-40355</td>
         <td>HIGH</td>
         <td>1.20.1-2+deb12u2</td>
@@ -3994,6 +4036,13 @@
     </tr>
     <tr>
         <td><code>libkrb5-3</code></td>
+        <td>CVE-2026-137717</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u2</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libkrb5-3</code></td>
         <td>CVE-2026-40355</td>
         <td>HIGH</td>
         <td>1.20.1-2+deb12u2</td>
@@ -4100,6 +4149,13 @@
     <tr>
         <td><code>libkrb5support0</code></td>
         <td>CVE-2026-119079</td>
+        <td>HIGH</td>
+        <td>1.20.1-2+deb12u2</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libkrb5support0</code></td>
+        <td>CVE-2026-137717</td>
         <td>HIGH</td>
         <td>1.20.1-2+deb12u2</td>
         <td></td>

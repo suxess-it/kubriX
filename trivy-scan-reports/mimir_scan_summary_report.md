@@ -280,7 +280,7 @@
 <h2>Image <code>docker.io/nginxinc/nginx-unprivileged:1.29-alpine</code></h2>
 
 <h3>Target <code>docker.io/nginxinc/nginx-unprivileged:1.29-alpine (alpine 3.23.4)</code></h3>
-<h4>Vulnerabilities (71)</h4>
+<h4>Vulnerabilities (74)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -304,11 +304,25 @@
         <td>1.37.0-r31</td>
     </tr>
     <tr>
+        <td><code>busybox</code></td>
+        <td>CVE-2026-38754</td>
+        <td>HIGH</td>
+        <td>1.37.0-r30</td>
+        <td>1.37.0-r32</td>
+    </tr>
+    <tr>
         <td><code>busybox-binsh</code></td>
         <td>CVE-2026-140044</td>
         <td>HIGH</td>
         <td>1.37.0-r30</td>
         <td>1.37.0-r31</td>
+    </tr>
+    <tr>
+        <td><code>busybox-binsh</code></td>
+        <td>CVE-2026-38754</td>
+        <td>HIGH</td>
+        <td>1.37.0-r30</td>
+        <td>1.37.0-r32</td>
     </tr>
     <tr>
         <td><code>c-ares</code></td>
@@ -771,6 +785,13 @@
         <td>HIGH</td>
         <td>1.37.0-r30</td>
         <td>1.37.0-r31</td>
+    </tr>
+    <tr>
+        <td><code>ssl_client</code></td>
+        <td>CVE-2026-38754</td>
+        <td>HIGH</td>
+        <td>1.37.0-r30</td>
+        <td>1.37.0-r32</td>
     </tr>
     <tr>
         <td><code>tiff</code></td>

@@ -76,7 +76,7 @@
 </table>
 <h4>No Misconfigurations found</h4>
 <h3>Target <code>usr/bin/mc</code></h3>
-<h4>Vulnerabilities (14)</h4>
+<h4>Vulnerabilities (15)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -175,6 +175,13 @@
         <td>HIGH</td>
         <td>v1.27.1</td>
         <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97050</td>
+        <td>HIGH</td>
+        <td>v1.27.1</td>
+        <td>1.27.5</td>
     </tr>
     <tr>
         <td><code>stdlib</code></td>
@@ -263,7 +270,7 @@
 </table>
 <h4>No Misconfigurations found</h4>
 <h3>Target <code>usr/bin/mcli</code></h3>
-<h4>Vulnerabilities (14)</h4>
+<h4>Vulnerabilities (15)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -365,6 +372,13 @@
     </tr>
     <tr>
         <td><code>stdlib</code></td>
+        <td>CVE-2026-97050</td>
+        <td>HIGH</td>
+        <td>v1.27.1</td>
+        <td>1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
         <td>CVE-2026-97053</td>
         <td>HIGH</td>
         <td>v1.27.1</td>
@@ -373,7 +387,7 @@
 </table>
 <h4>No Misconfigurations found</h4>
 <h3>Target <code>usr/bin/silo</code></h3>
-<h4>Vulnerabilities (26)</h4>
+<h4>Vulnerabilities (27)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -556,6 +570,13 @@
         <td>HIGH</td>
         <td>v1.27.1</td>
         <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97050</td>
+        <td>HIGH</td>
+        <td>v1.27.1</td>
+        <td>1.27.5</td>
     </tr>
     <tr>
         <td><code>stdlib</code></td>

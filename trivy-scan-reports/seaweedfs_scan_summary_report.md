@@ -4,7 +4,7 @@
 <h4>No Vulnerabilities found</h4>
 <h4>No Misconfigurations found</h4>
 <h3>Target <code>manager</code></h3>
-<h4>Vulnerabilities (7)</h4>
+<h4>Vulnerabilities (8)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -54,6 +54,13 @@
         <td>HIGH</td>
         <td>v1.27.4</td>
         <td>1.26.12, 1.27.5</td>
+    </tr>
+    <tr>
+        <td><code>stdlib</code></td>
+        <td>CVE-2026-97050</td>
+        <td>HIGH</td>
+        <td>v1.27.4</td>
+        <td>1.27.5</td>
     </tr>
     <tr>
         <td><code>stdlib</code></td>

@@ -1,7 +1,7 @@
 <h2>Image <code>quay.io/frrouting/frr:10.6.2</code></h2>
 
 <h3>Target <code>quay.io/frrouting/frr:10.6.2 (alpine 3.22.5)</code></h3>
-<h4>Vulnerabilities (51)</h4>
+<h4>Vulnerabilities (59)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -18,11 +18,25 @@
         <td>1.37.0-r21</td>
     </tr>
     <tr>
+        <td><code>busybox</code></td>
+        <td>CVE-2026-38754</td>
+        <td>HIGH</td>
+        <td>1.37.0-r20</td>
+        <td>1.37.0-r22</td>
+    </tr>
+    <tr>
         <td><code>busybox-binsh</code></td>
         <td>CVE-2026-140044</td>
         <td>HIGH</td>
         <td>1.37.0-r20</td>
         <td>1.37.0-r21</td>
+    </tr>
+    <tr>
+        <td><code>busybox-binsh</code></td>
+        <td>CVE-2026-38754</td>
+        <td>HIGH</td>
+        <td>1.37.0-r20</td>
+        <td>1.37.0-r22</td>
     </tr>
     <tr>
         <td><code>libcrypto3</code></td>
@@ -347,11 +361,53 @@
         <td>3.12.15-r0</td>
     </tr>
     <tr>
+        <td><code>sqlite-libs</code></td>
+        <td>CVE-2026-11822</td>
+        <td>HIGH</td>
+        <td>3.49.2-r1</td>
+        <td>3.49.2-r2</td>
+    </tr>
+    <tr>
+        <td><code>sqlite-libs</code></td>
+        <td>CVE-2026-11824</td>
+        <td>HIGH</td>
+        <td>3.49.2-r1</td>
+        <td>3.49.2-r2</td>
+    </tr>
+    <tr>
+        <td><code>sqlite-libs</code></td>
+        <td>CVE-2026-119373</td>
+        <td>HIGH</td>
+        <td>3.49.2-r1</td>
+        <td>3.49.2-r2</td>
+    </tr>
+    <tr>
+        <td><code>sqlite-libs</code></td>
+        <td>CVE-2026-119374</td>
+        <td>HIGH</td>
+        <td>3.49.2-r1</td>
+        <td>3.49.2-r2</td>
+    </tr>
+    <tr>
+        <td><code>sqlite-libs</code></td>
+        <td>CVE-2026-119379</td>
+        <td>HIGH</td>
+        <td>3.49.2-r1</td>
+        <td>3.49.2-r2</td>
+    </tr>
+    <tr>
         <td><code>ssl_client</code></td>
         <td>CVE-2026-140044</td>
         <td>HIGH</td>
         <td>1.37.0-r20</td>
         <td>1.37.0-r21</td>
+    </tr>
+    <tr>
+        <td><code>ssl_client</code></td>
+        <td>CVE-2026-38754</td>
+        <td>HIGH</td>
+        <td>1.37.0-r20</td>
+        <td>1.37.0-r22</td>
     </tr>
     <tr>
         <td><code>zlib</code></td>
@@ -452,7 +508,7 @@
 <h2>Image <code>quay.io/metallb/frr-k8s:v0.0.27</code></h2>
 
 <h3>Target <code>quay.io/metallb/frr-k8s:v0.0.27 (alpine 3.24.2)</code></h3>
-<h4>Vulnerabilities (10)</h4>
+<h4>Vulnerabilities (13)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -469,11 +525,25 @@
         <td>1.37.0-r32</td>
     </tr>
     <tr>
+        <td><code>busybox</code></td>
+        <td>CVE-2026-38754</td>
+        <td>HIGH</td>
+        <td>1.37.0-r31</td>
+        <td>1.37.0-r33</td>
+    </tr>
+    <tr>
         <td><code>busybox-binsh</code></td>
         <td>CVE-2026-140044</td>
         <td>HIGH</td>
         <td>1.37.0-r31</td>
         <td>1.37.0-r32</td>
+    </tr>
+    <tr>
+        <td><code>busybox-binsh</code></td>
+        <td>CVE-2026-38754</td>
+        <td>HIGH</td>
+        <td>1.37.0-r31</td>
+        <td>1.37.0-r33</td>
     </tr>
     <tr>
         <td><code>libcrypto3</code></td>
@@ -523,6 +593,13 @@
         <td>HIGH</td>
         <td>1.37.0-r31</td>
         <td>1.37.0-r32</td>
+    </tr>
+    <tr>
+        <td><code>ssl_client</code></td>
+        <td>CVE-2026-38754</td>
+        <td>HIGH</td>
+        <td>1.37.0-r31</td>
+        <td>1.37.0-r33</td>
     </tr>
     <tr>
         <td><code>zlib</code></td>

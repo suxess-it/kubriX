@@ -1,7 +1,7 @@
 <h2>Image <code>badouralix/curl-jq:alpine</code></h2>
 
 <h3>Target <code>badouralix/curl-jq:alpine (alpine 3.24.3)</code></h3>
-<h4>Vulnerabilities (9)</h4>
+<h4>Vulnerabilities (12)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -18,11 +18,25 @@
         <td>1.37.0-r32</td>
     </tr>
     <tr>
+        <td><code>busybox</code></td>
+        <td>CVE-2026-38754</td>
+        <td>HIGH</td>
+        <td>1.37.0-r31</td>
+        <td>1.37.0-r33</td>
+    </tr>
+    <tr>
         <td><code>busybox-binsh</code></td>
         <td>CVE-2026-140044</td>
         <td>HIGH</td>
         <td>1.37.0-r31</td>
         <td>1.37.0-r32</td>
+    </tr>
+    <tr>
+        <td><code>busybox-binsh</code></td>
+        <td>CVE-2026-38754</td>
+        <td>HIGH</td>
+        <td>1.37.0-r31</td>
+        <td>1.37.0-r33</td>
     </tr>
     <tr>
         <td><code>curl</code></td>
@@ -72,6 +86,13 @@
         <td>HIGH</td>
         <td>1.37.0-r31</td>
         <td>1.37.0-r32</td>
+    </tr>
+    <tr>
+        <td><code>ssl_client</code></td>
+        <td>CVE-2026-38754</td>
+        <td>HIGH</td>
+        <td>1.37.0-r31</td>
+        <td>1.37.0-r33</td>
     </tr>
 </table>
 <h4>No Misconfigurations found</h4>
@@ -412,7 +433,7 @@
 <h2>Image <code>icr.io/kubecost/cost-model:2.9.7</code></h2>
 
 <h3>Target <code>icr.io/kubecost/cost-model:2.9.7 (redhat 9.8)</code></h3>
-<h4>Vulnerabilities (73)</h4>
+<h4>Vulnerabilities (75)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -468,14 +489,14 @@
         <td>CVE-2026-143951</td>
         <td>HIGH</td>
         <td>1:1.12.20-8.el9</td>
-        <td></td>
+        <td>1:1.12.20-10.el9_9.1</td>
     </tr>
     <tr>
         <td><code>dbus-common</code></td>
         <td>CVE-2026-143951</td>
         <td>HIGH</td>
         <td>1:1.12.20-8.el9</td>
-        <td></td>
+        <td>1:1.12.20-10.el9_9.1</td>
     </tr>
     <tr>
         <td><code>expat</code></td>
@@ -489,7 +510,7 @@
         <td>CVE-2026-137992</td>
         <td>HIGH</td>
         <td>2.5.0-6.el9_8.1</td>
-        <td></td>
+        <td>2.5.0-9.el9_9.11</td>
     </tr>
     <tr>
         <td><code>expat</code></td>
@@ -637,6 +658,13 @@
         <td>HIGH</td>
         <td>1.21.1-10.el9_8</td>
         <td>1.21.1-10.el9_9.2</td>
+    </tr>
+    <tr>
+        <td><code>krb5-libs</code></td>
+        <td>CVE-2026-137717</td>
+        <td>HIGH</td>
+        <td>1.21.1-10.el9_8</td>
+        <td></td>
     </tr>
     <tr>
         <td><code>krb5-libs</code></td>
@@ -882,6 +910,13 @@
         <td>HIGH</td>
         <td>10.40-6.el9</td>
         <td>10.40-7.el9_8</td>
+    </tr>
+    <tr>
+        <td><code>shadow-utils</code></td>
+        <td>CVE-2026-150246</td>
+        <td>HIGH</td>
+        <td>2:4.9-16.el9</td>
+        <td></td>
     </tr>
     <tr>
         <td><code>sqlite-libs</code></td>
@@ -1411,7 +1446,7 @@
 <h2>Image <code>icr.io/kubecost/frontend:2.9.7</code></h2>
 
 <h3>Target <code>icr.io/kubecost/frontend:2.9.7 (redhat 9.8)</code></h3>
-<h4>Vulnerabilities (115)</h4>
+<h4>Vulnerabilities (117)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -1467,14 +1502,14 @@
         <td>CVE-2026-143951</td>
         <td>HIGH</td>
         <td>1:1.12.20-8.el9</td>
-        <td></td>
+        <td>1:1.12.20-10.el9_9.1</td>
     </tr>
     <tr>
         <td><code>dbus-common</code></td>
         <td>CVE-2026-143951</td>
         <td>HIGH</td>
         <td>1:1.12.20-8.el9</td>
-        <td></td>
+        <td>1:1.12.20-10.el9_9.1</td>
     </tr>
     <tr>
         <td><code>expat</code></td>
@@ -1488,7 +1523,7 @@
         <td>CVE-2026-137992</td>
         <td>HIGH</td>
         <td>2.5.0-6.el9_8.1</td>
-        <td></td>
+        <td>2.5.0-9.el9_9.11</td>
     </tr>
     <tr>
         <td><code>expat</code></td>
@@ -1636,6 +1671,13 @@
         <td>HIGH</td>
         <td>1.21.1-10.el9_8</td>
         <td>1.21.1-10.el9_9.2</td>
+    </tr>
+    <tr>
+        <td><code>krb5-libs</code></td>
+        <td>CVE-2026-137717</td>
+        <td>HIGH</td>
+        <td>1.21.1-10.el9_8</td>
+        <td></td>
     </tr>
     <tr>
         <td><code>krb5-libs</code></td>
@@ -2177,6 +2219,13 @@
         <td>10.40-7.el9_8</td>
     </tr>
     <tr>
+        <td><code>shadow-utils</code></td>
+        <td>CVE-2026-150246</td>
+        <td>HIGH</td>
+        <td>2:4.9-16.el9</td>
+        <td></td>
+    </tr>
+    <tr>
         <td><code>sqlite-libs</code></td>
         <td>CVE-2026-11822</td>
         <td>HIGH</td>
@@ -2230,7 +2279,7 @@
 <h2>Image <code>icr.io/kubecost/modeling:v0.1.34</code></h2>
 
 <h3>Target <code>icr.io/kubecost/modeling:v0.1.34 (redhat 9.7)</code></h3>
-<h4>Vulnerabilities (93)</h4>
+<h4>Vulnerabilities (95)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -2286,7 +2335,7 @@
         <td>CVE-2026-137992</td>
         <td>HIGH</td>
         <td>2.5.0-5.el9_7.1</td>
-        <td></td>
+        <td>2.5.0-9.el9_9.11</td>
     </tr>
     <tr>
         <td><code>expat</code></td>
@@ -2476,6 +2525,13 @@
         <td>HIGH</td>
         <td>1.21.1-8.el9_6</td>
         <td>1.21.1-10.el9_9.2</td>
+    </tr>
+    <tr>
+        <td><code>krb5-libs</code></td>
+        <td>CVE-2026-137717</td>
+        <td>HIGH</td>
+        <td>1.21.1-8.el9_6</td>
+        <td></td>
     </tr>
     <tr>
         <td><code>krb5-libs</code></td>
@@ -2854,6 +2910,13 @@
         <td>HIGH</td>
         <td>3.12.12-1.el9_7</td>
         <td>3.12.15-1.el9_8</td>
+    </tr>
+    <tr>
+        <td><code>shadow-utils</code></td>
+        <td>CVE-2026-150246</td>
+        <td>HIGH</td>
+        <td>2:4.9-15.el9</td>
+        <td></td>
     </tr>
     <tr>
         <td><code>sqlite-libs</code></td>
