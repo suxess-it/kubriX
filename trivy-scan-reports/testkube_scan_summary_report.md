@@ -1358,7 +1358,7 @@
 <h2>Image <code>docker.io/kubeshop/testkube-api-server:2.17.0</code></h2>
 
 <h3>Target <code>docker.io/kubeshop/testkube-api-server:2.17.0 (alpine 3.24.4)</code></h3>
-<h4>Vulnerabilities (10)</h4>
+<h4>Vulnerabilities (13)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -1369,6 +1369,13 @@
     </tr>
     <tr>
         <td><code>busybox</code></td>
+        <td>CVE-2026-124747</td>
+        <td>HIGH</td>
+        <td>1.37.0-r31</td>
+        <td>1.37.0-r35</td>
+    </tr>
+    <tr>
+        <td><code>busybox</code></td>
         <td>CVE-2026-140044</td>
         <td>HIGH</td>
         <td>1.37.0-r31</td>
@@ -1383,6 +1390,13 @@
     </tr>
     <tr>
         <td><code>busybox-binsh</code></td>
+        <td>CVE-2026-124747</td>
+        <td>HIGH</td>
+        <td>1.37.0-r31</td>
+        <td>1.37.0-r35</td>
+    </tr>
+    <tr>
+        <td><code>busybox-binsh</code></td>
         <td>CVE-2026-140044</td>
         <td>HIGH</td>
         <td>1.37.0-r31</td>
@@ -1422,6 +1436,13 @@
         <td>HIGH</td>
         <td>3.5.9-r1</td>
         <td>3.5.9-r2</td>
+    </tr>
+    <tr>
+        <td><code>ssl_client</code></td>
+        <td>CVE-2026-124747</td>
+        <td>HIGH</td>
+        <td>1.37.0-r31</td>
+        <td>1.37.0-r35</td>
     </tr>
     <tr>
         <td><code>ssl_client</code></td>
@@ -1510,7 +1531,7 @@
 <h2>Image <code>docker.io/kubeshop/testkube-kubectl:1.37.1</code></h2>
 
 <h3>Target <code>docker.io/kubeshop/testkube-kubectl:1.37.1 (alpine 3.24.2)</code></h3>
-<h4>Vulnerabilities (16)</h4>
+<h4>Vulnerabilities (19)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -1528,6 +1549,13 @@
     </tr>
     <tr>
         <td><code>busybox</code></td>
+        <td>CVE-2026-124747</td>
+        <td>HIGH</td>
+        <td>1.37.0-r31</td>
+        <td>1.37.0-r35</td>
+    </tr>
+    <tr>
+        <td><code>busybox</code></td>
         <td>CVE-2026-140044</td>
         <td>HIGH</td>
         <td>1.37.0-r31</td>
@@ -1539,6 +1567,13 @@
         <td>HIGH</td>
         <td>1.37.0-r31</td>
         <td>1.37.0-r33</td>
+    </tr>
+    <tr>
+        <td><code>busybox-binsh</code></td>
+        <td>CVE-2026-124747</td>
+        <td>HIGH</td>
+        <td>1.37.0-r31</td>
+        <td>1.37.0-r35</td>
     </tr>
     <tr>
         <td><code>busybox-binsh</code></td>
@@ -1609,6 +1644,13 @@
         <td>HIGH</td>
         <td>1.2.6-r2</td>
         <td>1.2.6-r3</td>
+    </tr>
+    <tr>
+        <td><code>ssl_client</code></td>
+        <td>CVE-2026-124747</td>
+        <td>HIGH</td>
+        <td>1.37.0-r31</td>
+        <td>1.37.0-r35</td>
     </tr>
     <tr>
         <td><code>ssl_client</code></td>
@@ -1746,7 +1788,7 @@
 <h2>Image <code>docker.io/kubeshop/testkube-minio:2025.10-2</code></h2>
 
 <h3>Target <code>docker.io/kubeshop/testkube-minio:2025.10-2 (debian 13.8)</code></h3>
-<h4>Vulnerabilities (68)</h4>
+<h4>Vulnerabilities (66)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -1847,11 +1889,25 @@
         <td>2.41-12+deb13u6</td>
     </tr>
     <tr>
+        <td><code>libc-bin</code></td>
+        <td>CVE-2026-146838</td>
+        <td>HIGH</td>
+        <td>2.41-12+deb13u5</td>
+        <td></td>
+    </tr>
+    <tr>
         <td><code>libc6</code></td>
         <td>CVE-2026-136270</td>
         <td>HIGH</td>
         <td>2.41-12+deb13u5</td>
         <td>2.41-12+deb13u6</td>
+    </tr>
+    <tr>
+        <td><code>libc6</code></td>
+        <td>CVE-2026-146838</td>
+        <td>HIGH</td>
+        <td>2.41-12+deb13u5</td>
+        <td></td>
     </tr>
     <tr>
         <td><code>libcurl4t64</code></td>
@@ -1865,34 +1921,6 @@
         <td>CVE-2026-8458</td>
         <td>HIGH</td>
         <td>8.14.1-2+deb13u7</td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><code>libgssapi-krb5-2</code></td>
-        <td>CVE-2026-137717</td>
-        <td>HIGH</td>
-        <td>1.21.3-5+deb13u2</td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><code>libk5crypto3</code></td>
-        <td>CVE-2026-137717</td>
-        <td>HIGH</td>
-        <td>1.21.3-5+deb13u2</td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><code>libkrb5-3</code></td>
-        <td>CVE-2026-137717</td>
-        <td>HIGH</td>
-        <td>1.21.3-5+deb13u2</td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><code>libkrb5support0</code></td>
-        <td>CVE-2026-137717</td>
-        <td>HIGH</td>
-        <td>1.21.3-5+deb13u2</td>
         <td></td>
     </tr>
     <tr>
@@ -2489,7 +2517,7 @@
 <h2>Image <code>nats:2.15.2-alpine</code></h2>
 
 <h3>Target <code>nats:2.15.2-alpine (alpine 3.22.8)</code></h3>
-<h4>Vulnerabilities (10)</h4>
+<h4>Vulnerabilities (13)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -2500,6 +2528,13 @@
     </tr>
     <tr>
         <td><code>busybox</code></td>
+        <td>CVE-2026-124747</td>
+        <td>HIGH</td>
+        <td>1.37.0-r20</td>
+        <td>1.37.0-r24</td>
+    </tr>
+    <tr>
+        <td><code>busybox</code></td>
         <td>CVE-2026-140044</td>
         <td>HIGH</td>
         <td>1.37.0-r20</td>
@@ -2514,6 +2549,13 @@
     </tr>
     <tr>
         <td><code>busybox-binsh</code></td>
+        <td>CVE-2026-124747</td>
+        <td>HIGH</td>
+        <td>1.37.0-r20</td>
+        <td>1.37.0-r24</td>
+    </tr>
+    <tr>
+        <td><code>busybox-binsh</code></td>
         <td>CVE-2026-140044</td>
         <td>HIGH</td>
         <td>1.37.0-r20</td>
@@ -2553,6 +2595,13 @@
         <td>HIGH</td>
         <td>3.5.9-r0</td>
         <td>3.5.9-r2</td>
+    </tr>
+    <tr>
+        <td><code>ssl_client</code></td>
+        <td>CVE-2026-124747</td>
+        <td>HIGH</td>
+        <td>1.37.0-r20</td>
+        <td>1.37.0-r24</td>
     </tr>
     <tr>
         <td><code>ssl_client</code></td>
@@ -2627,7 +2676,7 @@
 <h2>Image <code>natsio/nats-server-config-reloader:0.25.0</code></h2>
 
 <h3>Target <code>natsio/nats-server-config-reloader:0.25.0 (alpine 3.24.2)</code></h3>
-<h4>Vulnerabilities (13)</h4>
+<h4>Vulnerabilities (16)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -2635,6 +2684,13 @@
         <th>Severity</th>
         <th>Installed Version</th>
         <th>Fixed Version</th>
+    </tr>
+    <tr>
+        <td><code>busybox</code></td>
+        <td>CVE-2026-124747</td>
+        <td>HIGH</td>
+        <td>1.37.0-r31</td>
+        <td>1.37.0-r35</td>
     </tr>
     <tr>
         <td><code>busybox</code></td>
@@ -2649,6 +2705,13 @@
         <td>HIGH</td>
         <td>1.37.0-r31</td>
         <td>1.37.0-r33</td>
+    </tr>
+    <tr>
+        <td><code>busybox-binsh</code></td>
+        <td>CVE-2026-124747</td>
+        <td>HIGH</td>
+        <td>1.37.0-r31</td>
+        <td>1.37.0-r35</td>
     </tr>
     <tr>
         <td><code>busybox-binsh</code></td>
@@ -2705,6 +2768,13 @@
         <td>HIGH</td>
         <td>1.2.6-r2</td>
         <td>1.2.6-r3</td>
+    </tr>
+    <tr>
+        <td><code>ssl_client</code></td>
+        <td>CVE-2026-124747</td>
+        <td>HIGH</td>
+        <td>1.37.0-r31</td>
+        <td>1.37.0-r35</td>
     </tr>
     <tr>
         <td><code>ssl_client</code></td>

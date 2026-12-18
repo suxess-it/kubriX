@@ -1,7 +1,7 @@
 <h2>Image <code>mirror.gcr.io/aquasec/trivy-operator:0.37.0</code></h2>
 
 <h3>Target <code>mirror.gcr.io/aquasec/trivy-operator:0.37.0 (alpine 3.24.2)</code></h3>
-<h4>Vulnerabilities (3)</h4>
+<h4>Vulnerabilities (6)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -12,6 +12,13 @@
     </tr>
     <tr>
         <td><code>busybox</code></td>
+        <td>CVE-2026-124747</td>
+        <td>HIGH</td>
+        <td>1.37.0-r32</td>
+        <td>1.37.0-r35</td>
+    </tr>
+    <tr>
+        <td><code>busybox</code></td>
         <td>CVE-2026-38754</td>
         <td>HIGH</td>
         <td>1.37.0-r32</td>
@@ -19,10 +26,24 @@
     </tr>
     <tr>
         <td><code>busybox-binsh</code></td>
+        <td>CVE-2026-124747</td>
+        <td>HIGH</td>
+        <td>1.37.0-r32</td>
+        <td>1.37.0-r35</td>
+    </tr>
+    <tr>
+        <td><code>busybox-binsh</code></td>
         <td>CVE-2026-38754</td>
         <td>HIGH</td>
         <td>1.37.0-r32</td>
         <td>1.37.0-r33</td>
+    </tr>
+    <tr>
+        <td><code>ssl_client</code></td>
+        <td>CVE-2026-124747</td>
+        <td>HIGH</td>
+        <td>1.37.0-r32</td>
+        <td>1.37.0-r35</td>
     </tr>
     <tr>
         <td><code>ssl_client</code></td>

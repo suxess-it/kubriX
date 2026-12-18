@@ -1036,7 +1036,7 @@
 </table>
 <h4>No Misconfigurations found</h4>
 <h3>Target <code>usr/bin/falcoctl</code></h3>
-<h4>Vulnerabilities (74)</h4>
+<h4>Vulnerabilities (75)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -1065,6 +1065,13 @@
         <td>HIGH</td>
         <td>v28.5.2+incompatible</td>
         <td></td>
+    </tr>
+    <tr>
+        <td><code>github.com/go-chi/chi/v5</code></td>
+        <td>GHSA-rjr7-jggh-pgcp</td>
+        <td>HIGH</td>
+        <td>v5.2.4</td>
+        <td>5.3.0</td>
     </tr>
     <tr>
         <td><code>github.com/go-jose/go-jose/v4</code></td>
@@ -2061,7 +2068,7 @@
 <h2>Image <code>docker.io/falcosecurity/falcosidekick:2.32.0</code></h2>
 
 <h3>Target <code>docker.io/falcosecurity/falcosidekick:2.32.0 (alpine 3.22.1)</code></h3>
-<h4>Vulnerabilities (34)</h4>
+<h4>Vulnerabilities (37)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -2072,6 +2079,13 @@
     </tr>
     <tr>
         <td><code>busybox</code></td>
+        <td>CVE-2026-124747</td>
+        <td>HIGH</td>
+        <td>1.37.0-r18</td>
+        <td>1.37.0-r24</td>
+    </tr>
+    <tr>
+        <td><code>busybox</code></td>
         <td>CVE-2026-140044</td>
         <td>HIGH</td>
         <td>1.37.0-r18</td>
@@ -2086,6 +2100,13 @@
     </tr>
     <tr>
         <td><code>busybox-binsh</code></td>
+        <td>CVE-2026-124747</td>
+        <td>HIGH</td>
+        <td>1.37.0-r18</td>
+        <td>1.37.0-r24</td>
+    </tr>
+    <tr>
+        <td><code>busybox-binsh</code></td>
         <td>CVE-2026-140044</td>
         <td>HIGH</td>
         <td>1.37.0-r18</td>
@@ -2279,6 +2300,13 @@
         <td>HIGH</td>
         <td>1.2.5-r10</td>
         <td>1.2.5-r12</td>
+    </tr>
+    <tr>
+        <td><code>ssl_client</code></td>
+        <td>CVE-2026-124747</td>
+        <td>HIGH</td>
+        <td>1.37.0-r18</td>
+        <td>1.37.0-r24</td>
     </tr>
     <tr>
         <td><code>ssl_client</code></td>

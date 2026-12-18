@@ -57,7 +57,7 @@
 <h2>Image <code>ghcr.io/suxess-it/sx-backstage:v1.51.2</code></h2>
 
 <h3>Target <code>ghcr.io/suxess-it/sx-backstage:v1.51.2 (wolfi 20230201)</code></h3>
-<h4>Vulnerabilities (66)</h4>
+<h4>Vulnerabilities (65)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -254,13 +254,6 @@
         <td>HIGH</td>
         <td>13.0.1-r1</td>
         <td>13.1.0-r3</td>
-    </tr>
-    <tr>
-        <td><code>node-gyp</code></td>
-        <td>CVE-2026-140244</td>
-        <td>HIGH</td>
-        <td>13.0.1-r1</td>
-        <td>13.2.0-r0</td>
     </tr>
     <tr>
         <td><code>node-gyp</code></td>

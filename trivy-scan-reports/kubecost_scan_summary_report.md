@@ -1,7 +1,7 @@
 <h2>Image <code>badouralix/curl-jq:alpine</code></h2>
 
 <h3>Target <code>badouralix/curl-jq:alpine (alpine 3.24.3)</code></h3>
-<h4>Vulnerabilities (12)</h4>
+<h4>Vulnerabilities (15)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -9,6 +9,13 @@
         <th>Severity</th>
         <th>Installed Version</th>
         <th>Fixed Version</th>
+    </tr>
+    <tr>
+        <td><code>busybox</code></td>
+        <td>CVE-2026-124747</td>
+        <td>HIGH</td>
+        <td>1.37.0-r31</td>
+        <td>1.37.0-r35</td>
     </tr>
     <tr>
         <td><code>busybox</code></td>
@@ -23,6 +30,13 @@
         <td>HIGH</td>
         <td>1.37.0-r31</td>
         <td>1.37.0-r33</td>
+    </tr>
+    <tr>
+        <td><code>busybox-binsh</code></td>
+        <td>CVE-2026-124747</td>
+        <td>HIGH</td>
+        <td>1.37.0-r31</td>
+        <td>1.37.0-r35</td>
     </tr>
     <tr>
         <td><code>busybox-binsh</code></td>
@@ -79,6 +93,13 @@
         <td>HIGH</td>
         <td>3.5.9-r0</td>
         <td>3.5.9-r2</td>
+    </tr>
+    <tr>
+        <td><code>ssl_client</code></td>
+        <td>CVE-2026-124747</td>
+        <td>HIGH</td>
+        <td>1.37.0-r31</td>
+        <td>1.37.0-r35</td>
     </tr>
     <tr>
         <td><code>ssl_client</code></td>
@@ -433,7 +454,7 @@
 <h2>Image <code>icr.io/kubecost/cost-model:2.9.7</code></h2>
 
 <h3>Target <code>icr.io/kubecost/cost-model:2.9.7 (redhat 9.8)</code></h3>
-<h4>Vulnerabilities (75)</h4>
+<h4>Vulnerabilities (76)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -662,6 +683,13 @@
     <tr>
         <td><code>krb5-libs</code></td>
         <td>CVE-2026-137717</td>
+        <td>HIGH</td>
+        <td>1.21.1-10.el9_8</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>krb5-libs</code></td>
+        <td>CVE-2026-144715</td>
         <td>HIGH</td>
         <td>1.21.1-10.el9_8</td>
         <td></td>
@@ -1446,7 +1474,7 @@
 <h2>Image <code>icr.io/kubecost/frontend:2.9.7</code></h2>
 
 <h3>Target <code>icr.io/kubecost/frontend:2.9.7 (redhat 9.8)</code></h3>
-<h4>Vulnerabilities (117)</h4>
+<h4>Vulnerabilities (118)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -1675,6 +1703,13 @@
     <tr>
         <td><code>krb5-libs</code></td>
         <td>CVE-2026-137717</td>
+        <td>HIGH</td>
+        <td>1.21.1-10.el9_8</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>krb5-libs</code></td>
+        <td>CVE-2026-144715</td>
         <td>HIGH</td>
         <td>1.21.1-10.el9_8</td>
         <td></td>
@@ -2279,7 +2314,7 @@
 <h2>Image <code>icr.io/kubecost/modeling:v0.1.34</code></h2>
 
 <h3>Target <code>icr.io/kubecost/modeling:v0.1.34 (redhat 9.7)</code></h3>
-<h4>Vulnerabilities (95)</h4>
+<h4>Vulnerabilities (96)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -2529,6 +2564,13 @@
     <tr>
         <td><code>krb5-libs</code></td>
         <td>CVE-2026-137717</td>
+        <td>HIGH</td>
+        <td>1.21.1-8.el9_6</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>krb5-libs</code></td>
+        <td>CVE-2026-144715</td>
         <td>HIGH</td>
         <td>1.21.1-8.el9_6</td>
         <td></td>

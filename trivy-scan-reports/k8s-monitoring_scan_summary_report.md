@@ -1,7 +1,7 @@
-<h2>Image <code>ghcr.io/grafana/alloy-operator:1.16.0</code></h2>
+<h2>Image <code>ghcr.io/grafana/alloy-operator:1.17.0</code></h2>
 
-<h3>Target <code>ghcr.io/grafana/alloy-operator:1.16.0 (redhat 9.8)</code></h3>
-<h4>Vulnerabilities (59)</h4>
+<h3>Target <code>ghcr.io/grafana/alloy-operator:1.17.0 (redhat 9.8)</code></h3>
+<h4>Vulnerabilities (60)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -167,6 +167,13 @@
     <tr>
         <td><code>krb5-libs</code></td>
         <td>CVE-2026-137717</td>
+        <td>HIGH</td>
+        <td>1.21.1-10.el9_8</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>krb5-libs</code></td>
+        <td>CVE-2026-144715</td>
         <td>HIGH</td>
         <td>1.21.1-10.el9_8</td>
         <td></td>
@@ -745,148 +752,13 @@
     </tr>
 </table>
 <h4>No Misconfigurations found</h4>
-<h2>Image <code>registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.20.0</code></h2>
+<h2>Image <code>registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.21.0</code></h2>
 
-<h3>Target <code>registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.20.0 (debian 13.6)</code></h3>
+<h3>Target <code>registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.21.0 (debian 13.8)</code></h3>
 <h4>No Vulnerabilities found</h4>
 <h4>No Misconfigurations found</h4>
 <h3>Target <code>kube-state-metrics</code></h3>
-<h4>Vulnerabilities (18)</h4>
-<table>
-    <tr>
-        <th>Package</th>
-        <th>ID</th>
-        <th>Severity</th>
-        <th>Installed Version</th>
-        <th>Fixed Version</th>
-    </tr>
-    <tr>
-        <td><code>golang.org/x/crypto</code></td>
-        <td>CVE-2026-56854</td>
-        <td>HIGH</td>
-        <td>v0.54.0</td>
-        <td>0.55.0</td>
-    </tr>
-    <tr>
-        <td><code>golang.org/x/net</code></td>
-        <td>CVE-2026-78661</td>
-        <td>HIGH</td>
-        <td>v0.57.0</td>
-        <td>0.62.0</td>
-    </tr>
-    <tr>
-        <td><code>golang.org/x/net</code></td>
-        <td>CVE-2026-78669</td>
-        <td>HIGH</td>
-        <td>v0.57.0</td>
-        <td>0.60.0</td>
-    </tr>
-    <tr>
-        <td><code>golang.org/x/net</code></td>
-        <td>CVE-2026-97044</td>
-        <td>HIGH</td>
-        <td>v0.57.0</td>
-        <td>0.64.0</td>
-    </tr>
-    <tr>
-        <td><code>golang.org/x/net</code></td>
-        <td>CVE-2026-97047</td>
-        <td>HIGH</td>
-        <td>v0.57.0</td>
-        <td>0.64.0</td>
-    </tr>
-    <tr>
-        <td><code>golang.org/x/text</code></td>
-        <td>CVE-2026-56851</td>
-        <td>HIGH</td>
-        <td>v0.40.0</td>
-        <td>0.41.0</td>
-    </tr>
-    <tr>
-        <td><code>google.golang.org/grpc</code></td>
-        <td>CVE-2026-84304</td>
-        <td>HIGH</td>
-        <td>v1.79.3</td>
-        <td>1.83.1</td>
-    </tr>
-    <tr>
-        <td><code>google.golang.org/grpc</code></td>
-        <td>CVE-2026-84445</td>
-        <td>HIGH</td>
-        <td>v1.79.3</td>
-        <td>1.82.2, 1.83.2, 1.84.0-dev.0.20260825144003-d5a41119e0e3, 1.85.0-dev.0.20260825072537-93e31b48545e</td>
-    </tr>
-    <tr>
-        <td><code>google.golang.org/grpc</code></td>
-        <td>GHSA-hrxh-6v49-42gf</td>
-        <td>HIGH</td>
-        <td>v1.79.3</td>
-        <td>1.82.1</td>
-    </tr>
-    <tr>
-        <td><code>stdlib</code></td>
-        <td>CVE-2026-111943</td>
-        <td>HIGH</td>
-        <td>v1.26.6</td>
-        <td>1.26.10, 1.27.3</td>
-    </tr>
-    <tr>
-        <td><code>stdlib</code></td>
-        <td>CVE-2026-78667</td>
-        <td>HIGH</td>
-        <td>v1.26.6</td>
-        <td>1.26.9, 1.27.2</td>
-    </tr>
-    <tr>
-        <td><code>stdlib</code></td>
-        <td>CVE-2026-78669</td>
-        <td>HIGH</td>
-        <td>v1.26.6</td>
-        <td>1.26.9, 1.27.2</td>
-    </tr>
-    <tr>
-        <td><code>stdlib</code></td>
-        <td>CVE-2026-97031</td>
-        <td>HIGH</td>
-        <td>v1.26.6</td>
-        <td>1.26.9, 1.27.2</td>
-    </tr>
-    <tr>
-        <td><code>stdlib</code></td>
-        <td>CVE-2026-97044</td>
-        <td>HIGH</td>
-        <td>v1.26.6</td>
-        <td>1.26.12, 1.27.5</td>
-    </tr>
-    <tr>
-        <td><code>stdlib</code></td>
-        <td>CVE-2026-97047</td>
-        <td>HIGH</td>
-        <td>v1.26.6</td>
-        <td>1.26.12, 1.27.5</td>
-    </tr>
-    <tr>
-        <td><code>stdlib</code></td>
-        <td>CVE-2026-97048</td>
-        <td>HIGH</td>
-        <td>v1.26.6</td>
-        <td>1.26.12, 1.27.5</td>
-    </tr>
-    <tr>
-        <td><code>stdlib</code></td>
-        <td>CVE-2026-97049</td>
-        <td>HIGH</td>
-        <td>v1.26.6</td>
-        <td>1.26.12, 1.27.5</td>
-    </tr>
-    <tr>
-        <td><code>stdlib</code></td>
-        <td>CVE-2026-97053</td>
-        <td>HIGH</td>
-        <td>v1.26.6</td>
-        <td>1.26.12, 1.27.5</td>
-    </tr>
-</table>
+<h4>No Vulnerabilities found</h4>
 <h4>No Misconfigurations found</h4>
 <h2>Image <code>registry.k8s.io/kubectl:v1.34.13</code></h2>
 

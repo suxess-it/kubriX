@@ -182,10 +182,10 @@
     </tr>
 </table>
 <h4>No Misconfigurations found</h4>
-<h2>Image <code>docker.io/kiwigrid/k8s-sidecar:2.16.0</code></h2>
+<h2>Image <code>docker.io/kiwigrid/k8s-sidecar:2.18.0</code></h2>
 
-<h3>Target <code>docker.io/kiwigrid/k8s-sidecar:2.16.0 (alpine 3.25.1)</code></h3>
-<h4>Vulnerabilities (1)</h4>
+<h3>Target <code>docker.io/kiwigrid/k8s-sidecar:2.18.0 (alpine 3.25.1)</code></h3>
+<h4>Vulnerabilities (4)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -195,11 +195,32 @@
         <th>Fixed Version</th>
     </tr>
     <tr>
+        <td><code>busybox</code></td>
+        <td>CVE-2026-124747</td>
+        <td>HIGH</td>
+        <td>1.38.0-r9</td>
+        <td>1.38.0-r12</td>
+    </tr>
+    <tr>
+        <td><code>busybox-binsh</code></td>
+        <td>CVE-2026-124747</td>
+        <td>HIGH</td>
+        <td>1.38.0-r9</td>
+        <td>1.38.0-r12</td>
+    </tr>
+    <tr>
         <td><code>sqlite-libs</code></td>
         <td>CVE-2026-119586</td>
         <td>HIGH</td>
         <td>3.54.1-r0</td>
         <td>3.54.1-r1</td>
+    </tr>
+    <tr>
+        <td><code>ssl_client</code></td>
+        <td>CVE-2026-124747</td>
+        <td>HIGH</td>
+        <td>1.38.0-r9</td>
+        <td>1.38.0-r12</td>
     </tr>
 </table>
 <h4>No Misconfigurations found</h4>
@@ -209,12 +230,7 @@
 <h2>Image <code>docker.io/library/memcached:1.6.47-alpine</code></h2>
 
 <h3>Target <code>docker.io/library/memcached:1.6.47-alpine (alpine 3.25.1)</code></h3>
-<h4>No Vulnerabilities found</h4>
-<h4>No Misconfigurations found</h4>
-<h2>Image <code>docker.io/nginx/nginx-unprivileged:1.31.11-alpine3.24</code></h2>
-
-<h3>Target <code>docker.io/nginx/nginx-unprivileged:1.31.11-alpine3.24 (alpine 3.24.4)</code></h3>
-<h4>Vulnerabilities (6)</h4>
+<h4>Vulnerabilities (3)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -225,6 +241,48 @@
     </tr>
     <tr>
         <td><code>busybox</code></td>
+        <td>CVE-2026-124747</td>
+        <td>HIGH</td>
+        <td>1.38.0-r9</td>
+        <td>1.38.0-r12</td>
+    </tr>
+    <tr>
+        <td><code>busybox-binsh</code></td>
+        <td>CVE-2026-124747</td>
+        <td>HIGH</td>
+        <td>1.38.0-r9</td>
+        <td>1.38.0-r12</td>
+    </tr>
+    <tr>
+        <td><code>ssl_client</code></td>
+        <td>CVE-2026-124747</td>
+        <td>HIGH</td>
+        <td>1.38.0-r9</td>
+        <td>1.38.0-r12</td>
+    </tr>
+</table>
+<h4>No Misconfigurations found</h4>
+<h2>Image <code>docker.io/nginx/nginx-unprivileged:1.31.11-alpine3.24</code></h2>
+
+<h3>Target <code>docker.io/nginx/nginx-unprivileged:1.31.11-alpine3.24 (alpine 3.24.4)</code></h3>
+<h4>Vulnerabilities (9)</h4>
+<table>
+    <tr>
+        <th>Package</th>
+        <th>ID</th>
+        <th>Severity</th>
+        <th>Installed Version</th>
+        <th>Fixed Version</th>
+    </tr>
+    <tr>
+        <td><code>busybox</code></td>
+        <td>CVE-2026-124747</td>
+        <td>HIGH</td>
+        <td>1.37.0-r31</td>
+        <td>1.37.0-r35</td>
+    </tr>
+    <tr>
+        <td><code>busybox</code></td>
         <td>CVE-2026-140044</td>
         <td>HIGH</td>
         <td>1.37.0-r31</td>
@@ -239,6 +297,13 @@
     </tr>
     <tr>
         <td><code>busybox-binsh</code></td>
+        <td>CVE-2026-124747</td>
+        <td>HIGH</td>
+        <td>1.37.0-r31</td>
+        <td>1.37.0-r35</td>
+    </tr>
+    <tr>
+        <td><code>busybox-binsh</code></td>
         <td>CVE-2026-140044</td>
         <td>HIGH</td>
         <td>1.37.0-r31</td>
@@ -250,6 +315,13 @@
         <td>HIGH</td>
         <td>1.37.0-r31</td>
         <td>1.37.0-r33</td>
+    </tr>
+    <tr>
+        <td><code>ssl_client</code></td>
+        <td>CVE-2026-124747</td>
+        <td>HIGH</td>
+        <td>1.37.0-r31</td>
+        <td>1.37.0-r35</td>
     </tr>
     <tr>
         <td><code>ssl_client</code></td>
