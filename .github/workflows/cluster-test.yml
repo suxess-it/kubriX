@@ -104,6 +104,9 @@ jobs:
               - 'platform-apps/charts/**'
             kyvernoChanges:
               - 'platform-apps/charts/kyverno/**'
+              - 'platform-apps/charts/team-onboarding/templates/prime/kubectl-kyverno-policy.yaml'
+              - 'platform-apps/charts/team-onboarding/templates/prime/kubectl-rbac-spoke.yaml'
+              - 'platform-apps/charts/team-onboarding/tests/**'
             veleroChanges:
               - 'platform-apps/charts/velero/**'
               - 'platform-apps/charts/seaweedfs/**'
@@ -1084,7 +1087,8 @@ jobs:
           helm-version: v4.3.3
           unittest-version: v1.3.0
           github-token: ${{ secrets.GITHUB_TOKEN }}
-          charts: platform-apps/charts/kyverno
+          # Include team-onboarding only when its Helm tests are present.
+          charts: ${{ hashFiles('platform-apps/charts/team-onboarding/tests/*_test.yaml') != '' && 'platform-apps/charts/kyverno platform-apps/charts/team-onboarding' || 'platform-apps/charts/kyverno' }}
 
   # lightweight kyverno policy tests for PRs where the full cluster test is not requested
   kyverno-policy-test:
