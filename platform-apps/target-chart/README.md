@@ -70,16 +70,17 @@ target profile, including applications inherited from the common stack.
 
 `default.namespaceLabels` in `values-kubrix-default.yaml` labels every managed
 namespace with the `restricted` Pod Security level for `enforce`, `audit` and
-`warn`. Application labels in `managedNamespaceMetadata.labels` override single
-keys, so applications that need host access lower only `enforce`:
+`warn`. Applications that need host access lower only `enforce` with
+`podSecurity`:
 
 ```yaml
 applications:
   my-platform-app:
-    managedNamespaceMetadata:
-      labels:
-        pod-security.kubernetes.io/enforce: baseline
+    podSecurity: baseline
 ```
+
+Labels in `managedNamespaceMetadata.labels` override single keys and take
+precedence over `podSecurity`.
 
 Pods rejected by Pod Security Admission are never created, so the Application
 stays Progressing without failing pods; check namespace events for

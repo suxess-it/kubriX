@@ -23,15 +23,6 @@ applications:
     - values-dns-{{ .kubriX.dnsProvider }}.yaml
 
   {{ end -}}
-
-  {{ if eq .kubriX.clusterType "kind" -}}
-  traefik:
-    managedNamespaceMetadata:
-      labels:
-        # hostPort 80/443 on kind
-        pod-security.kubernetes.io/enforce: privileged
-
-  {{ end -}}
   
   loki:
     enabled: true
