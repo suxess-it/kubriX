@@ -15,7 +15,9 @@ set:
   kyvernoPolicies.createKubevirtRolebinding.enabled: true
   kyvernoPolicies.createExcludeFromBackupLabel.enabled: true
 tests:
-  - it: renders legacy and CEL policies by default (migration step 1)
+  - it: renders legacy and CEL policies when both policy types are enabled
+    set:
+      kyvernoPolicies.legacyPolicies.enabled: true
     asserts:
       - isKind: {of: ClusterPolicy}
         template: policy-add-deny-all-allow-coredns-nw-policy.yaml
@@ -38,9 +40,7 @@ tests:
       - isKind: {of: ValidatingPolicy}
         template: vpol-kargo-project-name-validation-apps-in-any-ns.yaml
 
-  - it: renders only CEL policies when legacy policies are disabled (migration step 2)
-    set:
-      kyvernoPolicies.legacyPolicies.enabled: false
+  - it: renders only CEL policies by default
     asserts:
       - hasDocuments: {count: 0}
         template: policy-add-deny-all-allow-coredns-nw-policy.yaml
@@ -63,8 +63,9 @@ tests:
       - hasDocuments: {count: 1}
         template: vpol-kargo-project-name-validation-apps-in-any-ns.yaml
 
-  - it: renders only legacy policies when CEL policies are disabled
+  - it: renders only legacy policies when legacy policies are enabled and CEL policies are disabled
     set:
+      kyvernoPolicies.legacyPolicies.enabled: true
       kyvernoPolicies.celPolicies.enabled: false
     asserts:
       - hasDocuments: {count: 1}
