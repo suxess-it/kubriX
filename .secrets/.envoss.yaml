@@ -103,17 +103,6 @@ secrets:
     stringData:
       username: "admin"
       password: "dynamic:12:hex"
-  # minio secrets
-  - application: "minio"
-    path: "minio/base"
-    namespace: "minio"
-    secretname: minio-admin-secret
-    secretType: "Opaque"
-    stringData:
-      rootPassword: "dynamic:12:hex"
-      rootUser: "root"
-      username: "minio"
-      password: "dynamic:12:hex"
   # cnpg backstage secrets
   - application: "cnpg"
     path: "cnpg/base"

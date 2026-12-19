@@ -94,9 +94,6 @@
 * docker.io/nginxinc/nginx-unprivileged:1.29-alpine
 * docker.io/pgsty/mc:RELEASE.2026-09-13T00-00-00Z
 * docker.io/pgsty/silo:RELEASE.2026-09-03T13-18-01Z
-## minio
-* docker.io/pgsty/mc:RELEASE.2026-09-13T00-00-00Z
-* docker.io/pgsty/silo:RELEASE.2026-09-03T13-18-01Z
 ## openbao
 * alpine/curl:latest
 * quay.io/openbao/openbao:2.7.0
