@@ -57,7 +57,7 @@
 <h2>Image <code>curlimages/curl:latest</code></h2>
 
 <h3>Target <code>curlimages/curl:latest (alpine 3.25.0)</code></h3>
-<h4>Vulnerabilities (3)</h4>
+<h4>Vulnerabilities (5)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -81,6 +81,20 @@
         <td>1.38.0-r12</td>
     </tr>
     <tr>
+        <td><code>krb5</code></td>
+        <td>CVE-2026-137717</td>
+        <td>HIGH</td>
+        <td>1.22.3-r0</td>
+        <td>1.22.4-r0</td>
+    </tr>
+    <tr>
+        <td><code>krb5-libs</code></td>
+        <td>CVE-2026-137717</td>
+        <td>HIGH</td>
+        <td>1.22.3-r0</td>
+        <td>1.22.4-r0</td>
+    </tr>
+    <tr>
         <td><code>ssl_client</code></td>
         <td>CVE-2026-124747</td>
         <td>HIGH</td>
@@ -92,7 +106,7 @@
 <h2>Image <code>quay.io/keycloak/keycloak-operator:26.8.3</code></h2>
 
 <h3>Target <code>quay.io/keycloak/keycloak-operator:26.8.3 (redhat 9.9)</code></h3>
-<h4>Vulnerabilities (2)</h4>
+<h4>Vulnerabilities (4)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -115,14 +129,28 @@
         <td>1:25.0.5.1.2-1.1.el9</td>
         <td></td>
     </tr>
+    <tr>
+        <td><code>sqlite-libs</code></td>
+        <td>CVE-2026-154739</td>
+        <td>HIGH</td>
+        <td>3.34.1-12.el9_9</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>sqlite-libs</code></td>
+        <td>CVE-2026-154740</td>
+        <td>HIGH</td>
+        <td>3.34.1-12.el9_9</td>
+        <td></td>
+    </tr>
 </table>
 <h4>No Misconfigurations found</h4>
 <h3>Target <code>Java</code></h3>
 <h4>No Vulnerabilities found</h4>
 <h4>No Misconfigurations found</h4>
-<h2>Image <code>xpkg.upbound.io/crossplane-contrib/provider-keycloak:v3.3.1</code></h2>
+<h2>Image <code>xpkg.upbound.io/crossplane-contrib/provider-keycloak:v3.3.2</code></h2>
 
-<h3>Target <code>xpkg.upbound.io/crossplane-contrib/provider-keycloak:v3.3.1 (debian 13.6)</code></h3>
+<h3>Target <code>xpkg.upbound.io/crossplane-contrib/provider-keycloak:v3.3.2 (debian 13.6)</code></h3>
 <h4>No Vulnerabilities found</h4>
 <h4>No Misconfigurations found</h4>
 <h3>Target <code>usr/local/bin/provider</code></h3>

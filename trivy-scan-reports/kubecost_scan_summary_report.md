@@ -454,7 +454,7 @@
 <h2>Image <code>icr.io/kubecost/cost-model:2.9.7</code></h2>
 
 <h3>Target <code>icr.io/kubecost/cost-model:2.9.7 (redhat 9.8)</code></h3>
-<h4>Vulnerabilities (76)</h4>
+<h4>Vulnerabilities (78)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -980,6 +980,20 @@
         <td>HIGH</td>
         <td>3.34.1-10.el9_8</td>
         <td>3.34.1-12.el9_9</td>
+    </tr>
+    <tr>
+        <td><code>sqlite-libs</code></td>
+        <td>CVE-2026-154739</td>
+        <td>HIGH</td>
+        <td>3.34.1-10.el9_8</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>sqlite-libs</code></td>
+        <td>CVE-2026-154740</td>
+        <td>HIGH</td>
+        <td>3.34.1-10.el9_8</td>
+        <td></td>
     </tr>
     <tr>
         <td><code>util-linux</code></td>
@@ -1474,7 +1488,7 @@
 <h2>Image <code>icr.io/kubecost/frontend:2.9.7</code></h2>
 
 <h3>Target <code>icr.io/kubecost/frontend:2.9.7 (redhat 9.8)</code></h3>
-<h4>Vulnerabilities (118)</h4>
+<h4>Vulnerabilities (120)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -2296,6 +2310,20 @@
         <td>3.34.1-12.el9_9</td>
     </tr>
     <tr>
+        <td><code>sqlite-libs</code></td>
+        <td>CVE-2026-154739</td>
+        <td>HIGH</td>
+        <td>3.34.1-10.el9_8</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>sqlite-libs</code></td>
+        <td>CVE-2026-154740</td>
+        <td>HIGH</td>
+        <td>3.34.1-10.el9_8</td>
+        <td></td>
+    </tr>
+    <tr>
         <td><code>util-linux</code></td>
         <td>CVE-2026-53613</td>
         <td>HIGH</td>
@@ -2314,7 +2342,7 @@
 <h2>Image <code>icr.io/kubecost/modeling:v0.1.34</code></h2>
 
 <h3>Target <code>icr.io/kubecost/modeling:v0.1.34 (redhat 9.7)</code></h3>
-<h4>Vulnerabilities (96)</h4>
+<h4>Vulnerabilities (98)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -2994,6 +3022,20 @@
         <td>HIGH</td>
         <td>3.34.1-9.el9_7</td>
         <td>3.34.1-12.el9_9</td>
+    </tr>
+    <tr>
+        <td><code>sqlite-libs</code></td>
+        <td>CVE-2026-154739</td>
+        <td>HIGH</td>
+        <td>3.34.1-9.el9_7</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>sqlite-libs</code></td>
+        <td>CVE-2026-154740</td>
+        <td>HIGH</td>
+        <td>3.34.1-9.el9_7</td>
+        <td></td>
     </tr>
 </table>
 <h4>No Misconfigurations found</h4>

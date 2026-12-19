@@ -1,6 +1,6 @@
-<h2>Image <code>ghcr.io/akuity/kargo:v1.12.9</code></h2>
+<h2>Image <code>ghcr.io/akuity/kargo:v1.12.10</code></h2>
 
-<h3>Target <code>ghcr.io/akuity/kargo:v1.12.9 (wolfi 20230201)</code></h3>
+<h3>Target <code>ghcr.io/akuity/kargo:v1.12.10 (wolfi 20230201)</code></h3>
 <h4>No Vulnerabilities found</h4>
 <h4>No Misconfigurations found</h4>
 <h3>Target <code>usr/local/bin/credential-helper</code></h3>

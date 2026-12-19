@@ -1788,7 +1788,7 @@
 <h2>Image <code>docker.io/kubeshop/testkube-minio:2025.10-2</code></h2>
 
 <h3>Target <code>docker.io/kubeshop/testkube-minio:2025.10-2 (debian 13.8)</code></h3>
-<h4>Vulnerabilities (66)</h4>
+<h4>Vulnerabilities (70)</h4>
 <table>
     <tr>
         <th>Package</th>
@@ -1889,25 +1889,11 @@
         <td>2.41-12+deb13u6</td>
     </tr>
     <tr>
-        <td><code>libc-bin</code></td>
-        <td>CVE-2026-146838</td>
-        <td>HIGH</td>
-        <td>2.41-12+deb13u5</td>
-        <td></td>
-    </tr>
-    <tr>
         <td><code>libc6</code></td>
         <td>CVE-2026-136270</td>
         <td>HIGH</td>
         <td>2.41-12+deb13u5</td>
         <td>2.41-12+deb13u6</td>
-    </tr>
-    <tr>
-        <td><code>libc6</code></td>
-        <td>CVE-2026-146838</td>
-        <td>HIGH</td>
-        <td>2.41-12+deb13u5</td>
-        <td></td>
     </tr>
     <tr>
         <td><code>libcurl4t64</code></td>
@@ -1921,6 +1907,34 @@
         <td>CVE-2026-8458</td>
         <td>HIGH</td>
         <td>8.14.1-2+deb13u7</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libgssapi-krb5-2</code></td>
+        <td>CVE-2026-137717</td>
+        <td>HIGH</td>
+        <td>1.21.3-5+deb13u2</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libk5crypto3</code></td>
+        <td>CVE-2026-137717</td>
+        <td>HIGH</td>
+        <td>1.21.3-5+deb13u2</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libkrb5-3</code></td>
+        <td>CVE-2026-137717</td>
+        <td>HIGH</td>
+        <td>1.21.3-5+deb13u2</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libkrb5support0</code></td>
+        <td>CVE-2026-137717</td>
+        <td>HIGH</td>
+        <td>1.21.3-5+deb13u2</td>
         <td></td>
     </tr>
     <tr>
@@ -2038,6 +2052,20 @@
     <tr>
         <td><code>libsqlite3-0</code></td>
         <td>CVE-2026-119586</td>
+        <td>HIGH</td>
+        <td>3.46.1-7+deb13u2</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libsqlite3-0</code></td>
+        <td>CVE-2026-154739</td>
+        <td>HIGH</td>
+        <td>3.46.1-7+deb13u2</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><code>libsqlite3-0</code></td>
+        <td>CVE-2026-154740</td>
         <td>HIGH</td>
         <td>3.46.1-7+deb13u2</td>
         <td></td>
