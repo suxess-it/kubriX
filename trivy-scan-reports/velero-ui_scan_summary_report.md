@@ -316,35 +316,35 @@
         <td>CVE-2026-113351</td>
         <td>HIGH</td>
         <td>2.5.0-1+deb12u1</td>
-        <td></td>
+        <td>2.5.0-1+deb12u6</td>
     </tr>
     <tr>
         <td><code>libexpat1</code></td>
         <td>CVE-2026-115506</td>
         <td>HIGH</td>
         <td>2.5.0-1+deb12u1</td>
-        <td></td>
+        <td>2.5.0-1+deb12u6</td>
     </tr>
     <tr>
         <td><code>libexpat1</code></td>
         <td>CVE-2026-117610</td>
         <td>HIGH</td>
         <td>2.5.0-1+deb12u1</td>
-        <td></td>
+        <td>2.5.0-1+deb12u6</td>
     </tr>
     <tr>
         <td><code>libexpat1</code></td>
         <td>CVE-2026-118370</td>
         <td>HIGH</td>
         <td>2.5.0-1+deb12u1</td>
-        <td></td>
+        <td>2.5.0-1+deb12u6</td>
     </tr>
     <tr>
         <td><code>libexpat1</code></td>
         <td>CVE-2026-137992</td>
         <td>HIGH</td>
         <td>2.5.0-1+deb12u1</td>
-        <td></td>
+        <td>2.5.0-1+deb12u6</td>
     </tr>
     <tr>
         <td><code>libexpat1</code></td>
@@ -3605,35 +3605,35 @@
         <td>CVE-2026-113351</td>
         <td>HIGH</td>
         <td>2.5.0-1+deb12u1</td>
-        <td></td>
+        <td>2.5.0-1+deb12u6</td>
     </tr>
     <tr>
         <td><code>libexpat1</code></td>
         <td>CVE-2026-115506</td>
         <td>HIGH</td>
         <td>2.5.0-1+deb12u1</td>
-        <td></td>
+        <td>2.5.0-1+deb12u6</td>
     </tr>
     <tr>
         <td><code>libexpat1</code></td>
         <td>CVE-2026-117610</td>
         <td>HIGH</td>
         <td>2.5.0-1+deb12u1</td>
-        <td></td>
+        <td>2.5.0-1+deb12u6</td>
     </tr>
     <tr>
         <td><code>libexpat1</code></td>
         <td>CVE-2026-118370</td>
         <td>HIGH</td>
         <td>2.5.0-1+deb12u1</td>
-        <td></td>
+        <td>2.5.0-1+deb12u6</td>
     </tr>
     <tr>
         <td><code>libexpat1</code></td>
         <td>CVE-2026-137992</td>
         <td>HIGH</td>
         <td>2.5.0-1+deb12u1</td>
-        <td></td>
+        <td>2.5.0-1+deb12u6</td>
     </tr>
     <tr>
         <td><code>libexpat1</code></td>
