@@ -1,15 +1,17 @@
 # Shared stack and application settings; profiles override only their differences.
 applicationMap: true
+# Labels for every managed namespace; apps needing more privileges lower only 'enforce' via 'podSecurity'.
+default:
+  namespaceLabels:
+    pod-security.kubernetes.io/enforce: restricted
+    pod-security.kubernetes.io/audit: restricted
+    pod-security.kubernetes.io/warn: restricted
 applications:
   metallb:
     enabled: false
     annotations:
       argocd.argoproj.io/sync-wave: '-12'
-    managedNamespaceMetadata:
-      labels:
-        pod-security.kubernetes.io/enforce: privileged
-        pod-security.kubernetes.io/audit: privileged
-        pod-security.kubernetes.io/warn: privileged
+    podSecurity: privileged
   prometheus-operator-crds:
     enabled: true
     annotations:
@@ -28,6 +30,7 @@ applications:
     enabled: true
     annotations:
       argocd.argoproj.io/sync-wave: '-10'
+    podSecurity: baseline
   external-secrets:
     enabled: true
     annotations:
@@ -46,6 +49,7 @@ applications:
     enabled: true
     annotations:
       argocd.argoproj.io/sync-wave: '-8'
+    podSecurity: baseline
 
   seaweedfs:
     enabled: false
@@ -53,6 +57,8 @@ applications:
       argocd.argoproj.io/sync-wave: '-8'
     # watches the namespaces of all enabled apps with seaweedfsConsumer: true
     consumerNamespacesParameter: seaweedfs-operator.watchNamespaces
+    # master/volume/filer pods are created by the seaweedfs operator
+    podSecurity: baseline
 
   argocd:
     enabled: true
@@ -67,6 +73,7 @@ applications:
       argocd.argoproj.io/compare-options: ServerSideDiff=true
     syncOptions:
     - ServerSideApply=true
+    podSecurity: privileged
   cnpg:
     enabled: true
     annotations:
@@ -81,6 +88,7 @@ applications:
       argocd.argoproj.io/compare-options: ServerSideDiff=true
     syncOptions:
     - ServerSideApply=true
+    podSecurity: baseline
   oauth2-proxy:
     enabled: true
     annotations:
@@ -111,6 +119,7 @@ applications:
     enabled: false
     annotations:
       argocd.argoproj.io/sync-wave: '0'
+    podSecurity: baseline
   testkube:
     enabled: false
     annotations:
@@ -118,6 +127,7 @@ applications:
       argocd.argoproj.io/compare-options: ServerSideDiff=true
     syncOptions:
     - ServerSideApply=true
+    podSecurity: baseline
   team-onboarding:
     enabled: false
     destinationNamespaceOverwrite: argocd
@@ -128,6 +138,7 @@ applications:
     enabled: false
     annotations:
       argocd.argoproj.io/sync-wave: '0'
+    podSecurity: baseline
   argo-rollouts:
     enabled: false
     annotations:
@@ -136,6 +147,7 @@ applications:
     enabled: false
     annotations:
       argocd.argoproj.io/sync-wave: '0'
+    podSecurity: baseline
   falco:
     enabled: false
     annotations:
@@ -145,6 +157,7 @@ applications:
       skipCrds: true
     syncOptions:
     - ServerSideApply=true
+    podSecurity: privileged
   kubecost:
     enabled: false
     seaweedfsConsumer: true
@@ -160,12 +173,24 @@ applications:
     enabled: false
     annotations:
       argocd.argoproj.io/sync-wave: '0'
+    podSecurity: baseline
   kubevirt:
     enabled: false
     annotations:
       argocd.argoproj.io/sync-wave: '0'
+    podSecurity: privileged
   velero:
     enabled: false
     seaweedfsConsumer: true
     annotations:
       argocd.argoproj.io/sync-wave: '0'
+    podSecurity: privileged
+  trivy:
+    enabled: false
+    podSecurity: privileged
+  komoplane:
+    enabled: false
+    podSecurity: baseline
+  velero-ui:
+    enabled: false
+    podSecurity: baseline

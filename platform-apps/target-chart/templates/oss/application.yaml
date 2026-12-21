@@ -96,7 +96,12 @@ spec:
         {{- with $nsMetadata.annotations }}
         {{- toYaml . | nindent 8 }}
         {{- end }}
-      {{- with $nsMetadata.labels }}
+      {{- /* precedence: managedNamespaceMetadata.labels, then podSecurity, then default.namespaceLabels */}}
+      {{- $podSecurity := dict }}
+      {{- with .podSecurity }}
+      {{- $_ := set $podSecurity "pod-security.kubernetes.io/enforce" . }}
+      {{- end }}
+      {{- with merge (dict) (default (dict) $nsMetadata.labels) $podSecurity (default (dict) $.Values.default.namespaceLabels) }}
       labels:
         {{- toYaml . | nindent 8 }}
         {{- end }}

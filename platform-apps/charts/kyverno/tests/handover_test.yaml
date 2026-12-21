@@ -7,6 +7,7 @@ templates:
   - gpol-add-deny-all-allow-coredns-nw-policy.yaml
   - gpol-kubevirt-rolebinding.yaml
 set:
+  kyvernoPolicies.legacyPolicies.enabled: true
   kyvernoPolicies.createDenyAllAllowCoreDNSNetworkPolicy.enabled: true
   kyvernoPolicies.createResourceQuotaAndLimitrange.enabled: true
   kyvernoPolicies.createKubevirtRolebinding.enabled: true

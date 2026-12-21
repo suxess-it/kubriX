@@ -34,15 +34,15 @@ tests:
       - hasDocuments: {count: 0}
         template: crb-kubevirt-rolebinding.yaml
 
-  - it: kind enables the velero label and kargo project validation, legacy and CEL
+  - it: kind enables only the CEL velero label and kargo project validation
     values:
       - ../values-cluster-kind.yaml
     asserts:
-      - hasDocuments: {count: 1}
+      - hasDocuments: {count: 0}
         template: policy-add-label-velero.yaml
       - hasDocuments: {count: 1}
         template: mpol-add-label-velero.yaml
-      - hasDocuments: {count: 1}
+      - hasDocuments: {count: 0}
         template: policy-kargo-project-name-validation-apps-in-any-ns.yaml
       - hasDocuments: {count: 1}
         template: vpol-kargo-project-name-validation-apps-in-any-ns.yaml
@@ -53,11 +53,11 @@ tests:
       - hasDocuments: {count: 0}
         template: gpol-kubevirt-rolebinding.yaml
 
-  - it: demo-metalstack enables the kubevirt rolebinding, legacy and CEL
+  - it: demo-metalstack enables only the CEL kubevirt rolebinding
     values:
       - ../values-demo-metalstack.yaml
     asserts:
-      - hasDocuments: {count: 1}
+      - hasDocuments: {count: 0}
         template: policy-kubevirt-rolebinding.yaml
       - hasDocuments: {count: 1}
         template: gpol-kubevirt-rolebinding.yaml

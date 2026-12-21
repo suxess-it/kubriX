@@ -164,11 +164,6 @@ argo-cd:
         - hosts: []
           # Based on the ingress controller used secret might be optional
           secretName: argocd-server-tls
-    extensions:
-      enabled: true
-      contents:
-        - name: argo-rollouts
-          url: https://github.com/argoproj-labs/rollout-extension/releases/download/v0.3.6/extension.tar
     metrics:
       enabled: true
       serviceMonitor:
