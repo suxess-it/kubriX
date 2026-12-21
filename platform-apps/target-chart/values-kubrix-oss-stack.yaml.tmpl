@@ -23,7 +23,14 @@ applications:
     - values-dns-{{ .kubriX.dnsProvider }}.yaml
 
   {{ end -}}
-  
+
+  {{ if eq .kubriX.clusterType "kind" -}}
+  traefik:
+    # hostPort 80/443 on kind
+    podSecurity: privileged
+
+  {{ end -}}
+
   loki:
     enabled: true
 
