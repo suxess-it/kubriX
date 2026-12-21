@@ -860,7 +860,6 @@ jobs:
             E2E_PGADMIN_BACKSTAGE_PASSWORD=$(kubectl get secrets -n backstage cnpg-backstage-secret  -o=jsonpath='{.data.password}' | base64 -d)
             E2E_PGADMIN_GRAFANA_PASSWORD=$(kubectl get secrets -n grafana cnpg-grafana-secret  -o=jsonpath='{.data.password}' | base64 -d)
             E2E_PGADMIN_KEYCLOAK_PASSWORD=$(kubectl get secrets -n keycloak cnpg-keycloak-secret  -o=jsonpath='{.data.password}' | base64 -d)
-            E2E_MINO_ADMIN_PASSWORD=$(kubectl get secret -n minio minio-admin-secret -o=jsonpath='{.data.rootPassword}' | base64 -d)
             E2E_KEYCLOAK_KUBRIXVIEWER_PASSWORD=$(kubectl get secret -n keycloak cp-keycloak-users-secret -o=jsonpath='{.data.kubrixviewer}' | base64 -d)
             E2E_KEYCLOAK_KUBRIXEDITOR_PASSWORD=$(kubectl get secret -n keycloak cp-keycloak-users-secret -o=jsonpath='{.data.kubrixeditor}' | base64 -d)
             E2E_KEYCLOAK_KUBRIXADMIN_PASSWORD=$(kubectl get secret -n keycloak cp-keycloak-users-secret -o=jsonpath='{.data.kubrixadmin}' | base64 -d)

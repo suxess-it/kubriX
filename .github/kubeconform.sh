@@ -33,6 +33,7 @@ chmod u+x kubeconform
 
 cd platform-apps/charts
 for chart in ${!APPS[@]}; do
+  [[ -d "${chart}" ]] || continue
   echo ${chart}
   helm dependency update ${chart}
   # with different aspect specific values we need to render the charts with a specific set of values files, not with every file by itself.
