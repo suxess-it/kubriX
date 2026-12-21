@@ -9,6 +9,9 @@ spec:
   image: {{ .Values.seaweed.image }}
   master:
     replicas: {{ .Values.seaweed.master.replicas }}
+    {{- with .Values.seaweed.master.metricsPort }}
+    metricsPort: {{ . }}
+    {{- end }}
     volumeSizeLimitMB: 1024
     {{- with .Values.seaweed.master.persistence }}
     persistence:
@@ -16,10 +19,16 @@ spec:
     {{- end }}
   volume:
     replicas: {{ .Values.seaweed.volume.replicas }}
+    {{- with .Values.seaweed.volume.metricsPort }}
+    metricsPort: {{ . }}
+    {{- end }}
     requests:
       storage: {{ .Values.seaweed.volume.storage }}
   filer:
     replicas: {{ .Values.seaweed.filer.replicas }}
+    {{- with .Values.seaweed.filer.metricsPort }}
+    metricsPort: {{ . }}
+    {{- end }}
     # S3 gateway embedded in the filer; identities are managed via S3Identity/S3Credentials CRs
     s3:
       enabled: true

@@ -15,8 +15,11 @@ seaweedfs-operator:
 
 seaweed:
   image: chrislusf/seaweedfs:4.57
+  # metricsPort makes the operator create a ServiceMonitor per component, which feeds
+  # the SeaweedFS Grafana dashboard shipped by the operator chart
   master:
     replicas: 1
+    metricsPort: 9324
     persistence:
       enabled: true
       resources:
@@ -24,6 +27,7 @@ seaweed:
           storage: 1Gi
   volume:
     replicas: 1
+    metricsPort: 9325
     storage: 20Gi
   # admin and filer UIs are exposed via the traefik ingress class and gated by
   # the oauth2-forward-auth middleware (templates/oauth2-middleware.yaml)
@@ -42,6 +46,7 @@ seaweed:
         traefik.ingress.kubernetes.io/router.middlewares: seaweedfs-oauth2-forward-auth@kubernetescrd
   filer:
     replicas: 1
+    metricsPort: 9326
     persistence:
       enabled: true
       mountPath: /data   # must match `dir = "/data/filerldb2"` in the filer config (templates/seaweed.yaml)

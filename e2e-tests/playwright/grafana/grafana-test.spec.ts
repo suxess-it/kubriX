@@ -87,6 +87,36 @@ test('Grafana OpenBao Dashboard', async ({ page }) => {
   */
 });
 
+test('Grafana SeaweedFS Dashboard', async ({ page }) => {
+  test.slow();
+
+  // the upstream dashboard has no fixed uid, so look it up by title
+  const search = await page.request.get(`https://grafana.${BASE_DOMAIN}/api/search?type=dash-db&query=SeaweedFS`);
+  expect(search.ok()).toBeTruthy();
+  const dashboard = (await search.json()).find((d: { title: string }) => d.title === 'SeaweedFS');
+  expect(dashboard).toBeTruthy();
+
+  await page.goto(`https://grafana.${BASE_DOMAIN}${dashboard.url}?orgId=1&from=now-1h&to=now&timezone=browser&var-datasource=mimir`, { waitUntil: 'domcontentloaded' });
+
+  // Loki and Mimir store their data in SeaweedFS, so there is always S3 traffic
+  const s3Qps = page.getByRole('region', { name: 'S3 API QPS', exact: true });
+  await expect(s3Qps).toBeVisible({ timeout: 60_000 });
+  await expect
+    .poll(async () => s3Qps.getByText(/loading/i).count(), { timeout: 60_000 })
+    .toBe(0);
+  await expect(s3Qps.getByText('No data', { exact: true })).toHaveCount(0);
+
+  // the Volume Server row is collapsed by default
+  await page.getByRole('button', { name: 'Volume Server', exact: true }).click();
+  const volumeCount = page.getByRole('region', { name: 'Volume Count', exact: true });
+  await volumeCount.scrollIntoViewIfNeeded();
+  await expect(volumeCount).toBeVisible({ timeout: 20_000 });
+  await expect
+    .poll(async () => volumeCount.getByText(/loading/i).count(), { timeout: 60_000 })
+    .toBe(0);
+  await expect(volumeCount.getByText('No data', { exact: true })).toHaveCount(0);
+});
+
 test('Grafana K8s Namespace Dashboard', async ({ page }) => {
   test.slow();
 
