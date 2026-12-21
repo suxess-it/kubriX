@@ -24,27 +24,32 @@ class ClusterTestGate(unittest.TestCase):
         jobs = yaml.safe_load(WORKFLOW.read_text())['jobs']
         gate = jobs['cluster-test-gate']
         self.assertIn('always()', gate['if'])
-        self.assertEqual(set(gate['needs']), {'changes', 'create-kubrix-installer-image', 'create-cluster'})
+        self.assertEqual(set(gate['needs']), {'changes', 'create-kubrix-installer-image', 'create-cluster', 'target-chart-helm-unittest'})
         self.assertEqual(gate['permissions'], {'statuses': 'write', 'pull-requests': 'write'})
         for requested, results in itertools.product(['true', 'false', ''],
-                                                    itertools.product(['success', 'failure', 'cancelled', 'skipped', ''], repeat=3)):
+                                                    itertools.product(['success', 'failure', 'cancelled', 'skipped', ''], repeat=4)):
             with self.subTest(requested=requested, results=results):
                 state = self.decide(TEST_REQUIRED='true', REQUESTED=requested, CHANGES_RESULT=results[0],
-                                    BUILD_RESULT=results[1], CLUSTER_RESULT=results[2])
-                if results == ('success',) * 3:
+                                    BUILD_RESULT=results[1], CLUSTER_RESULT=results[2], TARGET_CHART_UNITTEST_RESULT=results[3])
+                # the target chart unittest is skipped when the target chart did not change
+                unittest_ok = results[3] in ('success', 'skipped')
+                if results[:3] == ('success',) * 3 and unittest_ok:
                     expected = 'success'
-                elif results[0] == 'success' and requested != 'true':
+                elif results[0] == 'success' and unittest_ok and requested != 'true':
                     expected = 'pending'
                 else:
                     expected = 'failure'
                 self.assertEqual(state, expected)
 
     def test_irrelevant_changes_need_no_cluster_run(self):
-        for required, changes in itertools.product(['false', 'true', ''], ['success', 'failure', 'skipped']):
-            with self.subTest(required=required, changes=changes):
+        for required, changes, unittest_result in itertools.product(['false', 'true', ''], ['success', 'failure', 'skipped'],
+                                                                     ['success', 'failure', 'skipped']):
+            with self.subTest(required=required, changes=changes, unittest_result=unittest_result):
                 state = self.decide(TEST_REQUIRED=required, REQUESTED='false', CHANGES_RESULT=changes,
-                                    BUILD_RESULT='skipped', CLUSTER_RESULT='skipped')
-                if changes != 'success' or required == '':
+                                    BUILD_RESULT='skipped', CLUSTER_RESULT='skipped', TARGET_CHART_UNITTEST_RESULT=unittest_result)
+                if changes != 'success' or unittest_result == 'failure':
+                    expected = 'failure'
+                elif required == '':
                     expected = 'failure'
                 else:
                     expected = 'success' if required == 'false' else 'pending'
