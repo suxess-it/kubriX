@@ -25,7 +25,23 @@ tests:
             pod-security.kubernetes.io/audit: restricted
             pod-security.kubernetes.io/warn: restricted
 
-  - it: traefik is privileged on every cluster type because kind binds hostPorts
+  - it: traefik is restricted outside kind
+    set:
+      applications:
+        traefik:
+          enabled: true
+    documentSelector: {path: metadata.name, value: sx-traefik}
+    asserts:
+      - equal:
+          path: spec.syncPolicy.managedNamespaceMetadata.labels
+          value:
+            pod-security.kubernetes.io/enforce: restricted
+            pod-security.kubernetes.io/audit: restricted
+            pod-security.kubernetes.io/warn: restricted
+
+  - it: traefik is privileged on kind profiles because kind binds hostPorts
+    values:
+      - ../values-kind-portal.yaml
     set:
       applications:
         traefik:

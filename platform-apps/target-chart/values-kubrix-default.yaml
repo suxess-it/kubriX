@@ -22,8 +22,6 @@ applications:
     enabled: true
     annotations:
       argocd.argoproj.io/sync-wave: '-10'
-    # hostPort 80/443 on kind; the target chart cannot tell the cluster type apart
-    podSecurity: privileged
   cert-manager:
     enabled: true
     annotations:
