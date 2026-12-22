@@ -1,3 +1,5 @@
+grafanaFolder: "kubriX"
+
 seaweedfs-operator:
   # Watch the SeaweedFS cluster and the namespaces that declare S3 resources. Every watched namespace
   # may reference the cluster (templates/reference-grants.yaml). The target chart replaces this list
@@ -12,11 +14,15 @@ seaweedfs-operator:
       enabled: true
   serviceMonitor:
     enabled: true
+  # the upstream dashboard ConfigMap can't carry the grafana_folder annotation,
+  # so this chart ships it instead (templates/seaweedfs-dashboard.yaml)
+  grafanaDashboard:
+    enabled: false
 
 seaweed:
   image: chrislusf/seaweedfs:4.57
   # metricsPort makes the operator create a ServiceMonitor per component, which feeds
-  # the SeaweedFS Grafana dashboard shipped by the operator chart
+  # the SeaweedFS Grafana dashboard (templates/seaweedfs-dashboard.yaml)
   master:
     replicas: 1
     metricsPort: 9324
