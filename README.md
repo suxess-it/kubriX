@@ -4,13 +4,18 @@
 
 # kubriX - Internal Developer Platform (IDP) Distribution
 
-kubriX is a **curated**, **opinionated**, and **highly flexible** Internal Developer Platform (IDP)
-for Kubernetes.  
-It is built from reusable components (“bricks”) to help teams accelerate development, standardize environments, and streamline Kubernetes operations.
+kubriX is an open-source Internal Developer Platform (IDP) distribution for Kubernetes,
+licensed under Apache 2.0 and developed by [suXess-it](https://www.suxess-it.com) in Austria.
+It ships Backstage, Argo CD, Kargo, Keycloak, OpenBao, Kyverno, Crossplane and the Grafana stack
+preintegrated, runs on-premises or in European clouds, and is built for banks, insurers,
+public sector and other regulated organizations (GDPR, NIS2, DORA).
+
+Every component is an upstream Helm chart ("brick") that you can enable, replace or extend,
+and your whole platform lives in your own Git repository, applied by Argo CD.
 
 > kubriX empowers teams to focus on building software, not on plumbing infrastructure.
 
-📦 **Open Source** • 🏢 **Enterprise-Ready (kubriX Prime)** • ☁️ **Cloud-Native**
+📦 **Open Source (Apache 2.0)** • 🇪🇺 **Made in Europe (Austria)** • 🏢 **Enterprise-Ready (kubriX Prime)** • ☸️ **Kubernetes-native**
 
 Visit our [product website](https://kubriX.io) for more information.
 
