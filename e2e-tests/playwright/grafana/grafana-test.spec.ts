@@ -106,8 +106,9 @@ test('Grafana SeaweedFS Dashboard', async ({ page }) => {
     .toBe(0);
   await expect(s3Qps.getByText('No data', { exact: true })).toHaveCount(0);
 
-  // the Volume Server row is collapsed by default; Grafana appends the panel count to its title
-  await page.getByRole('button', { name: /^Volume Server( \(\d+ panels?\))?$/ }).click();
+  // the Volume Server row is collapsed by default; its button's accessible name comes from an
+  // aria-label ("Expand row with title ..."), so select it by Grafana's stable test id instead
+  await page.getByTestId('data-testid dashboard-row-title-Volume Server').click();
   const volumeCount = page.getByRole('region', { name: 'Volume Count', exact: true });
   await volumeCount.scrollIntoViewIfNeeded();
   await expect(volumeCount).toBeVisible({ timeout: 20_000 });

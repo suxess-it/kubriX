@@ -752,6 +752,8 @@ wait_until_apps_synced_healthy() {
 
   start=$SECONDS
   end=$((SECONDS+max_wait_time))
+  local wait_started_at
+  wait_started_at="$(utc_now_seconds)"
 
   local sync_wait_id="$(utc_now_seconds)-$start"
   sync_debug_printf '[sync-timing] wait=%s event=start max-wait=%ss\n' "$sync_wait_id" "$max_wait_time"
@@ -947,6 +949,21 @@ wait_until_apps_synced_healthy() {
 
     if [ "$all_apps_synced" = "true" ]; then
       echo "${apps} apps are synced"
+      break
+    fi
+
+    # Pods rejected by Pod Security Admission never start until the config changes,
+    # so stop waiting instead of retrying until max_wait_time.
+    psa_violations=$(kubectl get events -A --field-selector reason=FailedCreate -o json 2>/dev/null \
+      | jq -r --argjson since "$wait_started_at" '[(.items // [])[]
+          | select(.message // "" | test("violates PodSecurity"))
+          | select((.lastTimestamp // .eventTime // .metadata.creationTimestamp)
+              | sub("\\.[0-9]+"; "") | fromdateiso8601 >= $since)]
+        | unique_by(.metadata.namespace + "/" + .involvedObject.name)[]
+        | "\(.metadata.namespace)/\(.involvedObject.name): \(.message)"' || true)
+    if [[ -n "${psa_violations}" ]]; then
+      echo "pods are rejected by Pod Security Admission, stop waiting:"
+      echo "${psa_violations}"
       break
     fi
 

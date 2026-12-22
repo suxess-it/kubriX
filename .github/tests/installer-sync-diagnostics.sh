@@ -204,6 +204,40 @@ grep -q 'refresh=normal sync=Synced health=Healthy' <<< "$refresh_output"
 grep -q 'all-ready=true' <<< "$refresh_output"
 echo "Normal refresh consumes updated Application JSON in the same loop."
 
+# Pods rejected by Pod Security Admission stop the wait instead of retrying until max wait.
+(
+  KUBRIX_SYNC_DEBUG=false
+  show_node_resources() { :; }
+  analyze_all_unhealthy_apps() { echo "analyzed $1"; }
+  psa_event() {
+    jq -cn --arg ts "$1" '{items:[{metadata:{namespace:"external-secrets"},involvedObject:{name:"sx-external-secrets-5fd5477c97"},lastTimestamp:$ts,
+      message:"Error creating: pods \"sx-external-secrets-5fd5477c97-gbzmt\" is forbidden: violates PodSecurity \"restricted:latest\": runAsNonRoot != true"}]}'
+  }
+  kubectl() {
+    if [[ "$*" == *"get events"* ]]; then
+      printf '%s' "$events"
+    elif [[ "$*" == *"get pod"* ]]; then
+      printf '%s' mock-controller
+    else
+      printf '%s' '{"metadata":{"name":"sx-psa"},"status":{"sync":{"status":"Synced"},"health":{"status":"Progressing"}}}'
+    fi
+  }
+  events=$(psa_event "$(jq -rn 'now + 60 | todate')")
+  before=$SECONDS
+  if psa_output=$(wait_until_apps_synced_healthy "sx-psa" Synced Healthy 600); then exit 1; fi
+  [[ $((SECONDS-before)) -lt 60 ]]
+  grep -q 'stop waiting' <<< "$psa_output"
+  grep -q 'external-secrets/sx-external-secrets-5fd5477c97: .*violates PodSecurity' <<< "$psa_output"
+  grep -q 'analyzed sx-psa' <<< "$psa_output"
+
+  # A rejection from before this wait started must not stop it.
+  events=$(psa_event "2020-01-01T00:00:00Z")
+  if stale_output=$(wait_until_apps_synced_healthy "sx-psa" Synced Healthy 30); then exit 1; fi
+  if grep -q 'stop waiting' <<< "$stale_output"; then exit 1; fi
+  grep -q 'not all apps synced and healthy after limit reached' <<< "$stale_output"
+)
+echo "Pod Security Admission rejections stop the wait; older rejections are ignored."
+
 # Force refresh is gated by selection and successful token provisioning.
 source <(sed -n '/^force_backstage_external_secret_refresh() {/,/^sync_debug_printf() {/p' install-platform.sh | sed '$d')
 (
