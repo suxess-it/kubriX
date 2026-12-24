@@ -29,7 +29,7 @@ loki:
         s3ForcePathStyle: true
         insecure: true
     commonConfig:
-      replication_factor: 1 # since replicas is set to 1
+      replication_factor: 3 # match the default ingester replica count
     auth_enabled: false
     schemaConfig:
       configs:
@@ -59,7 +59,7 @@ loki:
       tls: []
 
   # Distributed with classic ingestion (distributor -> ingester), no Kafka.
-  # Keep the OSS default small and non-HA; HA overlays scale individual components.
+  # Production baseline; Kind lowers replica counts and HA overlays scale individual components.
   deploymentMode: Distributed
 
   # Zero out replica counts of other deployment modes
@@ -73,18 +73,18 @@ loki:
     replicas: 0
 
   ingester:
-    replicas: 1
+    replicas: 3
     zoneAwareReplication:
       enabled: false
     # Preserve a persistent WAL as in the former write StatefulSet.
     persistence:
       enabled: true
   querier:
-    replicas: 1
+    replicas: 2
   queryFrontend:
     replicas: 1
   queryScheduler:
-    replicas: 1
+    replicas: 2
   distributor:
     replicas: 1
   compactor:

@@ -10,3 +10,15 @@ loki:
         - secretName: loki-gateway-tls
           hosts:
             - logs-monitoring.127-0-0-1.nip.io
+
+  # Keep local Kind installs on a small, non-HA topology.
+  loki:
+    commonConfig:
+      replication_factor: 1
+
+  ingester:
+    replicas: 1
+  querier:
+    replicas: 1
+  queryScheduler:
+    replicas: 1

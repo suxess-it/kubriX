@@ -1,15 +1,22 @@
 # Loki: Distributed Classic deployment
 
 kubriX deploys Loki in distributed (microservices) mode with classic gRPC ingestion.
-The OSS default is non-HA (one replica of each core component, replication factor 1).
+The kubriX production baseline uses three ingesters (replication factor 3), two
+queriers and two query schedulers; other core components remain single-replica.
+This is not a fully HA configuration. The Kind overlay reduces those three
+component counts and the replication factor to 1, preserving the small test topology.
+Zone-aware ingesters stay disabled; the chart's default required ingester pod
+anti-affinity needs three eligible nodes for the production baseline. Customer
+sizing and full HA remain separate decisions.
 No Kafka deployment, ingestion architecture change, schema change or object storage
 migration is part of this change.
 
 The gateway, datasource, TSDB v13 schema, S3 configuration and credentials remain
 unchanged. The distributed ingester uses persistent storage for its WAL (10 GiB
-by the pinned chart default); the singleton compactor uses persistent storage for
+per ingester by the pinned chart default); the singleton compactor uses persistent storage for
 its working directory and existing filesystem delete-request store (10 GiB by
-default). Check the storage class and available capacity before deploying.
+default). The default therefore requests 40 GiB across these PVCs, versus 20 GiB
+in Kind. Check the storage class and available capacity before deploying.
 
 ## Existing installations: migration required before rollout
 
@@ -38,6 +45,10 @@ transitional mode, before upgrading to Loki 4.0. Follow the
    Remove the temporary migration overlay once the final values have been
    verified. Resume normal GitOps reconciliation after validating the result.
    Keep the former PVCs until the migration and rollback window are complete.
+   Before scaling down or deleting the old StatefulSets, inspect their effective
+   PVC retention policy and set both `whenScaled` and `whenDeleted` to `Retain`
+   where needed; the former backend defaults to deleting its PVCs. Verify this
+   is applied before proceeding.
 
 These are operational precautions, not a claim that the migration has already
 been tested on every kubriX installation.
