@@ -29,8 +29,8 @@ no need to copy existing log data between object stores.
 
 1. **Disable auto-sync on the bootstrap application (`sx-bootstrap-app`)
    first, then on `sx-loki`.** Verify neither application can automatically
-   reconcile the old workloads during the migration. Save the current values,
-   back up S3 and the existing PVCs, and prepare the final customer overlay
+   reconcile the old workloads during the migration. Save the current values
+   and prepare the final customer overlay
    (including any HA settings and new component resource overrides).
 
 2. **Prepare every existing SSD write pod for graceful shutdown.** The pinned
@@ -63,7 +63,8 @@ no need to copy existing log data between object stores.
    done
    ```
 
-   Verify the policies and backups. Gracefully scale down the write StatefulSet,
+   Verify the policies and that the existing PVCs will be retained. Gracefully
+   scale down the write StatefulSet,
    allow all ingesters to flush to S3, and verify successful shutdown without
    flush errors or forced termination. Stop the migration if flushing cannot be
    confirmed. Only then scale down read and backend.
