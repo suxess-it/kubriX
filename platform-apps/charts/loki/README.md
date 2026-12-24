@@ -20,38 +20,94 @@ in Kind. Check the storage class and available capacity before deploying.
 
 ## Existing installations: migration required before rollout
 
-Do not apply the new defaults directly to an existing Simple Scalable Deployment
-(SSD). Perform the migration while running a Loki 3.x chart that supports the
-transitional mode, before upgrading to Loki 4.0. Follow the
-[upstream migration guide](https://grafana.com/docs/loki/latest/setup/migrate/ssd-to-distributed/).
+Do not apply the new defaults directly to a running Simple Scalable Deployment
+(SSD). Migrate while still on Loki 3.x, before upgrading to Loki 4.0.
+With the same S3 store, buckets, TSDB schema and tenant configuration, there is
+no need to copy existing log data between object stores.
 
-1. Inspect the effective Helm values and take a backup of the existing storage
-   and configuration. Verify that there is capacity to run both topologies
-   concurrently, and preserve the object store, bucket names, schema and tenant
-   configuration. Pause unattended upgrades/pruning for the migration and plan a
-   rollback before starting.
-2. Use a temporary, highest-precedence values overlay with
-   `loki.deploymentMode: "SimpleScalable<->Distributed"`, retain the existing
-   read/write/backend replica counts and enable the required distributed
-   components. Disable zone-aware ingesters for this migration unless separately
-   planned. Set `loki.loki.ingester.wal.flush_on_shutdown: true` and use the
-   upstream staged cutover procedure; do not delete the old PVCs.
-3. Check ring membership, healthy distributed workloads, gateway routing, log
-   ingestion and queries spanning both old and newly written data. Follow the
-   upstream order for scaling down SSD workloads, allowing ingesters to flush
-   before removal. Validate retention and rule evaluation as well.
-4. Only after the staged cutover, use `loki.deploymentMode: Distributed` and
-   ensure that effective `read`, `write` and `backend` replicas are zero.
-   Remove the temporary migration overlay once the final values have been
-   verified. Resume normal GitOps reconciliation after validating the result.
-   Keep the former PVCs until the migration and rollback window are complete.
-   Before scaling down or deleting the old StatefulSets, inspect their effective
-   PVC retention policy and set both `whenScaled` and `whenDeleted` to `Retain`
-   where needed; the former backend defaults to deleting its PVCs. Verify this
-   is applied before proceeding.
+### Standard migration (maintenance window)
 
-These are operational precautions, not a claim that the migration has already
-been tested on every kubriX installation.
+1. **Disable auto-sync on the bootstrap application (`sx-bootstrap-app`)
+   first, then on `sx-loki`.** Verify neither application can automatically
+   reconcile the old workloads during the migration. Save the current values,
+   back up S3 and the existing PVCs, and prepare the final customer overlay
+   (including any HA settings and new component resource overrides).
+
+2. **Prepare every existing SSD write pod for graceful shutdown.** The pinned
+   chart 22.6.1 defaults to `loki.loki.ingester.wal.flush_on_shutdown: true`;
+   verify the effective configuration. To explicitly flush and unregister on
+   shutdown without a configuration rollout, use the
+   [Loki prepare-shutdown API](https://grafana.com/docs/loki/latest/reference/loki-http-api/#prepare-ingester-shutdown)
+   on each write pod individually. For example, port-forward `loki-write-0`:
+
+   ```bash
+   kubectl -n loki port-forward pod/loki-write-0 3100:3100
+   # In a second terminal:
+   curl -fsS -X POST http://localhost:3100/ingester/prepare_shutdown
+   curl -fsS http://localhost:3100/ingester/prepare_shutdown
+   ```
+
+   The GET must return `set`. Repeat for every actual write pod (three in the
+   former Prime HA topology). Do not proceed if preparation fails.
+
+3. **Start the maintenance window and stop SSD.** Pause incoming writes or
+   ensure that log producers can reliably buffer writes during the outage.
+   Before scaling down, check the existing StatefulSets' PVC retention
+   policies; the old backend defaults to deleting PVCs on scale-down/deletion.
+   Preserve both old write and backend PVCs for rollback, e.g.:
+
+   ```bash
+   for sts in loki-write loki-backend; do
+     kubectl -n loki patch statefulset "$sts" --type merge \
+       -p '{"spec":{"persistentVolumeClaimRetentionPolicy":{"whenScaled":"Retain","whenDeleted":"Retain"}}}'
+   done
+   ```
+
+   Verify the policies and backups. Gracefully scale down the write StatefulSet,
+   allow all ingesters to flush to S3, and verify successful shutdown without
+   flush errors or forced termination. Stop the migration if flushing cannot be
+   confirmed. Only then scale down read and backend.
+   Confirm workload names on the actual cluster before executing each command:
+
+   ```bash
+   kubectl -n loki scale statefulset loki-write --replicas=0
+   # Wait for and verify successful write-pod shutdown before continuing.
+   kubectl -n loki scale deployment loki-read --replicas=0
+   kubectl -n loki scale statefulset loki-backend --replicas=0
+   ```
+
+   Preserve the old compactor's local retention markers and filesystem delete
+   request store; assess and transfer any outstanding state to the new compactor
+   as needed before allowing the new compactor to process retention. New ingester/compactor PVCs
+   are created automatically; the old WAL PVCs need not be reattached after a
+   successful flush.
+
+4. **Make the final distributed kubriX revision available to the customer
+   cluster.** The upstream PR may already have been merged; the important
+   boundary is the customer rollout. Keep S3, schema, credentials, tenant
+   authentication and gateway configuration unchanged. Ensure the final
+   deployment mode is `Distributed` and SSD replicas are zero. If a manual
+   bootstrap sync is needed to update the application revision, ensure it does
+   not re-enable Loki auto-sync prematurely.
+
+5. **Manually sync `sx-loki` with pruning after reviewing the diff.** Verify
+   all new components and PVCs, gateway readiness, historical logs (including
+   logs immediately before shutdown), a test log push/query, retention and rules.
+   Resume log producers and re-enable normal Loki and bootstrap auto-sync only
+   after validation. Keep the old PVCs until the rollback window has ended.
+   If rolling back, account for the persisted prepare-shutdown markers (clear
+   via the DELETE API on recovered write pods) before resuming normal operation.
+
+### Alternative: migration without planned downtime
+
+For customers requiring continuous ingestion and queries, follow the
+[upstream staged SSD-to-distributed migration guide](https://grafana.com/docs/loki/latest/setup/migrate/ssd-to-distributed/).
+Use the temporary `SimpleScalable<->Distributed` deployment mode, keep the old
+SSD replicas while starting the new components, validate both paths, then remove
+SSD. Plan capacity for both topologies, enable graceful flush and preserve old
+PVCs before shutdown; the same storage and compactor-state precautions apply.
+
+Both procedures require staging validation before production use.
 
 ## Overlay changes
 
@@ -81,8 +137,9 @@ disabled and that existing credentials, TLS and bucket names are preserved.
   healthy. Verify a real log push/query via the gateway (including tenant
   authentication where enabled) and Grafana datasource access.
 - Check WAL/PVC provisioning, retention and ruler, and validate workload restarts.
-- Test the staged upgrade from SSD separately from a fresh installation; validate
-  historical and fresh logs, including continuous ingestion during cutover.
+- Test the standard maintenance-window migration separately from a fresh
+  installation; validate historical and fresh logs, flush and rollback. For the
+  optional staged migration, also validate continuous ingestion during cutover.
 - Measure pod CPU/memory, ingestion and query behavior before and after the
   migration; size HA workloads and verify failure behavior independently.
 
