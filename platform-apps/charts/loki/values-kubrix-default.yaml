@@ -58,36 +58,47 @@ loki:
       hosts: []
       tls: []
 
-  deploymentMode: SimpleScalable
-
-  backend:
-    replicas: 1
-  read:
-    replicas: 1
-  write:
-    replicas: 1
+  # Distributed with classic ingestion (distributor -> ingester), no Kafka.
+  # Keep the OSS default small and non-HA; HA overlays scale individual components.
+  deploymentMode: Distributed
 
   # Zero out replica counts of other deployment modes
   singleBinary:
     replicas: 0
+  backend:
+    replicas: 0
+  read:
+    replicas: 0
+  write:
+    replicas: 0
 
   ingester:
-    replicas: 0
+    replicas: 1
+    zoneAwareReplication:
+      enabled: false
+    # Preserve a persistent WAL as in the former write StatefulSet.
+    persistence:
+      enabled: true
   querier:
-    replicas: 0
+    replicas: 1
   queryFrontend:
-    replicas: 0
+    replicas: 1
   queryScheduler:
-    replicas: 0
+    replicas: 1
   distributor:
-    replicas: 0
+    replicas: 1
   compactor:
-    replicas: 0
+    replicas: 1
+    # Persist compaction/retention state, including the filesystem delete request store.
+    persistence:
+      enabled: true
   indexGateway:
-    replicas: 0
+    replicas: 1
+  ruler:
+    replicas: 1
   bloomGateway:
     replicas: 0
-  
+
   chunksCache:
     enabled: false
     # default is 500MB, with limited memory keep this smaller
