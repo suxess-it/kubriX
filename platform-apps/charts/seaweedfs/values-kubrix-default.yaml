@@ -35,6 +35,9 @@ seaweed:
     replicas: 1
     metricsPort: 9325
     storage: 20Gi
+    # every new bucket takes 7 volume slots on its first write; the default (storage / 1 GB volume
+    # size = 19 slots) runs out with the usual consumers. Volumes are not preallocated.
+    maxVolumeCounts: 100
   # admin and filer UIs are exposed via the traefik ingress class and gated by
   # the oauth2-forward-auth middleware (templates/oauth2-middleware.yaml)
   admin:
