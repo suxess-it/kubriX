@@ -22,6 +22,9 @@ spec:
     {{- with .Values.seaweed.volume.metricsPort }}
     metricsPort: {{ . }}
     {{- end }}
+    {{- with .Values.seaweed.volume.maxVolumeCounts }}
+    maxVolumeCounts: {{ . }}
+    {{- end }}
     requests:
       storage: {{ .Values.seaweed.volume.storage }}
   filer:
