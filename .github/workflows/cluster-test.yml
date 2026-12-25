@@ -434,6 +434,14 @@ jobs:
             fs.inotify.max_user_instances=1280 \
             fs.inotify.max_user_watches=655360
 
+      # Some hosted runners already listen on 127.0.0.2:443 (actions/runner-images#15496).
+      - name: Log host ingress port usage before Kind
+        continue-on-error: true
+        shell: bash
+        run: |
+          sudo ss -ltnp '( sport = :80 or sport = :443 )' || true
+          docker ps
+
       - name: Create k8s Kind Cluster
         uses: helm/kind-action@v1.15.2
         with:
