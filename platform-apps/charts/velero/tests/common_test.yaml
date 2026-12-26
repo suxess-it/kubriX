@@ -21,6 +21,15 @@ tests:
     asserts:
       - equal: {path: "spec.data[0].remoteRef.key", value: kubrix-kv/data/velero/kubernetes}
 
+  - it: createSecret replaces the default ExternalSecrets
+    template: external_secret_velero.yaml
+    set:
+      createSecret.enabled: true
+      backupStorageLocation.backend: external
+      backupStorageLocation.config: {s3Url: https://s3.example.com, region: eu-central-1, bucket: backups}
+    asserts:
+      - hasDocuments: {count: 0}
+
   - it: explicit config wins over the backend defaults
     template: velero_bsl.yaml
     documentIndex: 0
