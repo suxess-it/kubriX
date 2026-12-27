@@ -20,6 +20,7 @@ on:
       - '.github/render-target-applications.sh'
       - '.github/tests/target-applications.sh'
       - '.github/tests/installer-sync-diagnostics.sh'
+      - '.github/tests/installer-argocd-bootstrap.py'
       - '.github/log-github-rate-limit.sh'
       - 'bootstrap-app-kind*.yaml'
       - 'platform-apps/target-chart/values-customer.yaml'
@@ -84,6 +85,7 @@ jobs:
               - '.github/render-target-applications.sh'
               - '.github/tests/target-applications.sh'
               - '.github/tests/installer-sync-diagnostics.sh'
+              - '.github/tests/installer-argocd-bootstrap.py'
               - '.github/log-github-rate-limit.sh'
               - 'bootstrap-app-kind*.yaml'
               - 'platform-apps/target-chart/values-customer.yaml'
@@ -130,6 +132,7 @@ jobs:
                - '.github/render-target-applications.sh'
                - '.github/tests/target-applications.sh'
                - '.github/tests/installer-sync-diagnostics.sh'
+               - '.github/tests/installer-argocd-bootstrap.py'
                - '.github/log-github-rate-limit.sh'
                - 'bootstrap-app-kind*.yaml'
                - 'platform-apps/target-chart/values-customer.yaml'
@@ -218,6 +221,10 @@ jobs:
           sudo install linux-amd64/helm /usr/local/bin/helm
           curl -fsSL -o yq https://github.com/mikefarah/yq/releases/download/v4.47.1/yq_linux_amd64
           sudo install yq /usr/local/bin/yq
+
+      - name: Test Argo CD bootstrap chart selection
+        if: (steps.filter.outputs.appChanges == 'true' || steps.filter.outputs.globalChanges == 'true' || github.event_name == 'pull_request') && (github.event_name != 'pull_request' || (steps.request.outputs.requested == 'true' && steps.filter.outputs.clusterTestRequired == 'true'))
+        run: python3 .github/tests/installer-argocd-bootstrap.py
 
       - name: Test target application rendering
         if: (steps.filter.outputs.globalChanges == 'true') && (github.event_name != 'pull_request' || (steps.request.outputs.requested == 'true' && steps.filter.outputs.clusterTestRequired == 'true'))

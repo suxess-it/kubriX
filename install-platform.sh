@@ -1241,11 +1241,25 @@ fi
 
 # install argocd unless it is already deployed
 echo "installing bootstrap argocd ..."
-helm repo add argo-cd https://argoproj.github.io/argo-helm
-helm repo update
-helm upgrade --install sx-argocd argo-cd \
-  --repo https://argoproj.github.io/argo-helm \
-  --version 10.10.2 \
+# Read the dependency from the checked-out GitOps repository, not the installer image.
+argocd_chart_file=platform-apps/charts/argocd/Chart.yaml
+argocd_chart_version=$(yq -er '.dependencies[] | select(.name == "argo-cd") | .version' "$argocd_chart_file") \
+  || fail "Could not read the argo-cd dependency version from $argocd_chart_file"
+argocd_chart_repo=$(yq -er '.dependencies[] | select(.name == "argo-cd") | .repository' "$argocd_chart_file") \
+  || fail "Could not read the argo-cd dependency repository from $argocd_chart_file"
+# Require a pinned version; never allow Helm to resolve a range or latest.
+[[ "$argocd_chart_version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?(\+[0-9A-Za-z.-]+)?$ ]] \
+  || fail "Expected an exact argo-cd dependency version in $argocd_chart_file"
+if [[ "$argocd_chart_repo" =~ ^oci://[^[:space:]]+$ ]]; then
+  argocd_chart_args=("${argocd_chart_repo%/}/argo-cd")
+elif [[ "$argocd_chart_repo" =~ ^https?://[^[:space:]]+$ ]]; then
+  argocd_chart_args=(argo-cd --repo "$argocd_chart_repo")
+else
+  fail "Expected an OCI or HTTP(S) argo-cd repository in $argocd_chart_file"
+fi
+echo "Bootstrapping argo-cd chart $argocd_chart_version from $argocd_chart_repo"
+helm upgrade --install sx-argocd "${argocd_chart_args[@]}" \
+  --version "$argocd_chart_version" \
   --namespace argocd \
   --create-namespace \
   -f bootstrap-argocd-values.yaml \
