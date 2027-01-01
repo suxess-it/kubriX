@@ -1,5 +1,6 @@
 // @ts-check
 import { mergeKargoProductionPr } from '../utils/kargo-production-pr';
+import { waitForArgoApplication, selectKargoFreightAndPromote } from '../utils/portal-readiness';
 import { request, type Locator, type Page } from '@playwright/test';
 import { test, expect } from '../fixtures/github-auth';
 import path from 'path';
@@ -277,7 +278,10 @@ test.describe("ArgoCD verify kubrixbot-app state", { tag: ['@oss'] }, () => {
   test.setTimeout(180_000);
   test('ArgoCD verify kubrixbot-app state', async ({ page }) => {
     const prefix = process.env.E2E_TEST_PR_NUMBER ?? '';
-    await page.goto(`https://argocd.${BASE_DOMAIN}/applications/adn-kubrix/kubrix-a${prefix}-kubrixbot-app`);
+    const origin = `https://argocd.${BASE_DOMAIN}`;
+    const appName = `kubrix-a${prefix}-kubrixbot-app`;
+    await waitForArgoApplication(page.request, origin, 'adn-kubrix', appName);
+    await page.goto(`${origin}/applications/adn-kubrix/${appName}`, { timeout: 30_000 });
     await expect(page.locator('#app').getByText('Synced', { exact: true }).nth(1)).toBeVisible({ timeout: 90_000 });
   });
 });
@@ -295,8 +299,7 @@ test.describe("Kargo GitOps Promotion - Going Live First time", { tag: ['@oss'] 
     await page.waitForTimeout(10_000);
     await page.locator('[data-testid$="/test"]').locator('button.ant-dropdown-trigger').click();
     await page.getByRole('menuitem', { name: 'Promote', exact: true }).locator('span').click();
-    await page.getByRole('button', { name: 'Select' }).first().click();
-    await page.getByRole('button', { name: 'Promote' }).click();
+    await selectKargoFreightAndPromote(page);
     await expect(page.getByLabel('Promotion', { exact: true }).getByRole('rowgroup')).toContainText('Succeeded', { timeout: 60_000 });
     await page.getByRole('button', { name: 'Close' }).click();
     const testStage = page.locator('[data-testid$="/test"]');
@@ -309,8 +312,7 @@ test.describe("Kargo GitOps Promotion - Going Live First time", { tag: ['@oss'] 
     await page.goto(`https://kargo.${BASE_DOMAIN}/project/kubrix-a${prefix}-kubrixbot-app-kargo-project`);
     await page.locator('[data-testid$="/qa"]').locator('button.ant-dropdown-trigger').click();
     await page.getByRole('menuitem', { name: 'Promote', exact: true }).locator('span').click();
-    await page.getByRole('button', { name: 'Select' }).first().click();
-    await page.getByRole('button', { name: 'Promote' }).click();
+    await selectKargoFreightAndPromote(page);
     await expect(page.getByLabel('Promotion', { exact: true }).getByRole('rowgroup')).toContainText('Succeeded', { timeout: 60_000 });
     await page.getByRole('button', { name: 'Close' }).click();
     const qaStage = page.locator('[data-testid$="/qa"]');
@@ -323,8 +325,7 @@ test.describe("Kargo GitOps Promotion - Going Live First time", { tag: ['@oss'] 
     await page.goto(`https://kargo.${BASE_DOMAIN}/project/kubrix-a${prefix}-kubrixbot-app-kargo-project`);
     await page.locator('[data-testid$="/prod"]').locator('button.ant-dropdown-trigger').click();
     await page.getByRole('menuitem', { name: 'Promote', exact: true }).locator('span').click();
-    await page.getByRole('button', { name: 'Select' }).first().click();
-    await page.getByRole('button', { name: 'Promote' }).click();
+    await selectKargoFreightAndPromote(page);
     await mergeKargoProductionPr(page, { allowNoChanges: true });
     await expect(page.getByLabel('Promotion', { exact: true }).getByRole('rowgroup')).toContainText('Succeeded', { timeout: 60_000 });
     await page.getByRole('button', { name: 'Close' }).click();
@@ -597,8 +598,7 @@ test.describe("Kargo GitOps Promotion - Promote Changes", { tag: ['@oss'] }, () 
     await page.waitForTimeout(5_000);
     await page.getByRole('menuitem', { name: 'Promote', exact: true }).locator('span').click();
     await page.waitForTimeout(5_000);
-    await page.getByRole('button', { name: 'Select' }).first().click();
-    await page.getByRole('button', { name: 'Promote' }).click();
+    await selectKargoFreightAndPromote(page);
     await expect(page.getByLabel('Promotion', { exact: true }).getByRole('rowgroup')).toContainText('Succeeded', { timeout: 30_000 });
     await page.getByRole('button', { name: 'Close' }).click();
     const testStage = page.locator('[data-testid$="/test"]');
@@ -611,8 +611,7 @@ test.describe("Kargo GitOps Promotion - Promote Changes", { tag: ['@oss'] }, () 
     await page.goto(`https://kargo.${BASE_DOMAIN}/project/kubrix-a${prefix}-kubrixbot-app-kargo-project`);
     await page.locator('[data-testid$="/qa"]').locator('button.ant-dropdown-trigger').click();
     await page.getByRole('menuitem', { name: 'Promote', exact: true }).locator('span').click();
-    await page.getByRole('button', { name: 'Select' }).first().click();
-    await page.getByRole('button', { name: 'Promote' }).click();
+    await selectKargoFreightAndPromote(page);
     await expect(page.getByLabel('Promotion', { exact: true }).getByRole('rowgroup')).toContainText('Succeeded', { timeout: 30_000 });
     await page.getByRole('button', { name: 'Close' }).click();
     const qaStage = page.locator('[data-testid$="/qa"]');
@@ -625,8 +624,7 @@ test.describe("Kargo GitOps Promotion - Promote Changes", { tag: ['@oss'] }, () 
     await page.goto(`https://kargo.${BASE_DOMAIN}/project/kubrix-a${prefix}-kubrixbot-app-kargo-project`);
     await page.locator('[data-testid$="/prod"]').locator('button.ant-dropdown-trigger').click();
     await page.getByRole('menuitem', { name: 'Promote', exact: true }).locator('span').click();
-    await page.getByRole('button', { name: 'Select' }).first().click();
-    await page.getByRole('button', { name: 'Promote' }).click();
+    await selectKargoFreightAndPromote(page);
     await mergeKargoProductionPr(page);
     await expect(page.getByLabel('Promotion', { exact: true }).getByRole('rowgroup')).toContainText('Succeeded', { timeout: 30_000 });
     await page.getByRole('button', { name: 'Close' }).click();
